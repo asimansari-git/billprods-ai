@@ -32,16 +32,51 @@ export const authFetch = async (endpoint: string, options: RequestInit = {}) => 
 export const getBills = async () => {
     const response = await authFetch('/bills');
     if (!response.ok) throw new Error('Failed to fetch bills');
-    return response.json();
+    const data = await response.json();
+    return data.map((bill: any) => ({
+        id: bill.id,
+        merchantName: bill.merchant_name,
+        date: bill.date,
+        totalAmount: bill.total_amount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        originalImage: bill.image_data,
+        products: bill.products || []
+    }));
 };
 
 export const saveBill = async (billData: any) => {
+    const payload = {
+        merchant_name: billData.merchantName,
+        date: billData.date,
+        total_amount: billData.totalAmount,
+        currency: billData.currency,
+        category: billData.category,
+        description: billData.description,
+        image_data: billData.originalImage,
+        products: billData.products || []
+    };
+
     const response = await authFetch('/bills', {
         method: 'POST',
-        body: JSON.stringify(billData),
+        body: JSON.stringify(payload),
     });
     if (!response.ok) throw new Error('Failed to save bill');
-    return response.json();
+
+    // map the returned bill back to camelCase
+    const bill = await response.json();
+    return {
+        id: bill.id,
+        merchantName: bill.merchant_name,
+        date: bill.date,
+        totalAmount: bill.total_amount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        originalImage: bill.image_data,
+        products: bill.products || []
+    };
 };
 
 export const deleteBill = async (id: string | number) => {
@@ -53,5 +88,5 @@ export const deleteBill = async (id: string | number) => {
 };
 
 export const calculateTotal = (bills: any[]): number => {
-    return bills.reduce((acc, bill) => acc + bill.total_amount, 0);
+    return bills.reduce((acc, bill) => acc + (bill.totalAmount || 0), 0);
 };
