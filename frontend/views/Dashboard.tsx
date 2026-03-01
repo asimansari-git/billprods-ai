@@ -1,0 +1,106 @@
+import React from 'react';
+import { Bill } from '../types';
+import BillCard from '../components/BillCard';
+import { TrendingUp, TrendingDown, Plus } from '../components/Icons';
+
+interface DashboardProps {
+  bills: Bill[];
+  totalSpent: number;
+  onAddClick: () => void;
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ bills, totalSpent, onAddClick }) => {
+  const recentBills = bills.slice(0, 3);
+  
+  // Calculate product stats
+  const totalProducts = bills.reduce((acc, bill) => acc + (bill.products?.length || 0), 0);
+  const allProducts = bills.flatMap(b => b.products || []);
+  const uniqueProducts = new Set(allProducts.map(p => p.name)).size;
+
+  return (
+    <div className="pb-24">
+      {/* Blue Header Section */}
+      <div className="bg-gradient-to-br from-primary-600 to-primary-800 pt-10 pb-20 px-6 rounded-b-[2.5rem] shadow-xl text-white relative overflow-hidden">
+         {/* Decorative Background Elements */}
+         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+         <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-300 opacity-10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none"></div>
+
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <p className="text-blue-100 text-sm font-medium mb-1">Total Purchase Value</p>
+            <h1 className="text-4xl font-bold tracking-tight">${totalSpent.toFixed(2)}</h1>
+          </div>
+          <button 
+            onClick={onAddClick}
+            className="bg-white/20 hover:bg-white/30 transition-colors p-2.5 rounded-full backdrop-blur-sm cursor-pointer active:scale-95"
+            aria-label="Add new bill"
+          >
+            <Plus className="text-white" size={24} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+            <div className="flex items-center gap-2 text-green-300 mb-2">
+              <TrendingUp size={16} />
+              <span className="text-xs font-semibold uppercase tracking-wider">Total Items</span>
+            </div>
+            <p className="text-xl font-bold">{totalProducts}</p>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+            <div className="flex items-center gap-2 text-blue-300 mb-2">
+              <TrendingDown size={16} />
+              <span className="text-xs font-semibold uppercase tracking-wider">Unique SKUs</span>
+            </div>
+            <p className="text-xl font-bold">{uniqueProducts}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Bills Section */}
+      <div className="px-6 mt-8">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-bold text-slate-900">Recent Purchase Bills</h2>
+          {bills.length > 3 && (
+            <span className="text-sm text-primary-600 font-medium">View all</span>
+          )}
+        </div>
+        
+        {bills.length === 0 ? (
+          <div className="text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300">
+            <p className="text-slate-400">No purchase bills yet. Tap + to add one!</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {recentBills.map(bill => (
+              <BillCard key={bill.id} bill={bill} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Recent Products Section */}
+      {allProducts.length > 0 && (
+        <div className="px-6 mt-8">
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Latest Products</h2>
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50">
+            {allProducts.slice(0, 5).map((product, idx) => (
+              <div key={idx} className="p-4 flex justify-between items-center">
+                <div>
+                  <p className="font-bold text-slate-800">{product.name}</p>
+                  <p className="text-xs text-slate-400 font-mono">{product.code || 'NO-CODE'}</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-bold text-primary-600">${product.price.toFixed(2)}</p>
+                  <p className="text-[10px] text-slate-400 uppercase font-bold">Qty: {product.quantity}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Dashboard;
