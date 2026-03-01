@@ -1,0 +1,128 @@
+import React, { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { LogIn, UserPlus, Mail, Lock } from 'lucide-react';
+
+const LoginView: React.FC = () => {
+    const [isLogin, setIsLogin] = useState(true);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+
+    const { login, register } = useAuth();
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError('');
+        setIsLoading(true);
+
+        try {
+            if (isLogin) {
+                await login(email, password);
+            } else {
+                await register(email, password);
+            }
+        } catch (err: any) {
+            setError(err.message || 'An error occurred');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
+            <div className="w-full max-w-md">
+                {/* Logo/Header */}
+                <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-4">
+                        <span className="text-3xl">💰</span>
+                    </div>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-2">BillMind AI</h1>
+                    <p className="text-gray-600">Smart bill tracker & financial assistant</p>
+                </div>
+
+                {/* Login/Register Form */}
+                <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                    <div className="flex mb-6">
+                        <button
+                            onClick={() => setIsLogin(true)}
+                            className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                }`}
+                        >
+                            <LogIn className="inline w-4 h-4 mr-2" />
+                            Login
+                        </button>
+                        <button
+                            onClick={() => setIsLogin(false)}
+                            className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                }`}
+                        >
+                            <UserPlus className="inline w-4 h-4 mr-2" />
+                            Register
+                        </button>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <Mail className="inline w-4 h-4 mr-1" />
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                placeholder="your@email.com"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <Lock className="inline w-4 h-4 mr-1" />
+                                Password
+                            </label>
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                minLength={6}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                placeholder="••••••••"
+                            />
+                            {!isLogin && (
+                                <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
+                            )}
+                        </div>
+
+                        {error && (
+                            <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg text-sm">
+                                {error}
+                            </div>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={isLoading}
+                            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {isLoading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}
+                        </button>
+                    </form>
+
+                    <div className="mt-6 text-center text-sm text-gray-600">
+                        <p>🔒 Your data is securely stored and encrypted</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default LoginView;

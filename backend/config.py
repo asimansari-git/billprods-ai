@@ -1,0 +1,43 @@
+from pydantic_settings import BaseSettings
+from functools import lru_cache
+from typing import List, Union
+
+class Settings(BaseSettings):
+    # Core Settings
+    APP_NAME: str = "BillMind AI"
+    VERSION: str = "1.0.0"
+    ENVIRONMENT: str = "DEVELOPMENT"  # DEVELOPMENT, PRODUCTION
+    DEBUG: bool = True
+    
+    # Database
+    DATABASE_URL: str = "postgresql://user:REDACTED_SECRET@localhost:5432/billmind"
+    
+    # Security
+    SECRET_KEY: str = "change-this-secret-key"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    
+    # AI
+    GEMINI_API_KEY: str = ""
+    
+    # CORS
+    CORS_ORIGINS: Union[str, List[str]] = ["http://localhost:5173", "http://localhost:3000"]
+
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
+
+    @property
+    def is_production(self) -> bool:
+        return self.ENVIRONMENT.upper() == "PRODUCTION"
+
+    def get_cors_origins(self) -> List[str]:
+        if isinstance(self.CORS_ORIGINS, str):
+            return [origin.strip() for origin in self.CORS_ORIGINS.split(",")]
+        return self.CORS_ORIGINS
+
+@lru_cache()
+def get_settings():
+    return Settings()
+
+settings = get_settings()
