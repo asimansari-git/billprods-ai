@@ -1,54 +1,86 @@
 import React, { useEffect, useState } from 'react';
 import { Bill, AppView } from './types';
-import * as Storage from './services/storageService';
+import * as API from './services/apiService';
+import { useAuth } from './contexts/AuthContext';
 import Dashboard from './views/Dashboard';
 import BillListView from './views/BillListView';
 import ProductListView from './views/ProductListView';
 import ChatView from './views/ChatView';
 import SettingsView from './views/SettingsView';
+import LoginView from './views/LoginView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
 
 const App: React.FC = () => {
+  const { isAuthenticated, isLoading, logout, user } = useAuth();
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
   const [bills, setBills] = useState<Bill[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [totalSpent, setTotalSpent] = useState(0);
 
-  // Load initial data
   useEffect(() => {
-    const loadedBills = Storage.getBills();
-    setBills(loadedBills);
-    setTotalSpent(Storage.calculateTotal(loadedBills));
-  }, []);
+    if (isAuthenticated) {
+      fetchBills();
+    }
+  }, [isAuthenticated]);
 
-  const handleSaveBill = (newBill: Bill) => {
-    const updatedBills = Storage.saveBill(newBill);
-    setBills(updatedBills);
-    setTotalSpent(Storage.calculateTotal(updatedBills));
-  };
-
-  const handleDeleteBill = (id: string) => {
-    if (confirm('Are you sure you want to delete this bill?')) {
-        const updatedBills = Storage.deleteBill(id);
-        setBills(updatedBills);
-        setTotalSpent(Storage.calculateTotal(updatedBills));
+  const fetchBills = async () => {
+    try {
+      const loadedBills = await API.getBills();
+      setBills(loadedBills);
+      setTotalSpent(API.calculateTotal(loadedBills));
+    } catch (e) {
+      console.error("Failed to fetch bills", e);
     }
   };
 
-  const handleImportBills = (importedBills: Bill[]) => {
-      const updated = Storage.saveBills(importedBills);
-      setBills(updated);
-      setTotalSpent(Storage.calculateTotal(updated));
+  const handleSaveBill = async (newBill: Bill) => {
+    try {
+      await API.saveBill(newBill);
+      await fetchBills();
+    } catch (e) {
+      console.error("Failed to save bill", e);
+      alert("Error saving bill.");
+    }
   };
 
-  const handleClearData = () => {
-      Storage.clearData();
-      setBills([]);
-      setTotalSpent(0);
-      setView(AppView.DASHBOARD);
-      alert('All data has been successfully deleted.');
+  const handleDeleteBill = async (id: string) => {
+    if (confirm('Are you sure you want to delete this bill?')) {
+      try {
+        await API.deleteBill(id);
+        await fetchBills();
+      } catch (e) {
+        console.error("Failed to delete bill", e);
+        alert("Error deleting bill");
+      }
+    }
   };
+
+  const handleImportBills = async (importedBills: Bill[]) => {
+    try {
+      for (const bill of importedBills) {
+        await API.saveBill(bill);
+      }
+      await fetchBills();
+      alert('Import successful!');
+    } catch (e) {
+      console.error("Import error", e);
+      alert('Some bills failed to import');
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    setView(AppView.DASHBOARD);
+  };
+
+  if (isLoading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+
+  if (!isAuthenticated) {
+    return <LoginView />;
+  }
 
   const renderView = () => {
     switch (currentView) {
@@ -61,7 +93,7 @@ const App: React.FC = () => {
       case AppView.CHAT:
         return <ChatView bills={bills} />;
       case AppView.SETTINGS:
-        return <SettingsView bills={bills} onImport={handleImportBills} onClear={handleClearData} />;
+        return <SettingsView bills={bills} onImport={handleImportBills} onLogout={handleLogout} />;
       default:
         return <Dashboard bills={bills} totalSpent={totalSpent} onAddClick={() => setIsAddModalOpen(true)} />;
     }
@@ -69,25 +101,11 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans max-w-md mx-auto shadow-2xl overflow-hidden relative border-x border-slate-100">
-      
-      {/* Main Content Area */}
       <main className="h-full">
         {renderView()}
       </main>
-
-      {/* Navigation */}
-      <BottomNav 
-        currentView={currentView} 
-        setView={setView} 
-      />
-
-      {/* Modals */}
-      <AddBillModal 
-        isOpen={isAddModalOpen} 
-        onClose={() => setIsAddModalOpen(false)} 
-        onSave={handleSaveBill} 
-      />
-      
+      <BottomNav currentView={currentView} setView={setView} />
+      <AddBillModal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} onSave={handleSaveBill} />
     </div>
   );
 };

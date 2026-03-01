@@ -1,0 +1,88 @@
+from pydantic import BaseModel, EmailStr
+from typing import Optional, List
+from datetime import datetime
+
+# User Schemas
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+# Token Schemas
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    email: Optional[str] = None
+
+class ProductBase(BaseModel):
+    name: str
+    code: Optional[str] = None
+    price: float
+    quantity: int = 1
+
+class ProductCreate(ProductBase):
+    pass
+
+class ProductResponse(ProductBase):
+    id: int
+    bill_id: int
+
+    class Config:
+        from_attributes = True
+
+# Bill Schemas
+class BillBase(BaseModel):
+    merchant_name: str
+    date: str
+    total_amount: float
+    currency: str = "$"
+    category: str
+    description: Optional[str] = None
+    image_data: Optional[str] = None
+
+class BillCreate(BillBase):
+    products: Optional[List[ProductCreate]] = []
+
+class BillUpdate(BaseModel):
+    merchant_name: Optional[str] = None
+    date: Optional[str] = None
+    total_amount: Optional[float] = None
+    currency: Optional[str] = None
+    category: Optional[str] = None
+    description: Optional[str] = None
+    image_data: Optional[str] = None
+    products: Optional[List[ProductCreate]] = None
+
+class BillResponse(BillBase):
+    id: int
+    user_id: int
+    created_at: datetime
+    products: List[ProductResponse] = []
+
+    class Config:
+        from_attributes = True
+
+# AI Schemas
+class BillScanRequest(BaseModel):
+    image_data: str
+    mime_type: str = "image/jpeg"
+
+class ChatMessageRequest(BaseModel):
+    message: str
+    history: Optional[List[dict]] = []
+
+class ChatMessageResponse(BaseModel):
+    response: str
