@@ -89,7 +89,7 @@ const App: React.FC = () => {
       case AppView.BILLS:
         return <BillListView bills={bills} onDelete={handleDeleteBill} />;
       case AppView.PRODUCTS:
-        return <ProductListView bills={bills} />;
+        return <ProductListView />;
       case AppView.CHAT:
         return <ChatView bills={bills} />;
       case AppView.SETTINGS:

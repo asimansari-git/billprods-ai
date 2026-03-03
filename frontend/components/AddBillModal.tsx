@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Camera, X, Check, Loader2, FileText, File as FileIcon, Plus, Trash2 } from './Icons';
 import { analyzeBillFile, fileToGenerativePart } from '../services/geminiService';
-import { Bill, Product } from '../types';
+import { Bill, BillProduct } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 
 interface AddBillModalProps {
@@ -28,11 +28,11 @@ const resizeImage = (base64Str: string, maxWidth = 600): Promise<string> => {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          // Use JPEG with 0.6 quality for good compression
-          resolve(canvas.toDataURL('image/jpeg', 0.6));
+        ctx.drawImage(img, 0, 0, width, height);
+        // Use JPEG with 0.6 quality for good compression
+        resolve(canvas.toDataURL('image/jpeg', 0.6));
       } else {
-          resolve(base64Str);
+        resolve(base64Str);
       }
     };
     img.onerror = () => resolve(base64Str);
@@ -55,7 +55,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
       try {
         setIsAnalyzing(true);
         const base64Data = await fileToGenerativePart(file);
-        
+
         setFileData({
           base64: `data:${file.type};base64,${base64Data}`,
           type: file.type,
@@ -64,7 +64,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
 
         // Analyze
         const data = await analyzeBillFile(base64Data, file.type);
-        
+
         setDraftBill(data);
         setStep('review');
       } catch (error) {
@@ -82,10 +82,10 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
       try {
         setIsSaving(true);
         let finalImage = fileData?.type.startsWith('image/') ? fileData.base64 : undefined;
-        
+
         // Resize image to save storage space
         if (finalImage) {
-            finalImage = await resizeImage(finalImage);
+          finalImage = await resizeImage(finalImage);
         }
 
         const newBill: Bill = {
@@ -100,7 +100,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
           products: (draftBill.products || []).map(p => ({
             ...p,
             id: p.id || uuidv4()
-          })) as Product[]
+          })) as BillProduct[]
         };
         onSave(newBill);
         reset();
@@ -114,7 +114,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
   };
 
   const addProduct = () => {
-    const newProduct: Product = {
+    const newProduct: BillProduct = {
       id: uuidv4(),
       name: '',
       code: '',
@@ -127,7 +127,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
     });
   };
 
-  const updateProduct = (index: number, field: keyof Product, value: any) => {
+  const updateProduct = (index: number, field: keyof BillProduct, value: any) => {
     const updatedProducts = [...(draftBill.products || [])];
     updatedProducts[index] = { ...updatedProducts[index], [field]: value };
     setDraftBill({ ...draftBill, products: updatedProducts });
@@ -149,7 +149,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4 sm:p-6 transition-opacity">
       <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        
+
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b border-slate-100">
           <h2 className="text-lg font-bold text-slate-800">
@@ -162,7 +162,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6">
-          
+
           {step === 'upload' && (
             <div className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-slate-100 transition-colors relative">
               {isAnalyzing ? (
@@ -191,7 +191,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
 
           {step === 'review' && (
             <div className="space-y-6">
-               {/* File Preview */}
+              {/* File Preview */}
               {fileData && (
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                   {fileData.type.startsWith('image/') ? (
@@ -209,7 +209,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                     <p className="text-sm font-medium text-slate-800 truncate">{fileData.name}</p>
                     <p className="text-xs text-slate-500 uppercase">{fileData.type.split('/')[1]}</p>
                   </div>
-                  <button 
+                  <button
                     onClick={() => setStep('upload')}
                     className="text-xs text-primary-600 font-semibold hover:underline"
                   >
@@ -222,10 +222,10 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                 <div className="grid grid-cols-1 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-slate-500 mb-1">Merchant</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={draftBill.merchantName || ''}
-                      onChange={e => setDraftBill({...draftBill, merchantName: e.target.value})}
+                      onChange={e => setDraftBill({ ...draftBill, merchantName: e.target.value })}
                       className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-800 font-semibold"
                     />
                   </div>
@@ -233,19 +233,19 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-slate-500 mb-1">Total Amount</label>
-                      <input 
-                        type="number" 
+                      <input
+                        type="number"
                         value={draftBill.totalAmount || ''}
-                        onChange={e => setDraftBill({...draftBill, totalAmount: parseFloat(e.target.value)})}
+                        onChange={e => setDraftBill({ ...draftBill, totalAmount: parseFloat(e.target.value) })}
                         className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-800 font-bold"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-500 mb-1">Date</label>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={draftBill.date || ''}
-                        onChange={e => setDraftBill({...draftBill, date: e.target.value})}
+                        onChange={e => setDraftBill({ ...draftBill, date: e.target.value })}
                         className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-800"
                       />
                     </div>
@@ -256,24 +256,24 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <h3 className="text-sm font-bold text-slate-700">Products</h3>
-                    <button 
+                    <button
                       onClick={addProduct}
                       className="text-xs flex items-center gap-1 text-primary-600 font-bold hover:text-primary-700"
                     >
                       <Plus size={14} /> Add Item
                     </button>
                   </div>
-                  
+
                   <div className="space-y-3">
                     {(draftBill.products || []).map((product, idx) => (
                       <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 relative group">
-                        <button 
+                        <button
                           onClick={() => removeProduct(idx)}
                           className="absolute top-2 right-2 p-1 text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                           <Trash2 size={14} />
                         </button>
-                        <input 
+                        <input
                           type="text"
                           placeholder="Product Name"
                           value={product.name}
@@ -283,7 +283,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                         <div className="grid grid-cols-3 gap-2">
                           <div>
                             <label className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Code</label>
-                            <input 
+                            <input
                               type="text"
                               value={product.code}
                               onChange={e => updateProduct(idx, 'code', e.target.value)}
@@ -292,7 +292,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                           </div>
                           <div>
                             <label className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Price</label>
-                            <input 
+                            <input
                               type="number"
                               value={product.price}
                               onChange={e => updateProduct(idx, 'price', parseFloat(e.target.value))}
@@ -301,7 +301,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
                           </div>
                           <div>
                             <label className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Qty</label>
-                            <input 
+                            <input
                               type="number"
                               value={product.quantity}
                               onChange={e => updateProduct(idx, 'quantity', parseInt(e.target.value))}
@@ -324,7 +324,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
         {/* Footer */}
         {step === 'review' && (
           <div className="p-4 bg-slate-50 border-t border-slate-200">
-            <button 
+            <button
               onClick={handleSave}
               disabled={isSaving}
               className="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary-500/30 active:scale-[0.98] transition-all disabled:opacity-70 disabled:active:scale-100"
