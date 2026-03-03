@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from database import get_db
-from models import User, Bill, Product
+from models import User, Bill, Product, BillProduct
 from schemas import BillCreate, BillUpdate, BillResponse
 from auth import get_current_user
 
@@ -44,8 +44,20 @@ def create_bill(
     
     if hasattr(bill_data, 'products') and bill_data.products:
         for p in bill_data.products:
-            new_prod = Product(**p.model_dump(), bill_id=new_bill.id)
-            db.add(new_prod)
+            # Check for existing product
+            existing_prod = db.query(Product).filter(Product.name == p.name, Product.code == p.code).first()
+            if existing_prod:
+                existing_prod.total_quantity += p.quantity
+                prod_id = existing_prod.id
+            else:
+                new_prod = Product(name=p.name, code=p.code, total_quantity=p.quantity)
+                db.add(new_prod)
+                db.flush() # get new product id
+                prod_id = new_prod.id
+            
+            bp = BillProduct(bill_id=new_bill.id, product_id=prod_id, date=new_bill.date, price=p.price, quantity=p.quantity)
+            db.add(bp)
+            
         db.commit()
         db.refresh(new_bill)
     
@@ -98,12 +110,28 @@ def update_bill(
         setattr(bill, key, value)
     
     if products_data is not None:
-        db.query(Product).filter(Product.bill_id == bill_id).delete()
+        # Subtract old quantities
+        existing_bps = db.query(BillProduct).filter(BillProduct.bill_id == bill_id).all()
+        for ebp in existing_bps:
+            ep = db.query(Product).filter(Product.id == ebp.product_id).first()
+            if ep:
+                ep.total_quantity -= ebp.quantity
+        db.query(BillProduct).filter(BillProduct.bill_id == bill_id).delete()
+        
         for p_data in products_data:
-            # p_data is a dict here since it came from model_dump
-            new_prod = Product(**p_data, bill_id=bill_id)
-            db.add(new_prod)
-    
+            existing_prod = db.query(Product).filter(Product.name == p_data['name'], Product.code == p_data.get('code')).first()
+            if existing_prod:
+                existing_prod.total_quantity += p_data.get('quantity', 1)
+                prod_id = existing_prod.id
+            else:
+                new_prod = Product(name=p_data['name'], code=p_data.get('code'), total_quantity=p_data.get('quantity', 1))
+                db.add(new_prod)
+                db.flush()
+                prod_id = new_prod.id
+            
+            bp = BillProduct(bill_id=bill_id, product_id=prod_id, date=bill.date, price=p_data['price'], quantity=p_data.get('quantity', 1))
+            db.add(bp)
+            
     db.commit()
     db.refresh(bill)
     
@@ -127,6 +155,12 @@ def delete_bill(
             detail="Bill not found"
         )
     
+    existing_bps = db.query(BillProduct).filter(BillProduct.bill_id == bill_id).all()
+    for ebp in existing_bps:
+        ep = db.query(Product).filter(Product.id == ebp.product_id).first()
+        if ep:
+            ep.total_quantity -= ebp.quantity
+            
     db.delete(bill)
     db.commit()
     

@@ -31,17 +31,29 @@ class Bill(Base):
 
     # Relationship
     owner = relationship("User", back_populates="bills")
-    products = relationship("Product", back_populates="bill", cascade="all, delete-orphan")
+    products = relationship("BillProduct", back_populates="bill", cascade="all, delete-orphan")
 
 class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
-    bill_id = Column(Integer, ForeignKey("bills.id"), nullable=False)
     name = Column(String, nullable=False)
     code = Column(String, nullable=True)
+    total_quantity = Column(Integer, default=0)
+
+    # Relationship
+    bill_products = relationship("BillProduct", back_populates="product")
+
+class BillProduct(Base):
+    __tablename__ = "bill_products"
+
+    id = Column(Integer, primary_key=True, index=True)
+    bill_id = Column(Integer, ForeignKey("bills.id"), nullable=False, index=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    date = Column(String, nullable=False)  # copied from bill
     price = Column(Float, nullable=False)
     quantity = Column(Integer, default=1)
 
-    # Relationship
+    # Relationships
     bill = relationship("Bill", back_populates="products")
+    product = relationship("Product", back_populates="bill_products")

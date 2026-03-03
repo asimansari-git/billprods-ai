@@ -90,3 +90,22 @@ export const deleteBill = async (id: string | number) => {
 export const calculateTotal = (bills: any[]): number => {
     return bills.reduce((acc, bill) => acc + (bill.totalAmount || 0), 0);
 };
+
+export const getProducts = async (): Promise<any[]> => {
+    const response = await authFetch('/products');
+    if (!response.ok) throw new Error('Failed to fetch products');
+    const data = await response.json();
+    return data.map((prod: any) => ({
+        id: prod.id,
+        name: prod.name,
+        code: prod.code,
+        totalQuantity: prod.total_quantity,
+        history: (prod.history || []).map((h: any) => ({
+            id: h.id,
+            billId: h.bill_id,
+            date: h.date,
+            price: h.price,
+            quantity: h.quantity
+        }))
+    }));
+};

@@ -1,9 +1,27 @@
+export interface ProductHistory {
+  id: string;
+  billId: string;
+  date: string;
+  price: number;
+  quantity: number;
+}
+
 export interface Product {
   id: string;
   name: string;
   code: string;
+  totalQuantity: number;
+  history: ProductHistory[];
+}
+
+export interface BillProduct {
+  id?: string;
+  productId?: string;
+  name: string;
+  code: string;
   price: number;
   quantity: number;
+  date?: string;
 }
 
 export interface Bill {
@@ -15,7 +33,7 @@ export interface Bill {
   category: string;
   description: string;
   originalImage?: string; // Base64 string for thumbnail
-  products: Product[];
+  products: BillProduct[];
 }
 
 export interface ChatMessage {

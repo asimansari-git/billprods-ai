@@ -30,18 +30,47 @@ class TokenData(BaseModel):
 class ProductBase(BaseModel):
     name: str
     code: Optional[str] = None
-    price: float
-    quantity: int = 1
 
 class ProductCreate(ProductBase):
     pass
 
 class ProductResponse(ProductBase):
     id: int
-    bill_id: int
+    total_quantity: int
 
     class Config:
         from_attributes = True
+
+class BillProductCreate(BaseModel):
+    name: str
+    code: Optional[str] = None
+    price: float
+    quantity: int = 1
+
+class BillProductResponse(BaseModel):
+    id: int
+    product_id: int
+    name: str
+    code: Optional[str] = None
+    price: float
+    quantity: int
+    date: str
+
+    class Config:
+        from_attributes = True
+
+class ProductHistory(BaseModel):
+    id: int
+    bill_id: int
+    date: str
+    price: float
+    quantity: int
+
+    class Config:
+        from_attributes = True
+
+class ProductWithHistoryResponse(ProductResponse):
+    history: List[ProductHistory] = []
 
 # Bill Schemas
 class BillBase(BaseModel):
@@ -54,7 +83,7 @@ class BillBase(BaseModel):
     image_data: Optional[str] = None
 
 class BillCreate(BillBase):
-    products: Optional[List[ProductCreate]] = []
+    products: Optional[List[BillProductCreate]] = []
 
 class BillUpdate(BaseModel):
     merchant_name: Optional[str] = None
@@ -64,13 +93,13 @@ class BillUpdate(BaseModel):
     category: Optional[str] = None
     description: Optional[str] = None
     image_data: Optional[str] = None
-    products: Optional[List[ProductCreate]] = None
+    products: Optional[List[BillProductCreate]] = None
 
 class BillResponse(BillBase):
     id: int
     user_id: int
     created_at: datetime
-    products: List[ProductResponse] = []
+    products: List[BillProductResponse] = []
 
     class Config:
         from_attributes = True
