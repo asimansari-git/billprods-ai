@@ -109,3 +109,29 @@ export const getProducts = async (): Promise<any[]> => {
         }))
     }));
 };
+
+// AI methods
+export const scanBill = async (base64Data: string, mimeType: string) => {
+    const response = await authFetch('/ai/scan-bill', {
+        method: 'POST',
+        body: JSON.stringify({
+            image_data: base64Data,
+            mime_type: mimeType
+        })
+    });
+    if (!response.ok) throw new Error('Failed to scan bill');
+    return response.json();
+};
+
+export const chatWithAI = async (message: string, history: any[]) => {
+    const response = await authFetch('/ai/chat', {
+        method: 'POST',
+        body: JSON.stringify({
+            message,
+            history
+        })
+    });
+    if (!response.ok) throw new Error('Failed to chat with AI');
+    const data = await response.json();
+    return data.response;
+};

@@ -9,6 +9,7 @@ from database import get_db
 from models import User, Bill
 from schemas import BillScanRequest, ChatMessageRequest, ChatMessageResponse
 from auth import get_current_user
+from prompts import get_scan_bill_prompt
 
 load_dotenv()
 
@@ -26,6 +27,8 @@ def scan_bill(
     request: BillScanRequest,
     current_user: User = Depends(get_current_user)
 ):
+    print("Request arrived from user")
+    print("Request from user: ",request.mime_type)
     """Analyze a bill image and extract information using Gemini AI."""
     try:
         response = ai.models.generate_content(
@@ -39,7 +42,7 @@ def scan_bill(
                         }
                     },
                     {
-                        'text': "Extract the following details from the receipt image: Merchant Name, Total Amount, Date (YYYY-MM-DD), Category (Groceries, Utilities, Dining, Transport, Shopping, Healthcare, Other), and a brief Description. Return the result in JSON format."
+                        'text': get_scan_bill_prompt()
                     }
                 ]
             },
@@ -53,13 +56,27 @@ def scan_bill(
                         'date': {'type': genai.types.Type.STRING},
                         'category': {'type': genai.types.Type.STRING},
                         'description': {'type': genai.types.Type.STRING},
-                        'currency': {'type': genai.types.Type.STRING, 'description': "Currency symbol, default to $"}
+                        'currency': {'type': genai.types.Type.STRING, 'description': "Currency symbol, default to $"},
+                        'products': {
+                            'type': genai.types.Type.ARRAY,
+                            'items': {
+                                'type': genai.types.Type.OBJECT,
+                                'properties': {
+                                    'name': {'type': genai.types.Type.STRING},
+                                    'code': {'type': genai.types.Type.STRING},
+                                    'price': {'type': genai.types.Type.NUMBER},
+                                    'quantity': {'type': genai.types.Type.NUMBER}
+                                },
+                                'required': ["name", "price"]
+                            }
+                        }
                     },
                     'required': ["merchantName", "totalAmount"]
                 }
             }
         )
 
+        print("Response from AI: ",response)
         text = response.text
         if not text:
             raise HTTPException(

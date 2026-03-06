@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Camera, X, Check, Loader2, FileText, File as FileIcon, Plus, Trash2 } from './Icons';
 import { analyzeBillFile, fileToGenerativePart } from '../services/geminiService';
+import * as API from '../services/apiService';
 import { Bill, BillProduct } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -62,8 +63,8 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
           name: file.name
         });
 
-        // Analyze
-        const data = await analyzeBillFile(base64Data, file.type);
+        // Analyze using Backend API
+        const data = await API.scanBill(base64Data, file.type);
 
         setDraftBill(data);
         setStep('review');
