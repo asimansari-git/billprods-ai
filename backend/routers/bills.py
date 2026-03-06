@@ -18,7 +18,35 @@ def get_bills(
 ):
     """Get all bills for the current user."""
     bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc()).offset(skip).limit(limit).all()
-    return bills
+    
+    # Manually format response to include product names/codes from relationship
+    return [
+        {
+            "id": bill.id,
+            "user_id": bill.user_id,
+            "merchant_name": bill.merchant_name,
+            "date": bill.date,
+            "total_amount": bill.total_amount,
+            "currency": bill.currency,
+            "category": bill.category,
+            "description": bill.description,
+            "image_data": bill.image_data,
+            "created_at": bill.created_at,
+            "products": [
+                {
+                    "id": bp.id,
+                    "product_id": bp.product_id,
+                    "name": bp.product.name if bp.product else "Unknown",
+                    "code": bp.product.code if bp.product else None,
+                    "price": bp.price,
+                    "quantity": bp.quantity,
+                    "date": bp.date
+                }
+                for bp in bill.products
+            ]
+        }
+        for bill in bills
+    ]
 
 @router.post("", response_model=BillResponse, status_code=status.HTTP_201_CREATED)
 def create_bill(
@@ -38,30 +66,65 @@ def create_bill(
         image_data=bill_data.image_data
     )
     
-    db.add(new_bill)
-    db.commit()
-    db.refresh(new_bill)
+    try:
+        db.add(new_bill)
+        db.flush()
+        print(f"Bill created: {new_bill.id}")
     
-    if hasattr(bill_data, 'products') and bill_data.products:
-        for p in bill_data.products:
-            # Check for existing product
-            existing_prod = db.query(Product).filter(Product.name == p.name, Product.code == p.code).first()
-            if existing_prod:
-                existing_prod.total_quantity += p.quantity
-                prod_id = existing_prod.id
-            else:
-                new_prod = Product(name=p.name, code=p.code, total_quantity=p.quantity)
-                db.add(new_prod)
-                db.flush() # get new product id
-                prod_id = new_prod.id
+        if hasattr(bill_data, 'products') and bill_data.products:
+            for p in bill_data.products:
+                # Check for existing product
+                existing_prod = db.query(Product).filter(Product.name == p.name, Product.code == p.code).first()
+                if existing_prod:
+                    print(f"Existing product: {existing_prod.id}")
+                    existing_prod.total_quantity += p.quantity
+                    prod_id = existing_prod.id
+                else:
+                    new_prod = Product(name=p.name, code=p.code, total_quantity=p.quantity)
+                    db.add(new_prod)
+                    db.flush() # get new product id
+                    prod_id = new_prod.id
+                    print(f"New product created: {new_prod.id}")
             
-            bp = BillProduct(bill_id=new_bill.id, product_id=prod_id, date=new_bill.date, price=p.price, quantity=p.quantity)
-            db.add(bp)
+                bp = BillProduct(bill_id=new_bill.id, product_id=prod_id, date=new_bill.date, price=p.price, quantity=p.quantity)
+                db.add(bp)
+                db.flush()
+                print(f"Bill products created: {bp.id}")
             
         db.commit()
         db.refresh(new_bill)
+    except Exception as e:
+        print(f"Error creating bill: {e}")
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
     
-    return new_bill
+    return {
+        "id": new_bill.id,
+        "user_id": new_bill.user_id,
+        "merchant_name": new_bill.merchant_name,
+        "date": new_bill.date,
+        "total_amount": new_bill.total_amount,
+        "currency": new_bill.currency,
+        "category": new_bill.category,
+        "description": new_bill.description,
+        "image_data": new_bill.image_data,
+        "created_at": new_bill.created_at,
+        "products": [
+            {
+                "id": bp.id,
+                "product_id": bp.product_id,
+                "name": bp.product.name if bp.product else "Unknown",
+                "code": bp.product.code if bp.product else None,
+                "price": bp.price,
+                "quantity": bp.quantity,
+                "date": bp.date
+            }
+            for bp in new_bill.products
+        ]
+    }
 
 @router.get("/{bill_id}", response_model=BillResponse)
 def get_bill(
@@ -81,7 +144,30 @@ def get_bill(
             detail="Bill not found"
         )
     
-    return bill
+    return {
+        "id": bill.id,
+        "user_id": bill.user_id,
+        "merchant_name": bill.merchant_name,
+        "date": bill.date,
+        "total_amount": bill.total_amount,
+        "currency": bill.currency,
+        "category": bill.category,
+        "description": bill.description,
+        "image_data": bill.image_data,
+        "created_at": bill.created_at,
+        "products": [
+            {
+                "id": bp.id,
+                "product_id": bp.product_id,
+                "name": bp.product.name if bp.product else "Unknown",
+                "code": bp.product.code if bp.product else None,
+                "price": bp.price,
+                "quantity": bp.quantity,
+                "date": bp.date
+            }
+            for bp in bill.products
+        ]
+    }
 
 @router.put("/{bill_id}", response_model=BillResponse)
 def update_bill(
@@ -135,7 +221,30 @@ def update_bill(
     db.commit()
     db.refresh(bill)
     
-    return bill
+    return {
+        "id": bill.id,
+        "user_id": bill.user_id,
+        "merchant_name": bill.merchant_name,
+        "date": bill.date,
+        "total_amount": bill.total_amount,
+        "currency": bill.currency,
+        "category": bill.category,
+        "description": bill.description,
+        "image_data": bill.image_data,
+        "created_at": bill.created_at,
+        "products": [
+            {
+                "id": bp.id,
+                "product_id": bp.product_id,
+                "name": bp.product.name if bp.product else "Unknown",
+                "code": bp.product.code if bp.product else None,
+                "price": bp.price,
+                "quantity": bp.quantity,
+                "date": bp.date
+            }
+            for bp in bill.products
+        ]
+    }
 
 @router.delete("/{bill_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_bill(
