@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Markdown from 'react-markdown';
 import { Bill, ChatMessage } from '../types';
-import { chatWithFinancialData } from '../services/geminiService';
+import * as API from '../services/apiService';
 import { Send, Loader2 } from '../components/Icons';
 
 interface ChatViewProps {
@@ -50,8 +50,8 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
     }));
 
     try {
-      const responseText = await chatWithFinancialData(userMsg.text, bills, history);
-      
+      const responseText = await API.chatWithAI(userMsg.text, history);
+
       const aiMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'model',
@@ -82,8 +82,8 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((msg) => (
-          <div 
-            key={msg.id} 
+          <div
+            key={msg.id}
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             {msg.role === 'model' && (
@@ -91,12 +91,11 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               </div>
             )}
-            <div 
-              className={`max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm ${
-                msg.role === 'user' 
-                  ? 'bg-primary-600 text-white rounded-br-none' 
+            <div
+              className={`max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.role === 'user'
+                  ? 'bg-primary-600 text-white rounded-br-none'
                   : 'bg-white text-slate-700 border border-slate-100 rounded-bl-none'
-              }`}
+                }`}
             >
               {msg.role === 'model' ? (
                 <div className="[&>p]:mb-2 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:pl-4 [&>ol]:list-decimal [&>ol]:pl-4 [&>strong]:font-bold [&>h3]:font-bold [&>h3]:mt-2 [&>h3]:mb-1">
@@ -110,11 +109,11 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
         ))}
         {isLoading && (
           <div className="flex justify-start">
-             <div className="w-8 h-8 mr-2" />
-             <div className="bg-white px-4 py-3 rounded-2xl rounded-bl-none border border-slate-100 shadow-sm flex items-center gap-2">
-               <Loader2 className="w-4 h-4 animate-spin text-primary-500" />
-               <span className="text-xs text-slate-400">Thinking...</span>
-             </div>
+            <div className="w-8 h-8 mr-2" />
+            <div className="bg-white px-4 py-3 rounded-2xl rounded-bl-none border border-slate-100 shadow-sm flex items-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-primary-500" />
+              <span className="text-xs text-slate-400">Thinking...</span>
+            </div>
           </div>
         )}
         <div ref={messagesEndRef} />
@@ -131,7 +130,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
             placeholder="Ask about your spending..."
             className="w-full pl-5 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-full focus:ring-2 focus:ring-primary-500 outline-none text-slate-800"
           />
-          <button 
+          <button
             onClick={handleSend}
             disabled={!input.trim() || isLoading}
             className="absolute right-2 top-2 p-1.5 bg-primary-600 text-white rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:hover:bg-primary-600 transition-colors"
