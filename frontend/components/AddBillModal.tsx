@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Camera, X, Check, Loader2, FileText, File as FileIcon, Plus, Trash2 } from './Icons';
-import { analyzeBillFile, fileToGenerativePart } from '../services/geminiService';
+import { fileToGenerativePart } from '../services/geminiService';
 import * as API from '../services/apiService';
 import { Bill, BillProduct } from '../types';
 import { v4 as uuidv4 } from 'uuid';
@@ -101,7 +101,8 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
           products: (draftBill.products || []).map(p => ({
             ...p,
             id: p.id || uuidv4()
-          })) as BillProduct[]
+          })) as BillProduct[],
+          decimals: draftBill.decimals
         };
         onSave(newBill);
         reset();

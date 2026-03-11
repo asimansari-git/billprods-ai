@@ -42,7 +42,8 @@ export const getBills = async () => {
         category: bill.category,
         description: bill.description,
         originalImage: bill.image_data,
-        products: bill.products || []
+        products: bill.products || [],
+        decimals: bill.decimals || 0
     }));
 };
 
@@ -55,7 +56,8 @@ export const saveBill = async (billData: any) => {
         category: billData.category,
         description: billData.description,
         image_data: billData.originalImage,
-        products: billData.products || []
+        products: billData.products || [],
+        decimals: billData.decimals || 0
     };
 
     const response = await authFetch('/bills', {
@@ -75,7 +77,8 @@ export const saveBill = async (billData: any) => {
         category: bill.category,
         description: bill.description,
         originalImage: bill.image_data,
-        products: bill.products || []
+        products: bill.products || [],
+        decimals: bill.decimals || 0
     };
 };
 
@@ -87,8 +90,10 @@ export const deleteBill = async (id: string | number) => {
     return true;
 };
 
-export const calculateTotal = (bills: any[]): number => {
-    return bills.reduce((acc, bill) => acc + (bill.totalAmount || 0), 0);
+export const getStats = async () => {
+    const response = await authFetch('/bills/stats/summary');
+    if (!response.ok) throw new Error('Failed to fetch stats');
+    return response.json();
 };
 
 export const getProducts = async (): Promise<any[]> => {
@@ -105,7 +110,8 @@ export const getProducts = async (): Promise<any[]> => {
             billId: h.bill_id,
             date: h.date,
             price: h.price,
-            quantity: h.quantity
+            quantity: h.quantity,
+            decimals: h.decimals || 0
         }))
     }));
 };

@@ -296,13 +296,24 @@ def get_stats(
     
     # Category breakdown
     category_totals = {}
+    total_items = 0
+    unique_product_names = set()
+    
     for bill in bills:
         if bill.category not in category_totals:
             category_totals[bill.category] = 0
         category_totals[bill.category] += bill.total_amount * (10 ** bill.decimals)
+        
+        # Count products
+        for bp in bill.products:
+            total_items += bp.quantity
+            if bp.product:
+                unique_product_names.add(bp.product.name)
     
     return {
         "total_spent": total_spent,
         "total_bills": len(bills),
+        "total_items": total_items,
+        "unique_items": len(unique_product_names),
         "category_breakdown": category_totals
     }

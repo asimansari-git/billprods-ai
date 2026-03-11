@@ -4,6 +4,7 @@ export interface ProductHistory {
   date: string;
   price: number;
   quantity: number;
+  decimals: number;
 }
 
 export interface Product {
@@ -22,6 +23,7 @@ export interface BillProduct {
   price: number;
   quantity: number;
   date?: string;
+  decimals?: number;
 }
 
 export interface Bill {
@@ -34,6 +36,7 @@ export interface Bill {
   description: string;
   originalImage?: string; // Base64 string for thumbnail
   products: BillProduct[];
+  decimals: number;
 }
 
 export interface ChatMessage {
@@ -49,4 +52,12 @@ export enum AppView {
   PRODUCTS = 'PRODUCTS',
   CHAT = 'CHAT',
   SETTINGS = 'SETTINGS',
+}
+
+export interface SummaryStats {
+  total_spent: number;
+  total_bills: number;
+  total_items: number;
+  unique_items: number;
+  category_breakdown: Record<string, number>;
 }
