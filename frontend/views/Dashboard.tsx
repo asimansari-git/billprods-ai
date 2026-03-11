@@ -1,21 +1,21 @@
 import React from 'react';
-import { Bill } from '../types';
+import { Bill, SummaryStats } from '../types';
 import BillCard from '../components/BillCard';
 import { TrendingUp, TrendingDown, Plus } from '../components/Icons';
 
 interface DashboardProps {
   bills: Bill[];
-  totalSpent: number;
+  stats: SummaryStats | null;
   onAddClick: () => void;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ bills, totalSpent, onAddClick }) => {
+const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
   const recentBills = bills.slice(0, 3);
-  
-  // Calculate product stats
-  const totalProducts = bills.reduce((acc, bill) => acc + (bill.products?.length || 0), 0);
   const allProducts = bills.flatMap(b => b.products || []);
-  const uniqueProducts = new Set(allProducts.map(p => p.name)).size;
+
+  if (!stats) {
+    return <div className="p-10 text-center">Loading stats...</div>;
+  }
 
   return (
     <div className="pb-24">
@@ -28,7 +28,7 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, totalSpent, onAddClick }) 
         <div className="flex justify-between items-start mb-6">
           <div>
             <p className="text-blue-100 text-sm font-medium mb-1">Total Purchase Value</p>
-            <h1 className="text-4xl font-bold tracking-tight">${totalSpent.toFixed(2)}</h1>
+            <h1 className="text-4xl font-bold tracking-tight">${stats.total_spent.toFixed(2)}</h1>
           </div>
           <button 
             onClick={onAddClick}
@@ -45,14 +45,14 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, totalSpent, onAddClick }) 
               <TrendingUp size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Total Items</span>
             </div>
-            <p className="text-xl font-bold">{totalProducts}</p>
+            <p className="text-xl font-bold">{stats.total_items}</p>
           </div>
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
             <div className="flex items-center gap-2 text-blue-300 mb-2">
               <TrendingDown size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Unique SKUs</span>
             </div>
-            <p className="text-xl font-bold">{uniqueProducts}</p>
+            <p className="text-xl font-bold">{stats.unique_items}</p>
           </div>
         </div>
       </div>

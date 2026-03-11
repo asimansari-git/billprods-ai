@@ -75,7 +75,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
         </div>
         <div>
           <h1 className="text-lg font-bold text-slate-900 leading-tight">Financial Assistant</h1>
-          <p className="text-xs text-slate-500">Powered by Gemini AI</p>
+          <p className="text-xs text-slate-500">Powered by BillProds AI</p>
         </div>
       </div>
 
@@ -93,8 +93,8 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
             )}
             <div
               className={`max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.role === 'user'
-                  ? 'bg-primary-600 text-white rounded-br-none'
-                  : 'bg-white text-slate-700 border border-slate-100 rounded-bl-none'
+                ? 'bg-primary-600 text-white rounded-br-none'
+                : 'bg-white text-slate-700 border border-slate-100 rounded-bl-none'
                 }`}
             >
               {msg.role === 'model' ? (

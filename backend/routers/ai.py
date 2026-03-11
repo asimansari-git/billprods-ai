@@ -53,7 +53,7 @@ def scan_bill(
                     'properties': {
                         'merchantName': {'type': genai.types.Type.STRING},
                         'totalAmount': {'type': genai.types.Type.NUMBER},
-                        'decimals': {'type': genai.types.Type.NUMBER, 'description': "Number of decimals in the total amount."},
+                        'decimals': {'type': genai.types.Type.NUMBER, 'description': "Number of decimals in the bill amount."},
                         'date': {'type': genai.types.Type.STRING},
                         'category': {'type': genai.types.Type.STRING},
                         'description': {'type': genai.types.Type.STRING},

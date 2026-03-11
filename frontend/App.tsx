@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bill, AppView } from './types';
+import { Bill, AppView, SummaryStats } from './types';
 import * as API from './services/apiService';
 import { useAuth } from './contexts/AuthContext';
 import Dashboard from './views/Dashboard';
@@ -16,7 +16,7 @@ const App: React.FC = () => {
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
   const [bills, setBills] = useState<Bill[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [totalSpent, setTotalSpent] = useState(0);
+  const [stats, setStats] = useState<SummaryStats | null>(null);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -26,11 +26,14 @@ const App: React.FC = () => {
 
   const fetchBills = async () => {
     try {
-      const loadedBills = await API.getBills();
+      const [loadedBills, loadedStats] = await Promise.all([
+        API.getBills(),
+        API.getStats()
+      ]);
       setBills(loadedBills);
-      setTotalSpent(API.calculateTotal(loadedBills));
+      setStats(loadedStats);
     } catch (e) {
-      console.error("Failed to fetch bills", e);
+      console.error("Failed to fetch data", e);
     }
   };
 
@@ -85,7 +88,7 @@ const App: React.FC = () => {
   const renderView = () => {
     switch (currentView) {
       case AppView.DASHBOARD:
-        return <Dashboard bills={bills} totalSpent={totalSpent} onAddClick={() => setIsAddModalOpen(true)} />;
+        return <Dashboard bills={bills} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
       case AppView.BILLS:
         return <BillListView bills={bills} onDelete={handleDeleteBill} />;
       case AppView.PRODUCTS:
@@ -95,7 +98,7 @@ const App: React.FC = () => {
       case AppView.SETTINGS:
         return <SettingsView bills={bills} onImport={handleImportBills} onLogout={handleLogout} />;
       default:
-        return <Dashboard bills={bills} totalSpent={totalSpent} onAddClick={() => setIsAddModalOpen(true)} />;
+        return <Dashboard bills={bills} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
     }
   };
 
