@@ -46,6 +46,7 @@ class BillProductCreate(BaseModel):
     code: Optional[str] = None
     price: float
     quantity: int = 1
+    decimals: Optional[int] = 0
 
 class BillProductResponse(BaseModel):
     id: int
@@ -55,6 +56,7 @@ class BillProductResponse(BaseModel):
     price: float
     quantity: int
     date: str
+    decimals: int = 0
 
     class Config:
         from_attributes = True
@@ -65,6 +67,7 @@ class ProductHistory(BaseModel):
     date: str
     price: float
     quantity: int
+    decimals: int = 0
 
     class Config:
         from_attributes = True
@@ -81,6 +84,7 @@ class BillBase(BaseModel):
     category: str
     description: Optional[str] = None
     image_data: Optional[str] = None
+    decimals: Optional[int] = 0
 
 class BillCreate(BillBase):
     products: Optional[List[BillProductCreate]] = []
@@ -94,6 +98,7 @@ class BillUpdate(BaseModel):
     description: Optional[str] = None
     image_data: Optional[str] = None
     products: Optional[List[BillProductCreate]] = None
+    decimals: Optional[int] = None
 
 class BillResponse(BillBase):
     id: int

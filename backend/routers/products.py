@@ -31,7 +31,8 @@ def get_products(
             BillProduct.product_id == product.id,
             Bill.user_id == current_user.id
         ).order_by(BillProduct.date.desc()).all()
-        
+        for bp in history_records:
+            bp.price = bp.price * (10 ** bp.decimals)
         # Pydantic schema maps this directly using from_attributes=True when assigned
         product.history = history_records
         
