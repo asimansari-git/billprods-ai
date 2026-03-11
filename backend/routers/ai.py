@@ -9,7 +9,7 @@ from database import get_db
 from models import User, Bill
 from schemas import BillScanRequest, ChatMessageRequest, ChatMessageResponse
 from auth import get_current_user
-from prompts import get_scan_bill_prompt
+from prompts import get_scan_bill_prompt, get_chat_prompt
 
 load_dotenv()
 
@@ -53,10 +53,11 @@ def scan_bill(
                     'properties': {
                         'merchantName': {'type': genai.types.Type.STRING},
                         'totalAmount': {'type': genai.types.Type.NUMBER},
+                        'decimals': {'type': genai.types.Type.NUMBER, 'description': "Number of decimals in the total amount."},
                         'date': {'type': genai.types.Type.STRING},
                         'category': {'type': genai.types.Type.STRING},
                         'description': {'type': genai.types.Type.STRING},
-                        'currency': {'type': genai.types.Type.STRING, 'description': "Currency symbol, default to $"},
+                        'currency': {'type': genai.types.Type.STRING, 'description': "Currency symbol, default to ₹"},
                         'products': {
                             'type': genai.types.Type.ARRAY,
                             'items': {
@@ -65,7 +66,8 @@ def scan_bill(
                                     'name': {'type': genai.types.Type.STRING},
                                     'code': {'type': genai.types.Type.STRING},
                                     'price': {'type': genai.types.Type.NUMBER},
-                                    'quantity': {'type': genai.types.Type.NUMBER}
+                                    'quantity': {'type': genai.types.Type.NUMBER},
+                                    'decimals': {'type': genai.types.Type.NUMBER, 'description': "Number of decimals in the price."}
                                 },
                                 'required': ["name", "price"]
                             }
@@ -117,14 +119,9 @@ def chat(
         ]
 
         import json
-        system_instruction = f"""You are a helpful financial assistant for the "BillMind AI" application.
-        You have access to the user's bill history: {json.dumps(sanitized_bills)}.
-        
-        Your goal is to help users understand their spending, find specific bills, or get financial advice based on this data.
-        - Be concise and friendly.
-        - If asked about total spending, calculate it from the data provided.
-        - If asked about specific merchants or categories, filter the data provided.
-        - Format currency appropriately (e.g., $10.00)."""
+        print("befor system prompt")
+        system_instruction = get_chat_prompt(json.dumps(sanitized_bills))
+        print("after system prompt")
 
         chat = ai.chats.create(
             model='gemini-2.5-flash',

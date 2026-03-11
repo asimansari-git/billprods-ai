@@ -28,6 +28,11 @@ class Bill(Base):
     description = Column(String, nullable=True)
     image_data = Column(Text, nullable=True)  # Base64 encoded image
     created_at = Column(DateTime, default=datetime.utcnow)
+    decimals = Column(Integer, default=0)
+
+    @property
+    def real_total_amount(self) -> int:
+        return int(self.total_amount * (10 ** self.decimals)) if self.total_amount is not None else 0
 
     # Relationship
     owner = relationship("User", back_populates="bills")
@@ -53,6 +58,11 @@ class BillProduct(Base):
     date = Column(String, nullable=False)  # copied from bill
     price = Column(Float, nullable=False)
     quantity = Column(Integer, default=1)
+    decimals = Column(Integer, default=0)
+
+    @property
+    def real_price(self) -> int:
+        return int(self.price * (10 ** self.decimals)) if self.price is not None else 0
 
     # Relationships
     bill = relationship("Bill", back_populates="products")

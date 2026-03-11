@@ -26,7 +26,7 @@ def get_bills(
             "user_id": bill.user_id,
             "merchant_name": bill.merchant_name,
             "date": bill.date,
-            "total_amount": bill.total_amount,
+            "total_amount": bill.total_amount * (10 ** bill.decimals),
             "currency": bill.currency,
             "category": bill.category,
             "description": bill.description,
@@ -38,12 +38,14 @@ def get_bills(
                     "product_id": bp.product_id,
                     "name": bp.product.name if bp.product else "Unknown",
                     "code": bp.product.code if bp.product else None,
-                    "price": bp.price,
+                    "price": bp.price * (10 ** bp.decimals),
                     "quantity": bp.quantity,
-                    "date": bp.date
+                    "date": bp.date,
+                    "decimals": bp.decimals
                 }
                 for bp in bill.products
-            ]
+            ],
+            "decimals": bill.decimals
         }
         for bill in bills
     ]
@@ -63,7 +65,8 @@ def create_bill(
         currency=bill_data.currency,
         category=bill_data.category,
         description=bill_data.description,
-        image_data=bill_data.image_data
+        image_data=bill_data.image_data,
+        decimals=bill_data.decimals
     )
     
     try:
@@ -86,7 +89,7 @@ def create_bill(
                     prod_id = new_prod.id
                     print(f"New product created: {new_prod.id}")
             
-                bp = BillProduct(bill_id=new_bill.id, product_id=prod_id, date=new_bill.date, price=p.price, quantity=p.quantity)
+                bp = BillProduct(bill_id=new_bill.id, product_id=prod_id, date=new_bill.date, price=p.price, quantity=p.quantity, decimals=p.decimals)
                 db.add(bp)
                 db.flush()
                 print(f"Bill products created: {bp.id}")
@@ -120,10 +123,12 @@ def create_bill(
                 "code": bp.product.code if bp.product else None,
                 "price": bp.price,
                 "quantity": bp.quantity,
-                "date": bp.date
+                "date": bp.date,
+                "decimals": bp.decimals
             }
             for bp in new_bill.products
-        ]
+        ],
+        "decimals": new_bill.decimals
     }
 
 @router.get("/{bill_id}", response_model=BillResponse)
@@ -149,7 +154,7 @@ def get_bill(
         "user_id": bill.user_id,
         "merchant_name": bill.merchant_name,
         "date": bill.date,
-        "total_amount": bill.total_amount,
+        "total_amount": bill.total_amount * (10 ** bill.decimals),
         "currency": bill.currency,
         "category": bill.category,
         "description": bill.description,
@@ -161,12 +166,14 @@ def get_bill(
                 "product_id": bp.product_id,
                 "name": bp.product.name if bp.product else "Unknown",
                 "code": bp.product.code if bp.product else None,
-                "price": bp.price,
+                "price": bp.price * (10 ** bp.decimals),
                 "quantity": bp.quantity,
-                "date": bp.date
+                "date": bp.date,
+                "decimals": bp.decimals
             }
             for bp in bill.products
-        ]
+        ],
+        "decimals": bill.decimals
     }
 
 @router.put("/{bill_id}", response_model=BillResponse)
@@ -215,7 +222,7 @@ def update_bill(
                 db.flush()
                 prod_id = new_prod.id
             
-            bp = BillProduct(bill_id=bill_id, product_id=prod_id, date=bill.date, price=p_data['price'], quantity=p_data.get('quantity', 1))
+            bp = BillProduct(bill_id=bill_id, product_id=prod_id, date=bill.date, price=p_data['price'], quantity=p_data.get('quantity', 1), decimals=p_data.get('decimals', 0))
             db.add(bp)
             
     db.commit()
@@ -240,10 +247,12 @@ def update_bill(
                 "code": bp.product.code if bp.product else None,
                 "price": bp.price,
                 "quantity": bp.quantity,
-                "date": bp.date
+                "date": bp.date,
+                "decimals": bp.decimals
             }
             for bp in bill.products
-        ]
+        ],
+        "decimals": bill.decimals
     }
 
 @router.delete("/{bill_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -283,14 +292,14 @@ def get_stats(
     """Get spending statistics for the current user."""
     bills = db.query(Bill).filter(Bill.user_id == current_user.id).all()
     
-    total_spent = sum(bill.total_amount for bill in bills)
+    total_spent = sum(bill.total_amount * (10 ** bill.decimals) for bill in bills)
     
     # Category breakdown
     category_totals = {}
     for bill in bills:
         if bill.category not in category_totals:
             category_totals[bill.category] = 0
-        category_totals[bill.category] += bill.total_amount
+        category_totals[bill.category] += bill.total_amount * (10 ** bill.decimals)
     
     return {
         "total_spent": total_spent,
