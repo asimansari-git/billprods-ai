@@ -85,6 +85,7 @@ class BillBase(BaseModel):
     description: Optional[str] = None
     image_data: Optional[str] = None
     decimals: Optional[int] = 0
+    mime_type: Optional[str] = None
 
 class BillCreate(BillBase):
     products: Optional[List[BillProductCreate]] = []
@@ -99,6 +100,7 @@ class BillUpdate(BaseModel):
     image_data: Optional[str] = None
     products: Optional[List[BillProductCreate]] = None
     decimals: Optional[int] = None
+    mime_type: Optional[str] = None
 
 class BillResponse(BillBase):
     id: int

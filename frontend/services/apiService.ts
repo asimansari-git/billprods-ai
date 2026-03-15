@@ -43,7 +43,8 @@ export const getBills = async () => {
         description: bill.description,
         originalImage: bill.image_data,
         products: bill.products || [],
-        decimals: bill.decimals || 0
+        decimals: bill.decimals || 0,
+        mimeType: bill.mime_type
     }));
 };
 
@@ -57,7 +58,8 @@ export const saveBill = async (billData: any) => {
         description: billData.description,
         image_data: billData.originalImage,
         products: billData.products || [],
-        decimals: billData.decimals || 0
+        decimals: billData.decimals || 0,
+        mime_type: billData.mimeType
     };
 
     const response = await authFetch('/bills', {
@@ -78,7 +80,8 @@ export const saveBill = async (billData: any) => {
         description: bill.description,
         originalImage: bill.image_data,
         products: bill.products || [],
-        decimals: bill.decimals || 0
+        decimals: bill.decimals || 0,
+        mimeType: bill.mime_type
     };
 };
 
