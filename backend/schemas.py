@@ -80,7 +80,7 @@ class BillBase(BaseModel):
     merchant_name: str
     date: str
     total_amount: float
-    currency: str = "$"
+    currency: str = "₹"
     category: str
     description: Optional[str] = None
     image_data: Optional[str] = None

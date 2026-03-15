@@ -17,7 +17,7 @@ const BillCard: React.FC<BillCardProps> = ({ bill, onDelete }) => {
         <div className="flex justify-between items-start">
           <h3 className="font-bold text-slate-800 truncate pr-2">{bill.merchantName}</h3>
           <span className="font-bold text-slate-900 whitespace-nowrap">
-            {bill.currency || '$'}{bill.totalAmount?.toFixed(2) || '0.00'}
+            {bill.currency || '₹'}{bill.totalAmount?.toFixed(2) || '0.00'}
           </span>
         </div>
         <div className="flex justify-between items-center mt-1">

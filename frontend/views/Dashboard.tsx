@@ -21,16 +21,16 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
     <div className="pb-24">
       {/* Blue Header Section */}
       <div className="bg-gradient-to-br from-primary-600 to-primary-800 pt-10 pb-20 px-6 rounded-b-[2.5rem] shadow-xl text-white relative overflow-hidden">
-         {/* Decorative Background Elements */}
-         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-         <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-300 opacity-10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none"></div>
+        {/* Decorative Background Elements */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-300 opacity-10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none"></div>
 
         <div className="flex justify-between items-start mb-6">
           <div>
             <p className="text-blue-100 text-sm font-medium mb-1">Total Purchase Value</p>
-            <h1 className="text-4xl font-bold tracking-tight">${stats.total_spent.toFixed(2)}</h1>
+            <h1 className="text-4xl font-bold tracking-tight">₹{stats.total_spent.toFixed(2)}</h1>
           </div>
-          <button 
+          <button
             onClick={onAddClick}
             className="bg-white/20 hover:bg-white/30 transition-colors p-2.5 rounded-full backdrop-blur-sm cursor-pointer active:scale-95"
             aria-label="Add new bill"
@@ -65,7 +65,7 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
             <span className="text-sm text-primary-600 font-medium">View all</span>
           )}
         </div>
-        
+
         {bills.length === 0 ? (
           <div className="text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300">
             <p className="text-slate-400">No purchase bills yet. Tap + to add one!</p>
@@ -91,7 +91,7 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
                   <p className="text-xs text-slate-400 font-mono">{product.code || 'NO-CODE'}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-primary-600">${product.price.toFixed(2)}</p>
+                  <p className="font-bold text-primary-600">₹{product.price.toFixed(2)}</p>
                   <p className="text-[10px] text-slate-400 uppercase font-bold">Qty: {product.quantity}</p>
                 </div>
               </div>

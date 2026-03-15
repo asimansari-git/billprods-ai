@@ -1,13 +1,13 @@
 import React from 'react';
-import { 
-  Home, 
-  Receipt, 
-  MessageSquare, 
-  Plus, 
-  Camera, 
-  X, 
-  Check, 
-  Loader2, 
+import {
+  Home,
+  Receipt,
+  MessageSquare,
+  Plus,
+  Camera,
+  X,
+  Check,
+  Loader2,
   Send,
   Trash2,
   TrendingUp,
@@ -18,18 +18,19 @@ import {
   Upload,
   FileText,
   File,
-  Package
+  Package,
+  LogOut
 } from 'lucide-react';
 
-export { 
-  Home, 
-  Receipt, 
-  MessageSquare, 
-  Plus, 
-  Camera, 
-  X, 
-  Check, 
-  Loader2, 
+export {
+  Home,
+  Receipt,
+  MessageSquare,
+  Plus,
+  Camera,
+  X,
+  Check,
+  Loader2,
   Send,
   Trash2,
   TrendingUp,
@@ -40,5 +41,6 @@ export {
   Upload,
   FileText,
   File,
-  Package
+  Package,
+  LogOut
 };

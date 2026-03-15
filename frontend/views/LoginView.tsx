@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { LogIn, UserPlus, Mail, Lock } from 'lucide-react';
+import { LogIn, UserPlus, Mail, Lock, Receipt, Package } from 'lucide-react';
 
 const LoginView: React.FC = () => {
     const [isLogin, setIsLogin] = useState(true);
@@ -34,11 +34,12 @@ const LoginView: React.FC = () => {
             <div className="w-full max-w-md">
                 {/* Logo/Header */}
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-4">
-                        <span className="text-3xl">💰</span>
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-4 text-white shadow-lg space-x-0.5">
+                        <Receipt className="w-7 h-7" />
+                        {/* <Package className="w-7 h-7" /> */}
                     </div>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">BillMind AI</h1>
-                    <p className="text-gray-600">Smart bill tracker & financial assistant</p>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-2">BillProds AI</h1>
+                    <p className="text-gray-600">Smart products & bills tracker</p>
                 </div>
 
                 {/* Login/Register Form */}
@@ -47,8 +48,8 @@ const LoginView: React.FC = () => {
                         <button
                             onClick={() => setIsLogin(true)}
                             className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
-                                    ? 'bg-blue-600 text-white shadow-lg'
-                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                ? 'bg-blue-600 text-white shadow-lg'
+                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                 }`}
                         >
                             <LogIn className="inline w-4 h-4 mr-2" />
@@ -57,8 +58,8 @@ const LoginView: React.FC = () => {
                         <button
                             onClick={() => setIsLogin(false)}
                             className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
-                                    ? 'bg-blue-600 text-white shadow-lg'
-                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                ? 'bg-blue-600 text-white shadow-lg'
+                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                 }`}
                         >
                             <UserPlus className="inline w-4 h-4 mr-2" />

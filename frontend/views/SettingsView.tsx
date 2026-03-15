@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Bill } from '../types';
-import { Download, Upload, Trash2, Check } from '../components/Icons';
+import { Download, Upload, LogOut, Check } from '../components/Icons';
 import * as Storage from '../services/storageService';
 
 interface SettingsViewProps {
@@ -106,7 +106,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
           <button onClick={handleLogout} className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group">
             <div className="flex items-center gap-3">
               <div className="bg-slate-50 text-slate-600 p-2 rounded-lg group-hover:bg-slate-100 transition-colors">
-                <Trash2 size={20} />
+                <LogOut size={20} />
               </div>
               <div>
                 <span className="block text-sm font-medium text-slate-700">Logout</span>
