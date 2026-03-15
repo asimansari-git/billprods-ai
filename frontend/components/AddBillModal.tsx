@@ -102,7 +102,8 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
             ...p,
             id: p.id || uuidv4()
           })) as BillProduct[],
-          decimals: draftBill.decimals
+          decimals: draftBill.decimals,
+          mimeType: (draftBill as any).mime_type || fileData?.type
         };
         onSave(newBill);
         reset();

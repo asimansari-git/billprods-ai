@@ -29,10 +29,13 @@ class Bill(Base):
     image_data = Column(Text, nullable=True)  # Base64 encoded image
     created_at = Column(DateTime, default=datetime.utcnow)
     decimals = Column(Integer, default=0)
+    mime_type = Column(String, nullable=True)
 
     @property
     def real_total_amount(self) -> int:
-        return int(self.total_amount * (10 ** self.decimals)) if self.total_amount is not None else 0
+        if self.mime_type and self.mime_type.startswith('image/'):
+            return int(self.total_amount * (10 ** self.decimals)) if self.total_amount is not None else 0
+        return int(self.total_amount) if self.total_amount is not None else 0
 
     # Relationship
     owner = relationship("User", back_populates="bills")
@@ -62,7 +65,9 @@ class BillProduct(Base):
 
     @property
     def real_price(self) -> int:
-        return int(self.price * (10 ** self.decimals)) if self.price is not None else 0
+        if self.bill and self.bill.mime_type and self.bill.mime_type.startswith('image/'):
+            return int(self.price * (10 ** self.decimals)) if self.price is not None else 0
+        return int(self.price) if self.price is not None else 0
 
     # Relationships
     bill = relationship("Bill", back_populates="products")

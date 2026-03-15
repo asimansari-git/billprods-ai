@@ -87,7 +87,9 @@ def scan_bill(
             )
         
         import json
-        return json.loads(text)
+        result = json.loads(text)
+        result["mime_type"] = request.mime_type
+        return result
     
     except Exception as e:
         raise HTTPException(
