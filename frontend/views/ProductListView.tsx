@@ -83,7 +83,7 @@ const ProductListView: React.FC = () => {
                             <span className="text-slate-500 text-xs font-mono">{historyItem.date}</span>
                             <span className="text-slate-700 font-medium">Qty: {historyItem.quantity}</span>
                           </div>
-                          <span className="font-bold text-slate-800">${historyItem.price.toFixed(2)}</span>
+                          <span className="font-bold text-slate-800">₹{historyItem.price.toFixed(2)}</span>
                         </div>
                       ))}
                     </div>
