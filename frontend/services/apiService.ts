@@ -99,24 +99,41 @@ export const getStats = async () => {
     return response.json();
 };
 
-export const getProducts = async (): Promise<any[]> => {
-    const response = await authFetch('/products');
+export const getProducts = async (cursor?: number, limit: number = 20): Promise<{ products: any[], nextCursor: number | null }> => {
+    let url = '/products';
+    const params = new URLSearchParams();
+    if (cursor !== undefined) params.append('cursor', cursor.toString());
+    if (limit !== undefined) params.append('limit', limit.toString());
+    
+    if (params.toString()) {
+        url += `?${params.toString()}`;
+    }
+
+    const response = await authFetch(url);
     if (!response.ok) throw new Error('Failed to fetch products');
     const data = await response.json();
-    return data.map((prod: any) => ({
-        id: prod.id,
-        name: prod.name,
-        code: prod.code,
-        totalQuantity: prod.total_quantity,
-        history: (prod.history || []).map((h: any) => ({
-            id: h.id,
-            billId: h.bill_id,
-            date: h.date,
-            price: h.price,
-            quantity: h.quantity,
-            decimals: h.decimals || 0
-        }))
-    }));
+    
+    // The backend returns a list of products. If the length is equal to limit, potentially more exist.
+    const hasMore = data.length === limit;
+    const nextCursor = hasMore ? data[data.length - 1].id : null;
+
+    return {
+        products: data.map((prod: any) => ({
+            id: prod.id,
+            name: prod.name,
+            code: prod.code,
+            totalQuantity: prod.total_quantity,
+            history: (prod.history || []).map((h: any) => ({
+                id: h.id,
+                billId: h.bill_id,
+                date: h.date,
+                price: h.price,
+                quantity: h.quantity,
+                decimals: h.decimals || 0
+            }))
+        })),
+        nextCursor
+    };
 };
 
 // AI methods
