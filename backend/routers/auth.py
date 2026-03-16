@@ -15,6 +15,7 @@ from auth import (
 import uuid
 from email_utils import send_verification_email
 import threading
+from config import settings
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
@@ -47,7 +48,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
     db.refresh(new_user)
     
     # Send verification email in background thread to not block the request
-    verification_link = f"http://localhost:3000/verify?token={verification_token}"
+    verification_link = f"{settings.FRONTEND_URL}/verify?token={verification_token}"
     email_thread = threading.Thread(target=send_verification_email, args=(new_user.email, verification_link))
     email_thread.start()
     

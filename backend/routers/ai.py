@@ -2,8 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from google import genai
 from google.genai import types
-import os
-from dotenv import load_dotenv
+from config import settings
 
 from database import get_db
 from models import User, Bill
@@ -11,12 +10,11 @@ from schemas import BillScanRequest, ChatMessageRequest, ChatMessageResponse
 from auth import get_current_user
 from prompts import get_scan_bill_prompt, get_chat_prompt
 
-load_dotenv()
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
 
 # Initialize Gemini AI
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_API_KEY = settings.GEMINI_API_KEY
 if not GEMINI_API_KEY:
     raise ValueError("GEMINI_API_KEY not found in environment variables")
 
