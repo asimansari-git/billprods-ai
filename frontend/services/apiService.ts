@@ -29,6 +29,7 @@ export const authFetch = async (endpoint: string, options: RequestInit = {}) => 
 };
 
 // Bill methods
+// TODO: implement cursor pagination
 export const getBills = async () => {
     const response = await authFetch('/bills');
     if (!response.ok) throw new Error('Failed to fetch bills');
@@ -104,7 +105,7 @@ export const getProducts = async (cursor?: number, limit: number = 20): Promise<
     const params = new URLSearchParams();
     if (cursor !== undefined) params.append('cursor', cursor.toString());
     if (limit !== undefined) params.append('limit', limit.toString());
-    
+
     if (params.toString()) {
         url += `?${params.toString()}`;
     }
@@ -112,7 +113,7 @@ export const getProducts = async (cursor?: number, limit: number = 20): Promise<
     const response = await authFetch(url);
     if (!response.ok) throw new Error('Failed to fetch products');
     const data = await response.json();
-    
+
     // The backend returns a list of products. If the length is equal to limit, potentially more exist.
     const hasMore = data.length === limit;
     const nextCursor = hasMore ? data[data.length - 1].id : null;
