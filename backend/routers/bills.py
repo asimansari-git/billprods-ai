@@ -17,6 +17,7 @@ def get_bills(
     db: Session = Depends(get_db)
 ):
     """Get all bills for the current user."""
+    # TODO: implement cursor pagination
     bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc()).offset(skip).limit(limit).all()
     
     # Manually format response to include product names/codes from relationship
@@ -322,3 +323,6 @@ def get_stats(
         "unique_items": len(unique_product_names),
         "category_breakdown": category_totals
     }
+
+
+# TODO: implement recent bills endpoint
