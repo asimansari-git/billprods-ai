@@ -12,6 +12,7 @@ interface AuthContextType {
     isLoading: boolean;
     login: (email: string, password: string) => Promise<void>;
     register: (email: string, password: string) => Promise<void>;
+    verify: (token: string) => Promise<void>;
     logout: () => void;
 }
 
@@ -79,8 +80,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             throw new Error(errorData.detail || 'Registration failed');
         }
 
-        // Auto login after register
-        await login(email, password);
+        // We no longer auto-login because the account is unverified.
+        // The user must click the link in their email.
+    };
+
+    const verify = async (token: string) => {
+        const res = await fetch(`http://localhost:8000/api/auth/verify?token=${token}`, {
+            method: 'POST'
+        });
+
+        if (!res.ok) {
+            const errorData = await res.json();
+            throw new Error(errorData.detail || 'Verification failed');
+        }
+
+        const data = await res.json();
+        setAuthToken(data.access_token);
+
+        // Fetch user info
+        const userRes = await fetch('http://localhost:8000/api/auth/me', {
+            headers: { Authorization: `Bearer ${data.access_token}` }
+        });
+        const userData = await userRes.json();
+        setUser(userData);
     };
 
     const logout = () => {
@@ -89,7 +111,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     return (
-        <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, logout }}>
+        <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, verify, logout }}>
             {children}
         </AuthContext.Provider>
     );

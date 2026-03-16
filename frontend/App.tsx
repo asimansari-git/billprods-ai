@@ -8,6 +8,7 @@ import ProductListView from './views/ProductListView';
 import ChatView from './views/ChatView';
 import SettingsView from './views/SettingsView';
 import LoginView from './views/LoginView';
+import VerifyView from './views/VerifyView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
 
@@ -79,6 +80,11 @@ const App: React.FC = () => {
 
   if (isLoading) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+
+  // Handle verify route before checking authentication
+  if (window.location.pathname === '/verify') {
+    return <VerifyView />;
   }
 
   if (!isAuthenticated) {

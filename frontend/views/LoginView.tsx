@@ -8,6 +8,7 @@ const LoginView: React.FC = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
     const { login, register } = useAuth();
 
@@ -21,6 +22,7 @@ const LoginView: React.FC = () => {
                 await login(email, password);
             } else {
                 await register(email, password);
+                setRegistrationSuccess(true);
             }
         } catch (err: any) {
             setError(err.message || 'An error occurred');
@@ -44,78 +46,98 @@ const LoginView: React.FC = () => {
 
                 {/* Login/Register Form */}
                 <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-                    <div className="flex mb-6">
-                        <button
-                            onClick={() => setIsLogin(true)}
-                            className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
-                                ? 'bg-blue-600 text-white shadow-lg'
-                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                }`}
-                        >
-                            <LogIn className="inline w-4 h-4 mr-2" />
-                            Login
-                        </button>
-                        <button
-                            onClick={() => setIsLogin(false)}
-                            className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
-                                ? 'bg-blue-600 text-white shadow-lg'
-                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                }`}
-                        >
-                            <UserPlus className="inline w-4 h-4 mr-2" />
-                            Register
-                        </button>
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                <Mail className="inline w-4 h-4 mr-1" />
-                                Email
-                            </label>
-                            <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                required
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                                placeholder="your@email.com"
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                <Lock className="inline w-4 h-4 mr-1" />
-                                Password
-                            </label>
-                            <input
-                                type="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                                minLength={6}
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                                placeholder="••••••••"
-                            />
-                            {!isLogin && (
-                                <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
-                            )}
-                        </div>
-
-                        {error && (
-                            <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg text-sm">
-                                {error}
+                    {!registrationSuccess ? (
+                        <>
+                            <div className="flex mb-6">
+                                <button
+                                    onClick={() => { setIsLogin(true); setError(''); }}
+                                    className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
+                                        ? 'bg-blue-600 text-white shadow-lg'
+                                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                        }`}
+                                >
+                                    <LogIn className="inline w-4 h-4 mr-2" />
+                                    Login
+                                </button>
+                                <button
+                                    onClick={() => { setIsLogin(false); setError(''); }}
+                                    className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
+                                        ? 'bg-blue-600 text-white shadow-lg'
+                                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                        }`}
+                                >
+                                    <UserPlus className="inline w-4 h-4 mr-2" />
+                                    Register
+                                </button>
                             </div>
-                        )}
 
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            {isLoading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}
-                        </button>
-                    </form>
+                            <form onSubmit={handleSubmit} className="space-y-4">
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <Mail className="inline w-4 h-4 mr-1" />
+                                        Email
+                                    </label>
+                                    <input
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        required
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                        placeholder="your@email.com"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <Lock className="inline w-4 h-4 mr-1" />
+                                        Password
+                                    </label>
+                                    <input
+                                        type="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        required
+                                        minLength={6}
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                        placeholder="••••••••"
+                                    />
+                                    {!isLogin && (
+                                        <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
+                                    )}
+                                </div>
+
+                                {error && (
+                                    <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg text-sm">
+                                        {error}
+                                    </div>
+                                )}
+
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {isLoading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}
+                                </button>
+                            </form>
+                        </>
+                    ) : (
+                        <div className="text-center py-6">
+                            <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                                <Mail className="w-8 h-8 text-green-600" />
+                            </div>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-3">Check your inbox</h2>
+                            <p className="text-gray-600 mb-6">
+                                We've sent a verification link to <strong>{email}</strong>. Please click the link to activate your account.
+                            </p>
+                            <button
+                                onClick={() => { setRegistrationSuccess(false); setIsLogin(true); setError(''); }}
+                                className="text-blue-600 font-medium hover:text-blue-800 transition-colors"
+                            >
+                                ← Back to Login
+                            </button>
+                        </div>
+                    )}
 
                     <div className="mt-6 text-center text-sm text-gray-600">
                         <p>🔒 Your data is securely stored and encrypted</p>
