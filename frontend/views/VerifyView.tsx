@@ -26,6 +26,11 @@ const VerifyView: React.FC = () => {
                 await verify(token);
                 setStatus('success');
                 // The AuthContext will automatically redirect to home since isAuthenticated becomes true
+                // However, because the URL remains /verify?token=..., App.tsx will prioritize the VerifyView
+                // over the Dashboard. We need a hard redirect here to clear the URL path.
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2000);
             } catch (err: any) {
                 setStatus('error');
                 setErrorMessage(err.message || 'Verification failed. The link might be expired or invalid.');
