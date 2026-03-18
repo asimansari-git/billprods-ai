@@ -11,11 +11,30 @@ class User(Base):
     hashed_password = Column(String, nullable=False)
     is_verified = Column(Boolean, default=False)
     verification_token = Column(String, nullable=True, index=True)
+    tier = Column(String, default="free")
+    token_balance = Column(Integer, default=10000)
+    subscription_end_date = Column(DateTime, nullable=True) # Will be set on registration
     created_at = Column(DateTime, default=datetime.utcnow)
 
     # Relationship
     bills = relationship("Bill", back_populates="owner", cascade="all, delete-orphan")
+    coupons = relationship("Coupon", back_populates="used_by")
 
+class Coupon(Base):
+    __tablename__ = "coupons"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    code = Column(String, unique=True, index=True, nullable=False)
+    price = Column(Float, default=0.0) # For tracking revenue
+    tokens_granted = Column(Integer, default=0)
+    valid_days_granted = Column(Integer, default=30)
+    is_used = Column(Boolean, default=False)
+    used_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    used_at = Column(DateTime, nullable=True)
+    
+    # Relationship
+    used_by = relationship("User", back_populates="coupons")
 
 class Bill(Base):
     __tablename__ = "bills"

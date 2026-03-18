@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 from database import get_db
 from models import User
@@ -40,7 +40,8 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
         email=user_data.email,
         hashed_password=hashed_password,
         is_verified=False,
-        verification_token=verification_token
+        verification_token=verification_token,
+        subscription_end_date=datetime.utcnow() + timedelta(days=7)
     )
     
     db.add(new_user)

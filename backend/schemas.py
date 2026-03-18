@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, List
 from datetime import datetime
 
@@ -15,6 +15,9 @@ class UserResponse(BaseModel):
     id: int
     email: str
     is_verified: bool
+    tier: str
+    token_balance: int
+    subscription_end_date: Optional[datetime]
     created_at: datetime
 
     class Config:
