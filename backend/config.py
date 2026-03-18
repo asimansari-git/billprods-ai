@@ -29,7 +29,9 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587
     FROM_EMAIL: str = ""
     FRONTEND_URL: str = "http://localhost:3000"
-
+    SCAN_MODLE: str = "gemini-2.5-flash"
+    CHAT_MODLE: str = "gemini-2.5-flash"
+    
     class Config:
         env_file = ".env"
         case_sensitive = True

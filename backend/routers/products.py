@@ -49,11 +49,13 @@ def get_products(
     # Create a dictionary: { product_id: [list of history] }
     history_map = {}
     for record in history_records:
+        record.price = record.real_price
         if record.product_id not in history_map:
             history_map[record.product_id] = []
         history_map[record.product_id].append(record)
         
     # Assign history to product objects
+    
     for product in products:
         product.history = history_map.get(product.id, [])
         

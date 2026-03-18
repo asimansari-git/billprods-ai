@@ -9,6 +9,7 @@ import ChatView from './views/ChatView';
 import SettingsView from './views/SettingsView';
 import LoginView from './views/LoginView';
 import VerifyView from './views/VerifyView';
+import SubscriptionExpiredView from './views/SubscriptionExpiredView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
 
@@ -89,6 +90,15 @@ const App: React.FC = () => {
 
   if (!isAuthenticated) {
     return <LoginView />;
+  }
+
+  // Handle global subscription expiration
+  if (user?.subscription_end_date) {
+    const end = new Date(user.subscription_end_date);
+    const now = new Date();
+    if (end < now) {
+      return <SubscriptionExpiredView />;
+    }
   }
 
   const renderView = () => {

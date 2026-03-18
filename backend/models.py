@@ -18,6 +18,7 @@ class User(Base):
 
     # Relationship
     bills = relationship("Bill", back_populates="owner", cascade="all, delete-orphan")
+    products = relationship("Product", back_populates="user", cascade="all, delete-orphan")
     coupons = relationship("Coupon", back_populates="used_by")
 
 class Coupon(Base):
@@ -66,11 +67,13 @@ class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     name = Column(String, nullable=False)
     code = Column(String, nullable=True)
     total_quantity = Column(Integer, default=0)
 
     # Relationship
+    user = relationship("User", back_populates="products")
     bill_products = relationship("BillProduct", back_populates="product")
 
 class BillProduct(Base):
