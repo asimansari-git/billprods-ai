@@ -55,7 +55,7 @@ async def scan_bill(
     try:
         print("IN- SCAN BILL:: TRY BLOCK:: IMAGE DATA") 
         response = ai.models.generate_content(
-            model='gemini-2.5-flash',
+            model=settings.SCAN_MODLE,
             contents={
                 'parts': [
                     {
@@ -144,7 +144,7 @@ async def scan_bill(
         )
 
 @router.post("/chat", response_model=ChatMessageResponse)
-async def chat( # Changed to async
+def chat(
     request: ChatMessageRequest,
     background_tasks: BackgroundTasks, # Added BackgroundTasks
     current_user: User = Depends(get_current_user),
@@ -167,7 +167,7 @@ async def chat( # Changed to async
                 "id": bill.id,
                 "merchant_name": bill.merchant_name,
                 "date": bill.date,
-                "total_amount": bill.total_amount,
+                "total_amount": bill.real_total_amount,
                 "currency": bill.currency,
                 "category": bill.category,
                 "description": bill.description
@@ -179,15 +179,15 @@ async def chat( # Changed to async
         system_instruction = get_chat_prompt(json.dumps(sanitized_bills))
         print("IN- CHAT:: SYSTEM INSTRUCTION")
 
-        chat = ai.chats.start(
-            model='gemini-2.5-flash',
+        chat = ai.chats.create(
+            model=settings.CHAT_MODLE,
             config={
                 'system_instruction': system_instruction,
             },
             history=request.history or []
         )
         print("IN- CHAT:: CHAT SESSION")
-        response = await chat.send_message_async(message=request.message)
+        response = chat.send_message(message=request.message)
         print("IN- CHAT:: CHAT SESSION")
 
         # Deduct tokens

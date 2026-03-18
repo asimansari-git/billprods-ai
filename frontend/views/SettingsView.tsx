@@ -1,7 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Bill } from '../types';
-import { Download, Upload, LogOut, Check } from '../components/Icons';
+import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import * as Storage from '../services/storageService';
+import { authFetch } from '../services/apiService';
 
 interface SettingsViewProps {
   bills: Bill[];
@@ -10,7 +12,17 @@ interface SettingsViewProps {
 }
 
 const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }) => {
+  const { user, updateUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  
+  const [couponCode, setCouponCode] = useState('');
+  const [redeemStatus, setRedeemStatus] = useState<{type: 'error' | 'success', text: string} | null>(null);
+  const [isRedeeming, setIsRedeeming] = useState(false);
+
+  React.useEffect(() => {
+    // Refresh user profile when entering Settings to keep tokens in sync
+    updateUser();
+  }, []);
 
   const handleExport = () => {
     const dataStr = JSON.stringify(bills, null, 2);
@@ -59,9 +71,90 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
     }
   };
 
+  const handleRedeem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!couponCode.trim()) return;
+
+    setIsRedeeming(true);
+    setRedeemStatus(null);
+    try {
+      const res = await authFetch('/billing/redeem', {
+        method: 'POST',
+        body: JSON.stringify({ code: couponCode.trim() })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Redemption failed');
+
+      setRedeemStatus({ type: 'success', text: data.message });
+      setCouponCode('');
+      await updateUser();
+    } catch (err: any) {
+      setRedeemStatus({ type: 'error', text: err.message });
+    } finally {
+      setIsRedeeming(false);
+    }
+  };
+
+  const daysRemaining = () => {
+    if (!user?.subscription_end_date) return 0;
+    const diff = new Date(user.subscription_end_date).getTime() - new Date().getTime();
+    return Math.max(0, Math.ceil(diff / (1000 * 3600 * 24)));
+  };
+
   return (
     <div className="pb-24 px-6 pt-12">
       <h1 className="text-2xl font-bold text-slate-900 mb-6">Settings</h1>
+
+      {/* Subscription & Quota Card */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+        <div className="p-5 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white flex justify-between items-center">
+          <div>
+            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+              <Zap className="w-4 h-4 text-amber-500" />
+              Plan: {user?.tier.toUpperCase()}
+            </h2>
+          </div>
+        </div>
+
+        <div className="p-5 grid grid-cols-2 gap-4">
+          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><Zap className="w-3 h-3"/> AI Tokens</div>
+            <div className="text-xl font-bold text-slate-800">{user?.token_balance.toLocaleString() || 0}</div>
+          </div>
+          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><CalendarDays className="w-3 h-3"/> Access</div>
+            <div className="text-xl font-bold text-slate-800">{daysRemaining()} <span className="text-sm font-normal text-slate-500">days left</span></div>
+          </div>
+        </div>
+
+        <div className="p-5 border-t border-slate-50 bg-slate-50/50">
+          <form onSubmit={handleRedeem} className="flex gap-2">
+            <div className="relative flex-1">
+              <CreditCard className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+              <input 
+                type="text" 
+                placeholder="Redeem code..." 
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none uppercase"
+              />
+            </div>
+            <button 
+              type="submit" 
+              disabled={isRedeeming || !couponCode.trim()}
+              className="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 disabled:opacity-50 transition-colors"
+            >
+              {isRedeeming ? '...' : 'Redeem'}
+            </button>
+          </form>
+          {redeemStatus && (
+            <p className={`text-xs mt-2 ${redeemStatus.type === 'error' ? 'text-red-500' : 'text-green-600'}`}>
+              {redeemStatus.text}
+            </p>
+          )}
+        </div>
+      </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="p-4 border-b border-slate-50">

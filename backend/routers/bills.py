@@ -80,13 +80,22 @@ def create_bill(
         if hasattr(bill_data, 'products') and bill_data.products:
             for p in bill_data.products:
                 # Check for existing product
-                existing_prod = db.query(Product).filter(Product.name == p.name, Product.code == p.code).first()
+                existing_prod = db.query(Product).filter(
+                    Product.user_id == current_user.id,
+                    Product.name == p.name, 
+                    Product.code == p.code
+                ).first()
                 if existing_prod:
                     print(f"Existing product: {existing_prod.id}")
                     existing_prod.total_quantity += p.quantity
                     prod_id = existing_prod.id
                 else:
-                    new_prod = Product(name=p.name, code=p.code, total_quantity=p.quantity)
+                    new_prod = Product(
+                        user_id=current_user.id,
+                        name=p.name, 
+                        code=p.code, 
+                        total_quantity=p.quantity
+                    )
                     db.add(new_prod)
                     db.flush() # get new product id
                     prod_id = new_prod.id
@@ -217,12 +226,21 @@ def update_bill(
         db.query(BillProduct).filter(BillProduct.bill_id == bill_id).delete()
         
         for p_data in products_data:
-            existing_prod = db.query(Product).filter(Product.name == p_data['name'], Product.code == p_data.get('code')).first()
+            existing_prod = db.query(Product).filter(
+                Product.user_id == current_user.id,
+                Product.name == p_data['name'], 
+                Product.code == p_data.get('code')
+            ).first()
             if existing_prod:
                 existing_prod.total_quantity += p_data.get('quantity', 1)
                 prod_id = existing_prod.id
             else:
-                new_prod = Product(name=p_data['name'], code=p_data.get('code'), total_quantity=p_data.get('quantity', 1))
+                new_prod = Product(
+                    user_id=current_user.id,
+                    name=p_data['name'], 
+                    code=p_data.get('code'), 
+                    total_quantity=p_data.get('quantity', 1)
+                )
                 db.add(new_prod)
                 db.flush()
                 prod_id = new_prod.id

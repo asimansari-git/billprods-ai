@@ -4,6 +4,9 @@ import { getAuthToken, setAuthToken, removeAuthToken } from '../services/apiServ
 interface User {
     id: number;
     email: string;
+    tier: string;
+    token_balance: number;
+    subscription_end_date: string | null;
 }
 
 interface AuthContextType {
@@ -13,6 +16,7 @@ interface AuthContextType {
     login: (email: string, password: string) => Promise<void>;
     register: (email: string, password: string) => Promise<void>;
     verify: (token: string) => Promise<void>;
+    updateUser: () => Promise<void>;
     logout: () => void;
 }
 
@@ -105,13 +109,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(userData);
     };
 
+    const updateUser = async () => {
+        const token = getAuthToken();
+        if (!token) return;
+        const res = await fetch('http://localhost:8000/api/auth/me', {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+            const userData = await res.json();
+            setUser(userData);
+        }
+    };
+
     const logout = () => {
         removeAuthToken();
         setUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, verify, logout }}>
+        <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, verify, updateUser, logout }}>
             {children}
         </AuthContext.Provider>
     );
