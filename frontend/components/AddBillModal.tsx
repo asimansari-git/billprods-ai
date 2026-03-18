@@ -68,8 +68,8 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) 
 
         setDraftBill(data);
         setStep('review');
-      } catch (error) {
-        alert("Failed to analyze file. Please try again.");
+      } catch (error: any) {
+        alert(error.message);
         console.error(error);
         setFileData(null);
       } finally {

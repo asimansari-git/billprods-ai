@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getAuthToken, setAuthToken, removeAuthToken } from '../services/apiService';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 interface User {
     id: number;
     email: string;
@@ -31,7 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const token = getAuthToken();
             if (token) {
                 try {
-                    const res = await fetch('http://localhost:8000/api/auth/me', {
+                    const res = await fetch(`${API_URL}/auth/me`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     if (res.ok) {
@@ -54,7 +56,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         formData.append('email', email); // OAuth2 expects username
         formData.append('password', password);
 
-        const res = await fetch('http://localhost:8000/api/auth/login', {
+        const res = await fetch(`${API_URL}/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
@@ -65,7 +67,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setAuthToken(data.access_token);
 
         // Fetch user info
-        const userRes = await fetch('http://localhost:8000/api/auth/me', {
+        const userRes = await fetch(`${API_URL}/auth/me`, {
             headers: { Authorization: `Bearer ${data.access_token}` }
         });
         const userData = await userRes.json();
@@ -73,7 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const register = async (email: string, password: string) => {
-        const res = await fetch('http://localhost:8000/api/auth/register', {
+        const res = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
@@ -89,7 +91,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const verify = async (token: string) => {
-        const res = await fetch(`http://localhost:8000/api/auth/verify?token=${token}`, {
+        const res = await fetch(`${API_URL}/auth/verify?token=${token}`, {
             method: 'POST'
         });
 
@@ -102,7 +104,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setAuthToken(data.access_token);
 
         // Fetch user info
-        const userRes = await fetch('http://localhost:8000/api/auth/me', {
+        const userRes = await fetch(`${API_URL}/auth/me`, {
             headers: { Authorization: `Bearer ${data.access_token}` }
         });
         const userData = await userRes.json();
@@ -112,7 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const updateUser = async () => {
         const token = getAuthToken();
         if (!token) return;
-        const res = await fetch('http://localhost:8000/api/auth/me', {
+        const res = await fetch(`${API_URL}/auth/me`, {
             headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) {
