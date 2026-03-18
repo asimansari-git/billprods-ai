@@ -59,7 +59,8 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
         timestamp: Date.now()
       };
       setMessages(prev => [...prev, aiMsg]);
-    } catch (error) {
+    } catch (error: any) {
+      alert(error.message);
       console.error(error);
     } finally {
       setIsLoading(false);

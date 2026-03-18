@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8000/api';
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const getAuthToken = () => localStorage.getItem('billprod_token');
 export const setAuthToken = (token: string) => localStorage.setItem('billprod_token', token);
@@ -146,6 +146,9 @@ export const scanBill = async (base64Data: string, mimeType: string) => {
             mime_type: mimeType
         })
     });
+    if (response.status === 402) {
+        throw new Error("You are out of AI credits. Please buy more to continue.");
+    }
     if (!response.ok) throw new Error('Failed to scan bill');
     return response.json();
 };
@@ -158,7 +161,10 @@ export const chatWithAI = async (message: string, history: any[]) => {
             history
         })
     });
-    if (!response.ok) throw new Error('Failed to chat with AI');
+    if (response.status === 402) {
+        throw new Error("You are out of AI credits. Please buy more to continue.");
+    }
+    else if (!response.ok) throw new Error('Failed to chat with AI');
     const data = await response.json();
     return data.response;
 };
