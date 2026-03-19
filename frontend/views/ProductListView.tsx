@@ -132,7 +132,9 @@ const ProductListView: React.FC = () => {
                       <div className="flex justify-between items-start">
                         <div>
                           <h3 className="font-bold text-slate-800 text-lg">{product.name}</h3>
-                          <p className="text-xs text-slate-400 font-mono mt-0.5">{product.code || 'NO-CODE'}</p>
+                          <p className="text-xs text-slate-400 mt-0.5">
+                            {product.code && <span className="font-mono">{product.code}</span>}
+                          </p>
                         </div>
                         <div className="text-right">
                           <p className="text-[10px] text-slate-500 uppercase tracking-wide font-bold">Total Qty</p>
@@ -146,12 +148,12 @@ const ProductListView: React.FC = () => {
                           <p className="text-xs font-semibold text-slate-500 uppercase">Purchase History</p>
                           <div className="space-y-1.5 flex flex-col gap-1 max-h-[150px] overflow-y-auto">
                             {product.history.map((historyItem, idx) => (
-                              <div key={idx} className="flex justify-between items-center bg-slate-50 p-2 rounded-lg text-sm shrink-0">
+                              <div key={idx} className="flex justify-between items-center bg-slate-50 border border-slate-100 p-2 rounded-lg text-sm shrink-0">
                                 <div className="flex items-center gap-3">
                                   <span className="text-slate-500 text-xs font-mono">{historyItem.date}</span>
                                   <span className="text-slate-700 font-medium">Qty: {historyItem.quantity}</span>
                                 </div>
-                                <span className="font-bold text-slate-800">₹{historyItem.price.toFixed(2)}</span>
+                                <span className="font-bold text-slate-800">₹{historyItem.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                               </div>
                             ))}
                           </div>
