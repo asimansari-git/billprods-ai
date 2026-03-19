@@ -14,9 +14,9 @@ interface SettingsViewProps {
 const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }) => {
   const { user, updateUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [couponCode, setCouponCode] = useState('');
-  const [redeemStatus, setRedeemStatus] = useState<{type: 'error' | 'success', text: string} | null>(null);
+  const [redeemStatus, setRedeemStatus] = useState<{ type: 'error' | 'success', text: string } | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
 
   React.useEffect(() => {
@@ -103,7 +103,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
   };
 
   return (
-    <div className="pb-24 px-6 pt-12">
+    <div className="pb-24 px-6 pt-6">
       <h1 className="text-2xl font-bold text-slate-900 mb-6">Settings</h1>
 
       {/* Subscription & Quota Card */}
@@ -119,11 +119,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
 
         <div className="p-5 grid grid-cols-2 gap-4">
           <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><Zap className="w-3 h-3"/> AI Tokens</div>
+            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><Zap className="w-3 h-3" /> AI Credits</div>
             <div className="text-xl font-bold text-slate-800">{user?.token_balance.toLocaleString() || 0}</div>
           </div>
           <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><CalendarDays className="w-3 h-3"/> Access</div>
+            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><CalendarDays className="w-3 h-3" /> Access</div>
             <div className="text-xl font-bold text-slate-800">{daysRemaining()} <span className="text-sm font-normal text-slate-500">days left</span></div>
           </div>
         </div>
@@ -132,16 +132,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
           <form onSubmit={handleRedeem} className="flex gap-2">
             <div className="relative flex-1">
               <CreditCard className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
-              <input 
-                type="text" 
-                placeholder="Redeem code..." 
+              <input
+                type="text"
+                placeholder="Redeem code..."
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
                 className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none uppercase"
               />
             </div>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={isRedeeming || !couponCode.trim()}
               className="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 disabled:opacity-50 transition-colors"
             >

@@ -77,7 +77,7 @@ const ProductListView: React.FC = () => {
   }, [virtualItems, filteredProducts.length, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
-    <div className="pb-24 px-6 pt-12 h-screen overflow-y-auto" ref={parentRef}>
+    <div className="pb-24 px-6 pt-6 h-screen overflow-y-auto" ref={parentRef}>
       <h1 className="text-2xl font-bold text-slate-900 mb-6">All Products</h1>
 
       <div className="relative mb-6">

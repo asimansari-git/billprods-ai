@@ -1,7 +1,8 @@
 import React from 'react';
 import { Bill, SummaryStats } from '../types';
 import BillCard from '../components/BillCard';
-import { TrendingUp, TrendingDown, Plus } from '../components/Icons';
+import { Plus } from '../components/Icons';
+import { Package, Tag } from 'lucide-react';
 
 interface DashboardProps {
   bills: Bill[];
@@ -41,15 +42,15 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-            <div className="flex items-center gap-2 text-green-300 mb-2">
-              <TrendingUp size={16} />
+            <div className="flex items-center gap-2 text-emerald-200 mb-2">
+              <Package size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Total Items</span>
             </div>
             <p className="text-xl font-bold">{stats.total_items}</p>
           </div>
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-            <div className="flex items-center gap-2 text-blue-300 mb-2">
-              <TrendingDown size={16} />
+            <div className="flex items-center gap-2 text-blue-100 mb-2">
+              <Tag size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Unique SKUs</span>
             </div>
             <p className="text-xl font-bold">{stats.unique_items}</p>

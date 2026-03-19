@@ -10,20 +10,20 @@ interface BillListViewProps {
 const BillListView: React.FC<BillListViewProps> = ({ bills, onDelete }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredBills = bills.filter(bill => 
-    bill.merchantName.toLowerCase().includes(searchTerm.toLowerCase()) || 
+  const filteredBills = bills.filter(bill =>
+    bill.merchantName.toLowerCase().includes(searchTerm.toLowerCase()) ||
     bill.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
     bill.products?.some(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   return (
-    <div className="pb-24 px-6 pt-12">
+    <div className="pb-24 px-6 pt-6">
       <h1 className="text-2xl font-bold text-slate-900 mb-6">My Bills</h1>
 
       <div className="relative mb-6">
-        <input 
-          type="text" 
-          placeholder="Search merchants, items..." 
+        <input
+          type="text"
+          placeholder="Search merchants, items..."
           className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none text-slate-700 shadow-sm"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}

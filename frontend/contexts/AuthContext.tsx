@@ -38,7 +38,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     });
                     if (res.ok) {
                         const userData = await res.json();
-                        userData.token_balance /= 1000
                         setUser(userData);
                     } else {
                         removeAuthToken();
