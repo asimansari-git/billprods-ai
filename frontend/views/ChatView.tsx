@@ -70,7 +70,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
   return (
     <div className="flex flex-col h-[calc(100vh-80px)] bg-slate-50">
       {/* Header */}
-      <div className="px-6 pt-10 pb-4 bg-white border-b border-slate-100 flex items-center gap-3">
+      <div className="px-6 pt-6 pb-4 bg-white border-b border-slate-100 flex items-center gap-3">
         <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-primary-600">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
         </div>
@@ -121,7 +121,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
       </div>
 
       {/* Input */}
-      <div className="p-4 bg-white border-t border-slate-100 pb-24">
+      <div className="p-4 bg-white border-t border-slate-100 pb-6">
         <div className="relative">
           <input
             type="text"
