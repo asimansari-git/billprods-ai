@@ -16,7 +16,6 @@ import AddBillModal from './components/AddBillModal';
 const App: React.FC = () => {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
-  const [bills, setBills] = useState<Bill[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [stats, setStats] = useState<SummaryStats | null>(null);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
@@ -40,21 +39,12 @@ const App: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    if (isAuthenticated && (currentView === AppView.BILLS || currentView === AppView.SETTINGS || currentView === AppView.CHAT)) {
-      if (bills.length === 0) {
-        API.getBills().then(setBills).catch(e => console.error("Failed to fetch bills", e));
-      }
-    }
-  }, [isAuthenticated, currentView]);
+
 
   const handleSaveBill = async (newBill: Bill) => {
     try {
       await API.saveBill(newBill);
       await fetchDashboard();
-      if (bills.length > 0) {
-        await API.getBills().then(setBills).catch(console.error);
-      }
     } catch (e) {
       console.error("Failed to save bill", e);
       alert("Error saving bill.");
@@ -66,9 +56,6 @@ const App: React.FC = () => {
       try {
         await API.deleteBill(id);
         await fetchDashboard();
-        if (bills.length > 0) {
-          await API.getBills().then(setBills).catch(console.error);
-        }
       } catch (e) {
         console.error("Failed to delete bill", e);
         alert("Error deleting bill");
@@ -82,7 +69,6 @@ const App: React.FC = () => {
         await API.saveBill(bill);
       }
       await fetchDashboard();
-      await API.getBills().then(setBills).catch(console.error);
       alert('Import successful!');
     } catch (e) {
       console.error("Import error", e);
@@ -122,13 +108,13 @@ const App: React.FC = () => {
       case AppView.DASHBOARD:
         return <Dashboard recentBills={dashboardData?.recent_bills || []} recentProducts={dashboardData?.recent_products || []} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
       case AppView.BILLS:
-        return <BillListView bills={bills} onDelete={handleDeleteBill} />;
+        return <BillListView onDelete={handleDeleteBill} />;
       case AppView.PRODUCTS:
         return <ProductListView />;
       case AppView.CHAT:
-        return <ChatView bills={bills} />;
+        return <ChatView />;
       case AppView.SETTINGS:
-        return <SettingsView bills={bills} onImport={handleImportBills} onLogout={handleLogout} />;
+        return <SettingsView onImport={handleImportBills} onLogout={handleLogout} />;
       default:
         return <Dashboard recentBills={dashboardData?.recent_bills || []} recentProducts={dashboardData?.recent_products || []} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
     }

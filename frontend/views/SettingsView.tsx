@@ -3,37 +3,49 @@ import { Bill } from '../types';
 import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import * as Storage from '../services/storageService';
-import { authFetch } from '../services/apiService';
+import { authFetch, getBills } from '../services/apiService';
 
 interface SettingsViewProps {
-  bills: Bill[];
   onImport: (bills: Bill[]) => void;
   onLogout: () => void;
 }
 
-const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }) => {
+const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
   const { user, updateUser } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [couponCode, setCouponCode] = useState('');
   const [redeemStatus, setRedeemStatus] = useState<{ type: 'error' | 'success', text: string } | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   React.useEffect(() => {
     // Refresh user profile when entering Settings to keep tokens in sync
     updateUser();
   }, []);
 
-  const handleExport = () => {
-    const dataStr = JSON.stringify(bills, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+  const handleExport = async () => {
+    try {
+      setIsExporting(true);
+      // Fetch a large number of bills to ensure we get everything for backup
+      const data = await getBills(undefined, 10000);
+      const allBills = data.bills;
 
-    const exportFileDefaultName = `billmind_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      const dataStr = JSON.stringify(allBills, null, 2);
+      const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
 
-    const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
-    linkElement.click();
+      const exportFileDefaultName = `billprod_backup_${new Date().toISOString().slice(0, 10)}.json`;
+
+      const linkElement = document.createElement('a');
+      linkElement.setAttribute('href', dataUri);
+      linkElement.setAttribute('download', exportFileDefaultName);
+      linkElement.click();
+    } catch (e) {
+      console.error("Export failed", e);
+      alert("Failed to export bills. Please try again.");
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleImportClick = () => {
@@ -165,14 +177,20 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
         </div>
 
         <div className="divide-y divide-slate-50">
-          <button onClick={handleExport} className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group">
+          <button 
+            onClick={handleExport} 
+            disabled={isExporting}
+            className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group disabled:opacity-50"
+          >
             <div className="flex items-center gap-3">
               <div className="bg-blue-50 text-blue-600 p-2 rounded-lg group-hover:bg-blue-100 transition-colors">
-                <Download size={20} />
+                {isExporting ? <Zap className="w-5 h-5 animate-pulse" /> : <Download size={20} />}
               </div>
               <div>
-                <span className="block text-sm font-medium text-slate-700">Export Backup</span>
-                <span className="block text-xs text-slate-400">Save your bills as a JSON file</span>
+                <span className="block text-sm font-medium text-slate-700">
+                  {isExporting ? 'Preparing Backup...' : 'Export Backup'}
+                </span>
+                <span className="block text-xs text-slate-400">Save all bills as a JSON file</span>
               </div>
             </div>
           </button>

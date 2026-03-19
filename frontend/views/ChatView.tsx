@@ -5,10 +5,9 @@ import * as API from '../services/apiService';
 import { Send, Loader2 } from '../components/Icons';
 
 interface ChatViewProps {
-  bills: Bill[];
 }
 
-const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
+const ChatView: React.FC<ChatViewProps> = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',

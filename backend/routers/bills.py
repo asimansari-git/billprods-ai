@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from typing import List
+from typing import List, Optional
 
 from database import get_db
 from models import User, Bill, Product, BillProduct
@@ -11,14 +11,18 @@ router = APIRouter(prefix="/api/bills", tags=["Bills"])
 
 @router.get("", response_model=List[BillResponse])
 def get_bills(
-    skip: int = 0,
-    limit: int = 100,
+    cursor: Optional[int] = None,
+    limit: int = 20,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Get all bills for the current user."""
-    # TODO: implement cursor pagination
-    bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc()).offset(skip).limit(limit).all()
+    """Get all bills for the current user using cursor pagination."""
+    query = db.query(Bill).filter(Bill.user_id == current_user.id)
+    
+    if cursor:
+        query = query.filter(Bill.id < cursor)
+        
+    bills = query.order_by(Bill.id.desc()).limit(limit).all()
     
     # Manually format response to include product names/codes from relationship
     return [
