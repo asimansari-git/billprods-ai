@@ -100,6 +100,28 @@ export const getStats = async () => {
     return response.json();
 };
 
+export const getDashboardData = async () => {
+    const response = await authFetch('/bills/dashboard');
+    if (!response.ok) throw new Error('Failed to fetch dashboard data');
+    const data = await response.json();
+    return {
+        recent_bills: data.recent_bills.map((bill: any) => ({
+            id: bill.id,
+            merchantName: bill.merchant_name,
+            date: bill.date,
+            totalAmount: bill.total_amount,
+            currency: bill.currency,
+            category: bill.category,
+            description: bill.description,
+            originalImage: bill.image_data,
+            products: bill.products || [],
+            decimals: bill.decimals || 0,
+            mimeType: bill.mime_type
+        })),
+        recent_products: data.recent_products
+    };
+};
+
 export const getProducts = async (cursor?: number, limit: number = 20): Promise<{ products: any[], nextCursor: number | null }> => {
     let url = '/products';
     const params = new URLSearchParams();
