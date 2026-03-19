@@ -122,7 +122,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
 
       {/* Input */}
       <div className="p-4 bg-white border-t border-slate-100 pb-6">
-        <div className="relative mb-2">
+        <div className="relative">
           <input
             type="text"
             value={input}
@@ -139,7 +139,7 @@ const ChatView: React.FC<ChatViewProps> = ({ bills }) => {
             <Send size={20} className="ml-0.5" />
           </button>
         </div>
-        <p className="text-[10px] text-center text-slate-400">BillProds AI can make mistakes. Consider verifying important information.</p>
+        <p className="text-[10px] text-center text-slate-400">BillProds AI can make mistakes.</p>
       </div>
     </div>
   );
