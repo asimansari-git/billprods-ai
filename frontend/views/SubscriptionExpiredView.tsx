@@ -83,7 +83,7 @@ const SubscriptionExpiredView: React.FC = () => {
                         <button
                             type="submit"
                             disabled={isRedeeming || !couponCode.trim()}
-                            className="w-full flex items-center justify-center bg-blue-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-blue-700 active:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full flex items-center justify-center py-3 px-4 rounded-xl font-medium transition-all disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow hover:shadow-lg hover:from-blue-700 hover:to-purple-700"
                         >
                             {isRedeeming ? (
                                 <Loader2 className="w-5 h-5 animate-spin" />

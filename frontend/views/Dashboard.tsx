@@ -33,10 +33,11 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
           </div>
           <button
             onClick={onAddClick}
-            className="bg-white/20 hover:bg-white/30 transition-colors p-2.5 rounded-full backdrop-blur-sm cursor-pointer active:scale-95"
-            aria-label="Add new bill"
+            className="bg-white text-primary-600 hover:bg-slate-50 transition-colors px-4 py-2.5 rounded-full font-bold shadow-sm flex items-center gap-1.5 active:scale-95"
+            aria-label="Scan new bill"
           >
-            <Plus className="text-white" size={24} />
+            <Plus className="text-primary-600 shrink-0" size={20} />
+            <span className="text-sm tracking-wide">Scan Bill</span>
           </button>
         </div>
 
@@ -86,7 +87,7 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
           <h2 className="text-lg font-bold text-slate-900 mb-4">Latest Products</h2>
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50">
             {allProducts.slice(0, 5).map((product, idx) => (
-              <div key={idx} className="p-4 flex justify-between items-center">
+              <div key={idx} className="p-5 flex justify-between items-center hover:bg-slate-50/50 transition-colors">
                 <div>
                   <p className="font-bold text-slate-800">{product.name}</p>
                   <p className="text-xs text-slate-400 mt-0.5">
