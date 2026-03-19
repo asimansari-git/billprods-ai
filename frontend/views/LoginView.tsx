@@ -52,7 +52,7 @@ const LoginView: React.FC = () => {
                                 <button
                                     onClick={() => { setIsLogin(true); setError(''); }}
                                     className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
-                                        ? 'bg-blue-600 text-white shadow-lg'
+                                        ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                         }`}
                                 >
@@ -62,7 +62,7 @@ const LoginView: React.FC = () => {
                                 <button
                                     onClick={() => { setIsLogin(false); setError(''); }}
                                     className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
-                                        ? 'bg-blue-600 text-white shadow-lg'
+                                        ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                         }`}
                                 >
@@ -74,33 +74,37 @@ const LoginView: React.FC = () => {
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                                        <Mail className="inline w-4 h-4 mr-1" />
                                         Email
                                     </label>
-                                    <input
-                                        type="email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        required
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                                        placeholder="your@email.com"
-                                    />
+                                    <div className="relative">
+                                        <Mail className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
+                                        <input
+                                            type="email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            required
+                                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                            placeholder="your@email.com"
+                                        />
+                                    </div>
                                 </div>
 
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                                        <Lock className="inline w-4 h-4 mr-1" />
                                         Password
                                     </label>
-                                    <input
-                                        type="password"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        required
-                                        minLength={6}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                                        placeholder="••••••••"
-                                    />
+                                    <div className="relative">
+                                        <Lock className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
+                                        <input
+                                            type="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            required
+                                            minLength={6}
+                                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                            placeholder="••••••••"
+                                        />
+                                    </div>
                                     {!isLogin && (
                                         <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
                                     )}
