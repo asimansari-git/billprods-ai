@@ -1,0 +1,6 @@
+.env
+*.yaml
+*.md
+*.txt
+*.sh
+*.log
