@@ -155,7 +155,7 @@ def chat(
     if current_user.token_balance <= 0:
         raise HTTPException(
             status_code=status.HTTP_402_PAYMENT_REQUIRED,
-            detail="Tokens exhausted. Please redeem a coupon to use the AI."
+            detail="Credits exhausted. Please redeem a coupon to use the AI."
         )
 
     try:
