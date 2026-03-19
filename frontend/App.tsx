@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bill, AppView, SummaryStats } from './types';
+import { Bill, AppView, SummaryStats, DashboardData } from './types';
 import * as API from './services/apiService';
 import { useAuth } from './contexts/AuthContext';
 import Dashboard from './views/Dashboard';
@@ -19,30 +19,42 @@ const App: React.FC = () => {
   const [bills, setBills] = useState<Bill[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [stats, setStats] = useState<SummaryStats | null>(null);
+  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
 
   useEffect(() => {
     if (isAuthenticated) {
-      fetchBills();
+      fetchDashboard();
     }
   }, [isAuthenticated]);
 
-  const fetchBills = async () => {
+  const fetchDashboard = async () => {
     try {
-      const [loadedBills, loadedStats] = await Promise.all([
-        API.getBills(),
+      const [dashData, loadedStats] = await Promise.all([
+        API.getDashboardData(),
         API.getStats()
       ]);
-      setBills(loadedBills);
+      setDashboardData(dashData);
       setStats(loadedStats);
     } catch (e) {
-      console.error("Failed to fetch data", e);
+      console.error("Failed to fetch dashboard data", e);
     }
   };
+
+  useEffect(() => {
+    if (isAuthenticated && (currentView === AppView.BILLS || currentView === AppView.SETTINGS || currentView === AppView.CHAT)) {
+      if (bills.length === 0) {
+        API.getBills().then(setBills).catch(e => console.error("Failed to fetch bills", e));
+      }
+    }
+  }, [isAuthenticated, currentView]);
 
   const handleSaveBill = async (newBill: Bill) => {
     try {
       await API.saveBill(newBill);
-      await fetchBills();
+      await fetchDashboard();
+      if (bills.length > 0) {
+        await API.getBills().then(setBills).catch(console.error);
+      }
     } catch (e) {
       console.error("Failed to save bill", e);
       alert("Error saving bill.");
@@ -53,7 +65,10 @@ const App: React.FC = () => {
     if (confirm('Are you sure you want to delete this bill?')) {
       try {
         await API.deleteBill(id);
-        await fetchBills();
+        await fetchDashboard();
+        if (bills.length > 0) {
+          await API.getBills().then(setBills).catch(console.error);
+        }
       } catch (e) {
         console.error("Failed to delete bill", e);
         alert("Error deleting bill");
@@ -66,7 +81,8 @@ const App: React.FC = () => {
       for (const bill of importedBills) {
         await API.saveBill(bill);
       }
-      await fetchBills();
+      await fetchDashboard();
+      await API.getBills().then(setBills).catch(console.error);
       alert('Import successful!');
     } catch (e) {
       console.error("Import error", e);
@@ -104,7 +120,7 @@ const App: React.FC = () => {
   const renderView = () => {
     switch (currentView) {
       case AppView.DASHBOARD:
-        return <Dashboard bills={bills} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
+        return <Dashboard recentBills={dashboardData?.recent_bills || []} recentProducts={dashboardData?.recent_products || []} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
       case AppView.BILLS:
         return <BillListView bills={bills} onDelete={handleDeleteBill} />;
       case AppView.PRODUCTS:
@@ -114,7 +130,7 @@ const App: React.FC = () => {
       case AppView.SETTINGS:
         return <SettingsView bills={bills} onImport={handleImportBills} onLogout={handleLogout} />;
       default:
-        return <Dashboard bills={bills} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
+        return <Dashboard recentBills={dashboardData?.recent_bills || []} recentProducts={dashboardData?.recent_products || []} stats={stats} onAddClick={() => setIsAddModalOpen(true)} />;
     }
   };
 

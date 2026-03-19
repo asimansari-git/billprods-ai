@@ -62,3 +62,8 @@ export interface SummaryStats {
   unique_items: number;
   category_breakdown: Record<string, number>;
 }
+
+export interface DashboardData {
+  recent_bills: Bill[];
+  recent_products: BillProduct[];
+}

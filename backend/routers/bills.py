@@ -4,7 +4,7 @@ from typing import List
 
 from database import get_db
 from models import User, Bill, Product, BillProduct
-from schemas import BillCreate, BillUpdate, BillResponse
+from schemas import BillCreate, BillUpdate, BillResponse, DashboardResponse
 from auth import get_current_user
 
 router = APIRouter(prefix="/api/bills", tags=["Bills"])
@@ -143,6 +143,70 @@ def create_bill(
         "decimals": new_bill.decimals,
         "mime_type": new_bill.mime_type
     }
+
+@router.get("/dashboard", response_model=DashboardResponse)
+def get_dashboard_data(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get optimized dashboard data."""
+    # We query the 3 most recent bills
+    recent_bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc()).limit(3).all()
+    
+    # Extract only the 5 most recent products globally for this user (not strictly tied to the 3 bills, but usually overlap)
+    # The most accurate way is to query BillProduct ordered by date
+    recent_bps = db.query(BillProduct).join(Bill).filter(Bill.user_id == current_user.id).order_by(BillProduct.date.desc(), BillProduct.id.desc()).limit(5).all()
+    
+    mapped_bills = [
+        {
+            "id": bill.id,
+            "user_id": bill.user_id,
+            "merchant_name": bill.merchant_name,
+            "date": bill.date,
+            "total_amount": bill.real_total_amount,
+            "currency": bill.currency,
+            "category": bill.category,
+            "description": bill.description,
+            "image_data": bill.image_data,
+            "created_at": bill.created_at,
+            "decimals": bill.decimals,
+            "mime_type": bill.mime_type,
+            "products": [
+                {
+                    "id": bp.id,
+                    "product_id": bp.product_id,
+                    "name": bp.product.name if bp.product else "Unknown",
+                    "code": bp.product.code if bp.product else None,
+                    "price": bp.real_price,
+                    "quantity": bp.quantity,
+                    "date": bp.date,
+                    "decimals": bp.decimals
+                }
+                for bp in bill.products
+            ]
+        }
+        for bill in recent_bills
+    ]
+    
+    mapped_products = [
+        {
+            "id": bp.id,
+            "product_id": bp.product_id,
+            "name": bp.product.name if bp.product else "Unknown",
+            "code": bp.product.code if bp.product else None,
+            "price": bp.real_price,
+            "quantity": bp.quantity,
+            "date": bp.date,
+            "decimals": bp.decimals
+        }
+        for bp in recent_bps
+    ]
+    
+    return {
+        "recent_bills": mapped_bills,
+        "recent_products": mapped_products
+    }
+
 
 @router.get("/{bill_id}", response_model=BillResponse)
 def get_bill(
@@ -341,6 +405,3 @@ def get_stats(
         "unique_items": len(unique_product_names),
         "category_breakdown": category_totals
     }
-
-
-# TODO: implement recent bills endpoint

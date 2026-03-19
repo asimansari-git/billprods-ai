@@ -115,6 +115,10 @@ class BillResponse(BillBase):
     class Config:
         from_attributes = True
 
+class DashboardResponse(BaseModel):
+    recent_bills: List[BillResponse]
+    recent_products: List[BillProductResponse]
+
 # AI Schemas
 class BillScanRequest(BaseModel):
     image_data: str

@@ -5,14 +5,13 @@ import { Plus } from '../components/Icons';
 import { Package, Tag } from 'lucide-react';
 
 interface DashboardProps {
-  bills: Bill[];
+  recentBills: Bill[];
+  recentProducts: any[];
   stats: SummaryStats | null;
   onAddClick: () => void;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
-  const recentBills = bills.slice(0, 3);
-  const allProducts = bills.flatMap(b => b.products || []);
+const Dashboard: React.FC<DashboardProps> = ({ recentBills, recentProducts, stats, onAddClick }) => {
 
   if (!stats) {
     return <div className="p-10 text-center">Loading stats...</div>;
@@ -63,12 +62,12 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
       <div className="px-6 mt-8">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-slate-900">Recent Purchase Bills</h2>
-          {bills.length > 3 && (
+          {stats && stats.total_bills > 3 && (
             <span className="text-sm text-primary-600 font-medium">View all</span>
           )}
         </div>
 
-        {bills.length === 0 ? (
+        {recentBills.length === 0 ? (
           <div className="text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300">
             <p className="text-slate-400">No purchase bills yet. Tap + to add one!</p>
           </div>
@@ -82,11 +81,11 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
       </div>
 
       {/* Recent Products Section */}
-      {allProducts.length > 0 && (
+      {recentProducts.length > 0 && (
         <div className="px-6 mt-8">
           <h2 className="text-lg font-bold text-slate-900 mb-4">Latest Products</h2>
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50">
-            {allProducts.slice(0, 5).map((product, idx) => (
+            {recentProducts.map((product, idx) => (
               <div key={idx} className="p-5 flex justify-between items-center hover:bg-slate-50/50 transition-colors">
                 <div>
                   <p className="font-bold text-slate-800">{product.name}</p>
