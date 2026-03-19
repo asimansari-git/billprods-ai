@@ -28,25 +28,39 @@ export const authFetch = async (endpoint: string, options: RequestInit = {}) => 
     return response;
 };
 
-// Bill methods
-// TODO: implement cursor pagination
-export const getBills = async () => {
-    const response = await authFetch('/bills');
+export const getBills = async (cursor?: number, limit: number = 20): Promise<{ bills: any[], nextCursor: number | null }> => {
+    let url = '/bills';
+    const params = new URLSearchParams();
+    if (cursor !== undefined) params.append('cursor', cursor.toString());
+    if (limit !== undefined) params.append('limit', limit.toString());
+
+    if (params.toString()) {
+        url += `?${params.toString()}`;
+    }
+
+    const response = await authFetch(url);
     if (!response.ok) throw new Error('Failed to fetch bills');
     const data = await response.json();
-    return data.map((bill: any) => ({
-        id: bill.id,
-        merchantName: bill.merchant_name,
-        date: bill.date,
-        totalAmount: bill.total_amount,
-        currency: bill.currency,
-        category: bill.category,
-        description: bill.description,
-        originalImage: bill.image_data,
-        products: bill.products || [],
-        decimals: bill.decimals || 0,
-        mimeType: bill.mime_type
-    }));
+
+    const hasMore = data.length === limit;
+    const nextCursor = hasMore ? data[data.length - 1].id : null;
+
+    return {
+        bills: data.map((bill: any) => ({
+            id: bill.id,
+            merchantName: bill.merchant_name,
+            date: bill.date,
+            totalAmount: bill.total_amount,
+            currency: bill.currency,
+            category: bill.category,
+            description: bill.description,
+            originalImage: bill.image_data,
+            products: bill.products || [],
+            decimals: bill.decimals || 0,
+            mimeType: bill.mime_type
+        })),
+        nextCursor
+    };
 };
 
 export const saveBill = async (billData: any) => {
