@@ -101,7 +101,7 @@ async def scan_bill(
             }
         )
 
-        print("IN- SCAN BILL:: TRY BLOCK:: RESPONSE", response)
+        print("IN- SCAN BILL:: TRY BLOCK:: RESPONSE")
         text = response.text
         if not text:
             raise HTTPException(
@@ -109,7 +109,7 @@ async def scan_bill(
                 detail="Failed to extract bill information"
             )    
         
-        print("IN- SCAN BILL:: TRY BLOCK:: TEXT", text)
+        print("IN- SCAN BILL:: TRY BLOCK:: TEXT")
         import json
         result = json.loads(text)
         
