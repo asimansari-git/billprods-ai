@@ -134,16 +134,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({ bills, onImport, onLogout }
               <CreditCard className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
               <input
                 type="text"
-                placeholder="Redeem code..."
+                placeholder="Enter coupon code..."
                 value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none uppercase"
+                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={isRedeeming || !couponCode.trim()}
-              className="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 disabled:opacity-50 transition-colors"
+              className="px-4 py-2 shadow bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:from-blue-700 hover:to-purple-700 disabled:shadow-none disabled:from-slate-100 disabled:to-slate-100 disabled:text-slate-400 transition-all cursor-pointer disabled:cursor-not-allowed"
             >
               {isRedeeming ? '...' : 'Redeem'}
             </button>
