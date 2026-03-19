@@ -29,7 +29,7 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
         <div className="flex justify-between items-start mb-6">
           <div>
             <p className="text-blue-100 text-sm font-medium mb-1">Total Purchase Value</p>
-            <h1 className="text-4xl font-bold tracking-tight">₹{stats.total_spent.toFixed(2)}</h1>
+            <h1 className="text-4xl font-bold tracking-tight">₹{stats.total_spent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h1>
           </div>
           <button
             onClick={onAddClick}
@@ -46,14 +46,14 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
               <Package size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Total Items</span>
             </div>
-            <p className="text-xl font-bold">{stats.total_items}</p>
+            <p className="text-xl font-bold">{stats.total_items.toLocaleString('en-IN')}</p>
           </div>
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
             <div className="flex items-center gap-2 text-blue-100 mb-2">
               <Tag size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Unique SKUs</span>
             </div>
-            <p className="text-xl font-bold">{stats.unique_items}</p>
+            <p className="text-xl font-bold">{stats.unique_items.toLocaleString('en-IN')}</p>
           </div>
         </div>
       </div>
@@ -89,10 +89,12 @@ const Dashboard: React.FC<DashboardProps> = ({ bills, stats, onAddClick }) => {
               <div key={idx} className="p-4 flex justify-between items-center">
                 <div>
                   <p className="font-bold text-slate-800">{product.name}</p>
-                  <p className="text-xs text-slate-400 font-mono">{product.code || 'NO-CODE'}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    {product.code && <span className="font-mono">{product.code}</span>}
+                  </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-primary-600">₹{product.price.toFixed(2)}</p>
+                  <p className="font-bold text-primary-600">₹{product.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                   <p className="text-[10px] text-slate-400 uppercase font-bold">Qty: {product.quantity}</p>
                 </div>
               </div>
