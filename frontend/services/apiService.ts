@@ -55,12 +55,31 @@ export const getBills = async (cursor?: number, limit: number = 20): Promise<{ b
             category: bill.category,
             description: bill.description,
             originalImage: bill.image_data,
-            products: bill.products || [],
+            productCount: bill.product_count,
             decimals: bill.decimals || 0,
             mimeType: bill.mime_type
         })),
         nextCursor
     };
+};
+
+export const exportAllBills = async () => {
+    const response = await authFetch('/bills/export');
+    if (!response.ok) throw new Error('Failed to export bills');
+    const data = await response.json();
+    return data.map((bill: any) => ({
+        id: bill.id,
+        merchantName: bill.merchant_name,
+        date: bill.date,
+        totalAmount: bill.total_amount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        originalImage: bill.image_data,
+        products: bill.products || [],
+        decimals: bill.decimals || 0,
+        mimeType: bill.mime_type
+    }));
 };
 
 export const saveBill = async (billData: any) => {
@@ -128,7 +147,7 @@ export const getDashboardData = async () => {
             category: bill.category,
             description: bill.description,
             originalImage: bill.image_data,
-            products: bill.products || [],
+            productCount: bill.product_count,
             decimals: bill.decimals || 0,
             mimeType: bill.mime_type
         })),

@@ -24,7 +24,7 @@ const BillCard: React.FC<BillCardProps> = ({ bill, onDelete }) => {
           <p className="text-xs text-slate-500">{bill.date}</p>
           <div className="flex gap-2">
             <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full uppercase">
-              {bill.products?.length || 0} Items
+              {bill.productCount ?? (bill.products?.length || 0)} Items
             </span>
             <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full">
               {bill.category}

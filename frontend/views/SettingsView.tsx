@@ -3,7 +3,7 @@ import { Bill } from '../types';
 import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import * as Storage from '../services/storageService';
-import { authFetch, getBills } from '../services/apiService';
+import { authFetch, exportAllBills } from '../services/apiService';
 
 interface SettingsViewProps {
   onImport: (bills: Bill[]) => void;
@@ -27,9 +27,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
   const handleExport = async () => {
     try {
       setIsExporting(true);
-      // Fetch a large number of bills to ensure we get everything for backup
-      const data = await getBills(undefined, 10000);
-      const allBills = data.bills;
+      // Fetch all bills for backup using the dedicated export endpoint
+      const allBills = await exportAllBills();
 
       const dataStr = JSON.stringify(allBills, null, 2);
       const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
