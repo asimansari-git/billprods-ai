@@ -33,11 +33,11 @@ export interface Bill {
   totalAmount: number;
   currency: string;
   category: string;
-  description: string;
-  originalImage?: string; // Base64 string for thumbnail
-  mimeType?: string;
-  products: BillProduct[];
-  decimals: number;
+  description?: string;
+  originalImage?: string; // Base64 encoded image data
+  products?: BillProduct[];
+  productCount?: number;
+  decimals?: number;
 }
 
 export interface ChatMessage {

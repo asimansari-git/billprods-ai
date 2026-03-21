@@ -4,25 +4,33 @@ from typing import List, Optional
 
 from database import get_db
 from models import User, Bill, Product, BillProduct
-from schemas import BillCreate, BillUpdate, BillResponse, DashboardResponse
+from schemas import BillCreate, BillUpdate, BillResponse, BillListResponse, DashboardResponse
 from auth import get_current_user
 
 router = APIRouter(prefix="/api/bills", tags=["Bills"])
 
-@router.get("", response_model=List[BillResponse])
+@router.get("", response_model=List[BillListResponse])
 def get_bills(
     cursor: Optional[int] = None,
     limit: int = 20,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Get all bills for the current user using cursor pagination."""
-    query = db.query(Bill).filter(Bill.user_id == current_user.id)
+    """Get all bills for the current user using cursor pagination with product counts."""
+    from sqlalchemy import func
+    
+    query = db.query(
+        Bill, 
+        func.count(BillProduct.id).label('product_count')
+    ).outerjoin(BillProduct, Bill.id == BillProduct.bill_id) \
+     .filter(Bill.user_id == current_user.id) \
+     .group_by(Bill.id)
     
     if cursor:
         query = query.filter(Bill.id < cursor)
         
-    bills = query.order_by(Bill.id.desc()).limit(limit).all()
+    results = query.order_by(Bill.id.desc()).limit(limit).all()
+    print(results)
     
     # Manually format response to include product names/codes from relationship
     return [
@@ -35,25 +43,10 @@ def get_bills(
             "currency": bill.currency,
             "category": bill.category,
             "description": bill.description,
-            "image_data": bill.image_data,
             "created_at": bill.created_at,
-            "products": [
-                {
-                    "id": bp.id,
-                    "product_id": bp.product_id,
-                    "name": bp.product.name if bp.product else "Unknown",
-                    "code": bp.product.code if bp.product else None,
-                    "price": bp.real_price,
-                    "quantity": bp.quantity,
-                    "date": bp.date,
-                    "decimals": bp.decimals
-                }
-                for bp in bill.products
-            ],
-            "decimals": bill.decimals,
-            "mime_type": bill.mime_type
+            "product_count": count
         }
-        for bill in bills
+        for bill, count in results
     ]
 
 @router.post("", response_model=BillResponse, status_code=status.HTTP_201_CREATED)
@@ -154,8 +147,17 @@ def get_dashboard_data(
     db: Session = Depends(get_db)
 ):
     """Get optimized dashboard data."""
-    # We query the 3 most recent bills
-    recent_bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc()).limit(3).all()
+    from sqlalchemy import func
+    
+    # We query the 3 most recent bills with product counts
+    recent_bills_results = db.query(
+        Bill, 
+        func.count(BillProduct.id).label('product_count')
+    ).outerjoin(BillProduct, Bill.id == BillProduct.bill_id) \
+     .filter(Bill.user_id == current_user.id) \
+     .group_by(Bill.id) \
+     .order_by(Bill.date.desc()) \
+     .limit(3).all()
     
     # Extract only the 5 most recent products globally for this user (not strictly tied to the 3 bills, but usually overlap)
     # The most accurate way is to query BillProduct ordered by date
@@ -171,25 +173,10 @@ def get_dashboard_data(
             "currency": bill.currency,
             "category": bill.category,
             "description": bill.description,
-            "image_data": bill.image_data,
             "created_at": bill.created_at,
-            "decimals": bill.decimals,
-            "mime_type": bill.mime_type,
-            "products": [
-                {
-                    "id": bp.id,
-                    "product_id": bp.product_id,
-                    "name": bp.product.name if bp.product else "Unknown",
-                    "code": bp.product.code if bp.product else None,
-                    "price": bp.real_price,
-                    "quantity": bp.quantity,
-                    "date": bp.date,
-                    "decimals": bp.decimals
-                }
-                for bp in bill.products
-            ]
+            "product_count": count
         }
-        for bill in recent_bills
+        for bill, count in recent_bills_results
     ]
     
     mapped_products = [

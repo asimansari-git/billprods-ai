@@ -52,8 +52,7 @@ const BillListView: React.FC<BillListViewProps> = ({ onDelete }) => {
   // Client-side filtering applies to currently loaded bills
   const filteredBills = bills.filter(bill =>
     bill.merchantName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    bill.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    bill.products?.some(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
+    bill.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const hasNextPage = !!nextCursor;

@@ -115,8 +115,17 @@ class BillResponse(BillBase):
     class Config:
         from_attributes = True
 
+class BillListResponse(BillBase):
+    id: int
+    user_id: int
+    created_at: datetime
+    product_count: int = 0
+
+    class Config:
+        from_attributes = True
+
 class DashboardResponse(BaseModel):
-    recent_bills: List[BillResponse]
+    recent_bills: List[BillListResponse]
     recent_products: List[BillProductResponse]
 
 # AI Schemas
