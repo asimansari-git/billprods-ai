@@ -25,7 +25,7 @@ def send_verification_email(to_email: str, verification_link: str):
 
     try:
         msg = EmailMessage()
-        msg['Subject'] = 'Verify your BillProd AI Account'
+        msg['Subject'] = 'Verify your BillProds AI Account'
         msg['From'] = FROM_EMAIL
         msg['To'] = to_email
 
@@ -45,11 +45,12 @@ def send_verification_email(to_email: str, verification_link: str):
         <body>
             <div class="container">
                 <div class="header">
-                    <h2>Welcome to BillProd AI!</h2>
+                    <img src="https://billmind-ai.asimansari.com/logo.webp" alt="BillProds AI Logo" style="height: 48px; margin-bottom: 12px; border-radius: 8px; vertical-align: middle; border: 2px solid rgba(255,255,255,0.2);" />
+                    <h2 style="margin: 0; font-size: 24px;">Welcome to BillProds AI!</h2>
                 </div>
                 <div class="content">
                     <p>Hello,</p>
-                    <p>Thank you for registering. To secure your account and start using our smart tracking features, please verify your email address by clicking the button below:</p>
+                    <p>Thank you for registering. To secure your account and start using our intelligent receipt, expense, and products prices tracking features, please verify your email address by clicking the button below:</p>
                     
                     <div style="text-align: center;">
                         <a href="{verification_link}" class="button">Verify My Email</a>
@@ -62,7 +63,7 @@ def send_verification_email(to_email: str, verification_link: str):
                     <p style="font-size: 14px; color: #64748b;">This link can only be used once.</p>
                 </div>
                 <div class="footer">
-                    <p>&copy; 2026 BillProd AI. All rights reserved.</p>
+                    <p>&copy; 2026 BillProds AI. All rights reserved.</p>
                 </div>
             </div>
         </body>
