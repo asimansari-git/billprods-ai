@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text, Boolean
+from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text, Boolean, Index, desc
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from database import Base
@@ -41,7 +41,7 @@ class Bill(Base):
     __tablename__ = "bills"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     merchant_name = Column(String, nullable=False)
     date = Column(String, nullable=False)  # Storing as string in YYYY-MM-DD format
     total_amount = Column(Float, nullable=False)
@@ -52,6 +52,12 @@ class Bill(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     decimals = Column(Integer, default=0)
     mime_type = Column(String, nullable=True)
+
+    __table_args__ = (
+        Index("idx_bills_user_created", "user_id", desc("created_at")),
+        Index("idx_bills_user_date_desc", "user_id", desc("date")),
+        Index("idx_bills_user_id_desc", "user_id", desc("id")),
+    )
 
     @property
     def real_total_amount(self) -> int:
@@ -86,6 +92,11 @@ class BillProduct(Base):
     price = Column(Float, nullable=False)
     quantity = Column(Integer, default=1)
     decimals = Column(Integer, default=0)
+
+    __table_args__ = (
+        Index("idx_bill_product_both", "bill_id", "product_id"),
+        Index("idx_bill_prod_date_desc", desc("date"), desc("id")),
+    )
 
     @property
     def real_price(self) -> int:
