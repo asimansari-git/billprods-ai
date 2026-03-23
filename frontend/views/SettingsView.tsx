@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { Bill } from '../types';
-import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays } from 'lucide-react';
+import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays, KeyRound, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import * as Storage from '../services/storageService';
-import { authFetch, exportAllBills } from '../services/apiService';
+import { authFetch, exportAllBills, changePassword } from '../services/apiService';
 
 interface SettingsViewProps {
   onImport: (bills: Bill[]) => void;
@@ -18,6 +18,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
   const [redeemStatus, setRedeemStatus] = useState<{ type: 'error' | 'success', text: string } | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+
+  // Security UI State
+  const [showPasswordChange, setShowPasswordChange] = useState(false);
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [pasStatus, setPasStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [pasMessage, setPasMessage] = useState('');
 
   React.useEffect(() => {
     // Refresh user profile when entering Settings to keep tokens in sync
@@ -111,6 +118,32 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
     if (!user?.subscription_end_date) return 0;
     const diff = new Date(user.subscription_end_date).getTime() - new Date().getTime();
     return Math.max(0, Math.ceil(diff / (1000 * 3600 * 24)));
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword.length < 6) {
+        setPasStatus('error');
+        setPasMessage('New password must be at least 6 characters.');
+        return;
+    }
+    
+    setPasStatus('loading');
+    try {
+        await changePassword(oldPassword, newPassword);
+        setPasStatus('success');
+        setPasMessage('Password successfully updated.');
+        setOldPassword('');
+        setNewPassword('');
+        setTimeout(() => {
+            setShowPasswordChange(false);
+            setPasStatus('idle');
+            setPasMessage('');
+        }, 2000);
+    } catch (err: any) {
+        setPasStatus('error');
+        setPasMessage(err.message || 'Failed to change password. Make sure the old password is correct.');
+    }
   };
 
   return (
@@ -213,18 +246,89 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
             />
           </button>
 
-          <button onClick={handleLogout} className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group">
+        </div>
+      </div>
+      
+      {/* Security Section */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-6">
+        <div className="p-4 border-b border-slate-50 flex justify-between items-center">
+          <div>
+              <h2 className="font-semibold text-slate-800 flex items-center gap-2">Security</h2>
+              <p className="text-xs text-slate-500 mt-1">Manage your password.</p>
+          </div>
+        </div>
+
+        <div className="p-4">
+            {!showPasswordChange ? (
+                <button 
+                  onClick={() => setShowPasswordChange(true)}
+                  className="w-full py-2 px-4 shadow-sm border border-slate-200 bg-white text-slate-700 font-medium text-sm rounded-xl hover:bg-slate-50 focus:outline-none transition-colors flex justify-center items-center gap-2"
+                >
+                    <KeyRound className="w-4 h-4" /> Change Password
+                </button>
+            ) : (
+                <form onSubmit={handleChangePassword} className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    {pasMessage && (
+                        <div className={`p-3 rounded-xl text-sm flex items-start gap-2 ${pasStatus === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
+                            {pasStatus === 'success' ? <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
+                            <span>{pasMessage}</span>
+                        </div>
+                    )}
+                    <div>
+                        <label className="block text-xs font-medium text-slate-500 mb-1">Old Password</label>
+                        <input
+                            type="password"
+                            required
+                            value={oldPassword}
+                            onChange={(e) => setOldPassword(e.target.value)}
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-xs font-medium text-slate-500 mb-1">New Password</label>
+                        <input
+                            type="password"
+                            required
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                    <div className="flex gap-2">
+                        <button 
+                            type="button" 
+                            onClick={() => setShowPasswordChange(false)}
+                            disabled={pasStatus === 'loading'}
+                            className="flex-1 py-2 px-4 text-xs font-medium border border-slate-200 rounded-lg text-slate-500 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                            Cancel
+                        </button>
+                        <button 
+                            type="submit"
+                            disabled={pasStatus === 'loading'}
+                            className="flex-1 py-2 px-4 text-xs font-medium border border-transparent rounded-lg text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 flex justify-center items-center"
+                        >
+                            {pasStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm Change'}
+                        </button>
+                    </div>
+                </form>
+            )}
+        </div>
+      </div>
+
+      {/* Logout Section */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-6 divide-y divide-slate-50">
+          <button onClick={handleLogout} className="w-full flex items-center p-4 hover:bg-red-50 transition-colors text-left group">
             <div className="flex items-center gap-3">
-              <div className="bg-slate-50 text-slate-600 p-2 rounded-lg group-hover:bg-slate-100 transition-colors">
+              <div className="bg-red-50 text-red-600 p-2 rounded-lg group-hover:bg-red-100 transition-colors">
                 <LogOut size={20} />
               </div>
               <div>
-                <span className="block text-sm font-medium text-slate-700">Logout</span>
-                <span className="block text-xs text-slate-400">Sign out of your account</span>
+                <span className="block text-sm font-medium text-red-700">Logout</span>
+                <span className="block text-xs text-red-400">Sign out of your account</span>
               </div>
             </div>
           </button>
-        </div>
       </div>
 
       <div className="mt-8 text-center">

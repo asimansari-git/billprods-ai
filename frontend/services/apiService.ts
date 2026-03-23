@@ -208,6 +208,47 @@ export const scanBill = async (base64Data: string, mimeType: string) => {
     return response.json();
 };
 
+export const verifyEmail = async (token: string) => {
+    return authFetch('/auth/verify', {
+        method: 'POST',
+        body: JSON.stringify({ token })
+    });
+};
+
+export const resendVerification = async (email: string) => {
+    return authFetch('/auth/resend-verification', {
+        method: 'POST',
+        body: JSON.stringify({ email })
+    });
+};
+
+export const forgotPassword = async (email: string) => {
+    return authFetch('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email })
+    });
+};
+
+export const resetPassword = async (token: string, new_password: string) => {
+    return authFetch('/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ token, new_password })
+    });
+};
+
+export const changePassword = async (old_password: string, new_password: string) => {
+    return authFetch('/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ old_password, new_password })
+    });
+};
+
+export const getMe = async (): Promise<any> => { // Assuming 'User' type is not defined here, using 'any'
+    const response = await authFetch('/auth/me');
+    if (!response.ok) throw new Error('Failed to fetch user data');
+    return response.json();
+};
+
 export const chatWithAI = async (message: string, history: any[]) => {
     const response = await authFetch('/ai/chat', {
         method: 'POST',

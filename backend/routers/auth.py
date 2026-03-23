@@ -4,7 +4,7 @@ from datetime import timedelta, datetime
 
 from database import get_db
 from models import User
-from schemas import UserCreate, UserLogin, UserResponse, Token
+from schemas import UserCreate, UserLogin, UserResponse, Token, AuthEmailRequest, PasswordResetConfirm, PasswordChange
 from auth import (
     get_password_hash,
     verify_password,
@@ -13,7 +13,7 @@ from auth import (
     ACCESS_TOKEN_EXPIRE_MINUTES
 )
 import uuid
-from email_utils import send_verification_email
+from email_utils import send_verification_email, send_password_reset_email
 import threading
 from config import settings
 
@@ -114,3 +114,75 @@ def verify_email(token: str, db: Session = Depends(get_db)):
     )
     
     return {"access_token": access_token, "token_type": "bearer", "message": "Email verified successfully"}
+
+@router.post("/resend-verification")
+def resend_verification(request: AuthEmailRequest, db: Session = Depends(get_db)):
+    """Resend verification email to a user."""
+    user = db.query(User).filter(User.email == request.email).first()
+    
+    # Don't reveal if user exists or not for security, unless they are trying to log in
+    if not user or user.is_verified:
+        return {"message": "If your email is registered and unverified, a new link has been sent."}
+        
+    # Generate new token
+    user.verification_token = str(uuid.uuid4())
+    db.commit()
+    
+    # Send email in background
+    verification_link = f"{settings.FRONTEND_URL}/verify?token={user.verification_token}"
+    email_thread = threading.Thread(target=send_verification_email, args=(user.email, verification_link))
+    email_thread.start()
+    
+    return {"message": "If your email is registered and unverified, a new link has been sent."}
+
+@router.post("/forgot-password")
+def forgot_password(request: AuthEmailRequest, db: Session = Depends(get_db)):
+    """Initiate password reset flow."""
+    user = db.query(User).filter(User.email == request.email).first()
+    
+    if not user:
+        return {"message": "If this email is registered, you will receive password reset instructions."}
+        
+    # We are reusing the verification_token column for password resets as per the design plan
+    user.verification_token = str(uuid.uuid4())
+    db.commit()
+    
+    reset_link = f"{settings.FRONTEND_URL}/reset-password?token={user.verification_token}"
+    email_thread = threading.Thread(target=send_password_reset_email, args=(user.email, reset_link))
+    email_thread.start()
+    
+    return {"message": "If this email is registered, you will receive password reset instructions."}
+
+@router.post("/reset-password")
+def reset_password(request: PasswordResetConfirm, db: Session = Depends(get_db)):
+    """Complete password reset flow."""
+    # Find user by the token stored in verification_token
+    user = db.query(User).filter(User.verification_token == request.token).first()
+    
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset token"
+        )
+        
+    # Update password and clear token
+    user.hashed_password = get_password_hash(request.new_password)
+    user.verification_token = None
+    db.commit()
+    
+    return {"message": "Password has been successfully changed."}
+
+@router.post("/change-password")
+def change_password(request: PasswordChange, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Change password for an authenticated user."""
+    if not verify_password(request.old_password, current_user.hashed_password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Incorrect old password"
+        )
+        
+    current_user.hashed_password = get_password_hash(request.new_password)
+    db.commit()
+    
+    return {"message": "Password changed successfully."}
+

@@ -11,6 +11,17 @@ class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
+class AuthEmailRequest(BaseModel):
+    email: EmailStr
+
+class PasswordResetConfirm(BaseModel):
+    token: str
+    new_password: str
+
+class PasswordChange(BaseModel):
+    old_password: str
+    new_password: str
+
 class UserResponse(BaseModel):
     id: int
     email: str
