@@ -9,6 +9,7 @@ import ChatView from './views/ChatView';
 import SettingsView from './views/SettingsView';
 import LoginView from './views/LoginView';
 import VerifyView from './views/VerifyView';
+import { ResetPasswordView } from './views/ResetPasswordView';
 import SubscriptionExpiredView from './views/SubscriptionExpiredView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
@@ -88,6 +89,11 @@ const App: React.FC = () => {
   // Handle verify route before checking authentication
   if (window.location.pathname === '/verify') {
     return <VerifyView />;
+  }
+
+  // Handle password reset route before checking authentication
+  if (window.location.pathname === '/reset-password') {
+    return <ResetPasswordView />;
   }
 
   if (!isAuthenticated) {

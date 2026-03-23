@@ -43,7 +43,7 @@ const VerifyView: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
             <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-100 text-center">
-                
+
                 {status === 'verifying' && (
                     <div className="flex flex-col items-center justify-center py-6">
                         <Loader2 className="animate-spin w-12 h-12 text-blue-600 mb-4" />
