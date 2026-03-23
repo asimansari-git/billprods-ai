@@ -1,4 +1,3 @@
-import os
 import smtplib
 from email.message import EmailMessage
 import ssl
@@ -45,12 +44,12 @@ def send_verification_email(to_email: str, verification_link: str):
         <body>
             <div class="container">
                 <div class="header">
-                    <img src="https://billmind-ai.asimansari.com/logo.webp" alt="BillProds AI Logo" style="height: 48px; margin-bottom: 12px; border-radius: 8px; vertical-align: middle; border: 2px solid rgba(255,255,255,0.2);" />
+                    <img src="{settings.FRONTEND_URL}/logo.webp" alt="BillProds AI Logo" style="height: 48px; margin-bottom: 12px; border-radius: 8px; vertical-align: middle; border: 2px solid rgba(255,255,255,0.2);" />
                     <h2 style="margin: 0; font-size: 24px;">Welcome to BillProds AI!</h2>
                 </div>
                 <div class="content">
                     <p>Hello,</p>
-                    <p>Thank you for registering. To secure your account and start using our intelligent receipt, expense, and products prices tracking features, please verify your email address by clicking the button below:</p>
+                    <p>Thank you for registering. To secure your account and start using our intelligent receipt and product price extraction features for your store, please verify your email address by clicking the button below:</p>
                     
                     <div style="text-align: center;">
                         <a href="{verification_link}" class="button">Verify My Email</a>
