@@ -105,7 +105,7 @@ const LoginView: React.FC = () => {
                         <>
                             <div className="flex mb-6">
                                 <button
-                                    onClick={() => { setIsLogin(true); setError(''); }}
+                                    onClick={() => { setIsLogin(true); setError(''); setIsForgotPassword(false); setForgotStatus('idle'); setForgotMsg(''); }}
                                     className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ${isLogin
                                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -115,7 +115,7 @@ const LoginView: React.FC = () => {
                                     Login
                                 </button>
                                 <button
-                                    onClick={() => { setIsLogin(false); setError(''); }}
+                                    onClick={() => { setIsLogin(false); setError(''); setIsForgotPassword(false); setForgotStatus('idle'); setForgotMsg(''); }}
                                     className={`flex-1 py-3 px-4 font-medium rounded-lg transition-all ml-2 ${!isLogin
                                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
