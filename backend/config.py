@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "change-this-secret-key"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    ADMIN_SECRET: str = "change-this-admin-secret-key"
     
     # AI
     GEMINI_API_KEY: str = ""

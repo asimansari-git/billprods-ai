@@ -150,3 +150,15 @@ class ChatMessageRequest(BaseModel):
 
 class ChatMessageResponse(BaseModel):
     response: str
+
+
+class CouponCreateRequest(BaseModel):
+    price: float
+    tokens: int
+    days: int
+    count: int = 1
+
+
+class CouponCreateResponse(BaseModel):
+    generated: int
+    codes: list[str]
