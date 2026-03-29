@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:3000"
     SCAN_MODLE: str = "gemini-2.5-flash"
     CHAT_MODLE: str = "gemini-2.5-flash"
+    TOKEN_TO_CREDIT_RATIO: int = 3000
     
     class Config:
         env_file = ".env"
