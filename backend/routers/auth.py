@@ -86,7 +86,7 @@ def login(user_data: UserLogin, db: Session = Depends(get_db)):
 def get_me(current_user: User = Depends(get_current_user)):
     """Get current user information."""
     modified_user = current_user
-    modified_user.token_balance = int(modified_user.token_balance / 1000)
+    modified_user.token_balance = int(modified_user.token_balance / settings.TOKEN_TO_CREDIT_RATIO)
     return modified_user
 
 @router.post("/verify")
