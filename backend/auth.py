@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status, Header
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from config import settings
@@ -65,3 +65,15 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise credentials_exception
     
     return user
+
+def verify_admin_secret(x_admin_secret: Optional[str] = Header(None)):
+    """
+    Require the caller to supply the X-Admin-Secret header that matches
+    the ADMIN_SECRET env variable.  Intentionally vague error to avoid
+    leaking information about the header name.
+    """
+    if not x_admin_secret or x_admin_secret != settings.ADMIN_SECRET:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Unauthorized"
+        )

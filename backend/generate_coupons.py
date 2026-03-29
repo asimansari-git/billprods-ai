@@ -15,8 +15,26 @@ def generate_code(length=12):
     random_part = ''.join(secrets.choice(alphabet) for i in range(length))
     return f"BILL-{random_part}"
 
-def create_coupon(price: float, tokens: int, days: int, count: int = 1):
-    db = SessionLocal()
+def create_coupon(price: float, tokens: int, days: int, count: int = 1, db=None):
+    """Create `count` coupon codes.
+
+    Args:
+        price:  Reference / display price.
+        tokens: AI tokens granted on redemption.
+        days:   Subscription days added on redemption.
+        count:  How many unique codes to generate.
+        db:     Optional SQLAlchemy Session. When None a temporary
+                SessionLocal is created and closed automatically
+                (CLI usage). When supplied the caller owns commit /
+                close (API usage).
+
+    Returns:
+        List of generated code strings.
+    """
+    owned_session = db is None
+    if owned_session:
+        db = SessionLocal()
+
     try:
         created_codes = []
         for _ in range(count):
@@ -31,18 +49,25 @@ def create_coupon(price: float, tokens: int, days: int, count: int = 1):
             created_codes.append(code)
         
         db.commit()
-        print(f"\n✅ Successfully generated {count} coupon(s)!")
-        print("-" * 40)
-        for code in created_codes:
-            print(f"🎟️  Code: {code}")
-        print("-" * 40)
-        print(f"Value: {tokens:,} Tokens + {days} Days (Original Price setting: ${price})")
+
+        # CLI-friendly output only when running standalone
+        if owned_session:
+            print(f"\n✅ Successfully generated {count} coupon(s)!")
+            print("-" * 40)
+            for code in created_codes:
+                print(f"🎟️  Code: {code}")
+            print("-" * 40)
+            print(f"Value: {tokens:,} Tokens + {days} Days (Original Price setting: ${price})")
         
+        return created_codes
+
     except Exception as e:
         print(f"Error generating coupons: {e}")
         db.rollback()
+        raise
     finally:
-        db.close()
+        if owned_session:
+            db.close()
 
 if __name__ == "__main__":
     print("=== BillProd Admin: Coupon Generator ===")
