@@ -115,7 +115,7 @@ export const fileToGenerativePart = async (file: File): Promise<string> => {
 //     // This prevents hitting token limits or payload size errors
 //     const sanitizedBills = bills.map(({ originalImage, ...rest }) => rest);
 
-//     const systemInstruction = `You are a helpful financial assistant for the "BillMind AI" application.
+//     const systemInstruction = `You are a helpful financial assistant for the "BillProd AI" application.
 //     You have access to the user's purchase bill history, which includes products/items: ${JSON.stringify(sanitizedBills)}.
     
 //     Your goal is to help users understand their spending, find specific bills or products, or get financial advice based on this data.

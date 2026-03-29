@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     
     # Database
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/billmind"
+    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/billprod"
     
     # Security
     SECRET_KEY: str = "change-this-secret-key"

@@ -1,5 +1,5 @@
 {
-  "name": "Remix: BillMind AI",
+  "name": "BillProd AI",
   "description": "Smart bill tracker and financial assistant powered by Gemini. Capture receipts, extract details automatically, and chat with your financial history.",
   "requestFramePermissions": [
     "camera",

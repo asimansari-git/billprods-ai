@@ -1,4 +1,4 @@
-const CACHE_NAME = 'billmind-v1';
+const CACHE_NAME = 'billprod-v1';
 const ASSETS = [
   './',
   './index.html',

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# BillMind AI - Backend Setup Script
+# BillProd AI - Backend Setup Script
 
-echo "🚀 Setting up BillMind AI Backend..."
+echo "🚀 Setting up BillProd AI Backend..."
 
 # Check if Python is installed
 if ! command -v python3 &> /dev/null; then
@@ -60,7 +60,7 @@ echo "🎉 Backend setup complete!"
 echo ""
 echo "Next steps:"
 echo "1. Make sure PostgreSQL is running"
-echo "2. Create database: psql -U postgres -c 'CREATE DATABASE billmind;'"
+echo "2. Create database: psql -U postgres -c 'CREATE DATABASE billprod;'"
 echo "3. Update .env file with your credentials"
 echo "4. Run the backend: uvicorn main:app --reload"
 echo ""

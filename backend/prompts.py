@@ -13,7 +13,7 @@ def get_scan_bill_prompt():
     return v5
 
 def get_chat_prompt(bills_history):
-    v1= """You are a helpful financial assistant for the "BillMind AI" application.
+    v1= """You are a helpful financial assistant for the "BillProd AI" application.
         You have access to the user's bill history: {json.dumps(sanitized_bills)}.
         
         Your goal is to help users understand their spending, find specific bills, or get financial advice based on this data.
