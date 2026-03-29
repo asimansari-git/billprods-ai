@@ -1,0 +1,69 @@
+export interface ProductHistory {
+  id: string;
+  billId: string;
+  date: string;
+  price: number;
+  quantity: number;
+  decimals: number;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  code: string;
+  totalQuantity: number;
+  history: ProductHistory[];
+}
+
+export interface BillProduct {
+  id?: string;
+  productId?: string;
+  name: string;
+  code: string;
+  price: number;
+  quantity: number;
+  date?: string;
+  decimals?: number;
+}
+
+export interface Bill {
+  id: string;
+  merchantName: string;
+  date: string;
+  totalAmount: number;
+  currency: string;
+  category: string;
+  description?: string;
+  originalImage?: string; // Base64 encoded image data
+  products?: BillProduct[];
+  productCount?: number;
+  decimals?: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'model';
+  text: string;
+  timestamp: number;
+}
+
+export enum AppView {
+  DASHBOARD = 'DASHBOARD',
+  BILLS = 'BILLS',
+  PRODUCTS = 'PRODUCTS',
+  CHAT = 'CHAT',
+  SETTINGS = 'SETTINGS',
+}
+
+export interface SummaryStats {
+  total_spent: number;
+  total_bills: number;
+  total_items: number;
+  unique_items: number;
+  category_breakdown: Record<string, number>;
+}
+
+export interface DashboardData {
+  recent_bills: Bill[];
+  recent_products: BillProduct[];
+}

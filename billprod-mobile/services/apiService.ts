@@ -1,0 +1,266 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DeviceEventEmitter } from 'react-native';
+
+const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
+
+export const getAuthToken = async () => await AsyncStorage.getItem('billprod_token');
+export const setAuthToken = async (token: string) => await AsyncStorage.setItem('billprod_token', token);
+export const removeAuthToken = async () => await AsyncStorage.removeItem('billprod_token');
+
+export const authFetch = async (endpoint: string, options: RequestInit = {}) => {
+    const token = await getAuthToken();
+    const headers = new Headers(options.headers || {});
+
+    if (token) {
+        headers.set('Authorization', `Bearer ${token}`);
+    }
+    if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
+        headers.set('Content-Type', 'application/json');
+    }
+
+    const response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers,
+    });
+
+    if (response.status === 401) {
+        await removeAuthToken();
+        DeviceEventEmitter.emit('onSessionExpired');
+    }
+
+    return response;
+};
+
+export const getBills = async (cursor?: number, limit: number = 20): Promise<{ bills: any[], nextCursor: number | null }> => {
+    let url = '/bills';
+    const params = new URLSearchParams();
+    if (cursor !== undefined) params.append('cursor', cursor.toString());
+    if (limit !== undefined) params.append('limit', limit.toString());
+
+    if (params.toString()) {
+        url += `?${params.toString()}`;
+    }
+
+    const response = await authFetch(url);
+    if (!response.ok) throw new Error('Failed to fetch bills');
+    const data = await response.json();
+
+    const hasMore = data.length === limit;
+    const nextCursor = hasMore ? data[data.length - 1].id : null;
+
+    return {
+        bills: data.map((bill: any) => ({
+            id: bill.id,
+            merchantName: bill.merchant_name,
+            date: bill.date,
+            totalAmount: bill.total_amount,
+            currency: bill.currency,
+            category: bill.category,
+            description: bill.description,
+            originalImage: bill.image_data,
+            productCount: bill.product_count,
+            decimals: bill.decimals || 0,
+            mimeType: bill.mime_type
+        })),
+        nextCursor
+    };
+};
+
+export const exportAllBills = async () => {
+    const response = await authFetch('/bills/export');
+    if (!response.ok) throw new Error('Failed to export bills');
+    const data = await response.json();
+    return data.map((bill: any) => ({
+        id: bill.id,
+        merchantName: bill.merchant_name,
+        date: bill.date,
+        totalAmount: bill.total_amount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        originalImage: bill.image_data,
+        products: bill.products || [],
+        decimals: bill.decimals || 0,
+        mimeType: bill.mime_type
+    }));
+};
+
+export const saveBill = async (billData: any) => {
+    const payload = {
+        merchant_name: billData.merchantName,
+        date: billData.date,
+        total_amount: billData.totalAmount,
+        currency: billData.currency,
+        category: billData.category,
+        description: billData.description,
+        image_data: billData.originalImage,
+        products: billData.products || [],
+        decimals: billData.decimals || 0,
+        mime_type: billData.mimeType
+    };
+
+    const response = await authFetch('/bills', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error('Failed to save bill');
+
+    const bill = await response.json();
+    return {
+        id: bill.id,
+        merchantName: bill.merchant_name,
+        date: bill.date,
+        totalAmount: bill.total_amount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        originalImage: bill.image_data,
+        products: bill.products || [],
+        decimals: bill.decimals || 0,
+        mimeType: bill.mime_type
+    };
+};
+
+export const deleteBill = async (id: string | number) => {
+    const response = await authFetch(`/bills/${id}`, {
+        method: 'DELETE',
+    });
+    if (!response.ok) throw new Error('Failed to delete bill');
+    return true;
+};
+
+export const getStats = async () => {
+    const response = await authFetch('/bills/stats/summary');
+    if (!response.ok) throw new Error('Failed to fetch stats');
+    return response.json();
+};
+
+export const getDashboardData = async () => {
+    const response = await authFetch('/bills/dashboard');
+    if (!response.ok) throw new Error('Failed to fetch dashboard data');
+    const data = await response.json();
+    return {
+        recent_bills: data.recent_bills.map((bill: any) => ({
+            id: bill.id,
+            merchantName: bill.merchant_name,
+            date: bill.date,
+            totalAmount: bill.total_amount,
+            currency: bill.currency,
+            category: bill.category,
+            description: bill.description,
+            originalImage: bill.image_data,
+            productCount: bill.product_count,
+            decimals: bill.decimals || 0,
+            mimeType: bill.mime_type
+        })),
+        recent_products: data.recent_products
+    };
+};
+
+export const getProducts = async (cursor?: number, limit: number = 20): Promise<{ products: any[], nextCursor: number | null }> => {
+    let url = '/products';
+    const params = new URLSearchParams();
+    if (cursor !== undefined) params.append('cursor', cursor.toString());
+    if (limit !== undefined) params.append('limit', limit.toString());
+
+    if (params.toString()) {
+        url += `?${params.toString()}`;
+    }
+
+    const response = await authFetch(url);
+    if (!response.ok) throw new Error('Failed to fetch products');
+    const data = await response.json();
+
+    const hasMore = data.length === limit;
+    const nextCursor = hasMore ? data[data.length - 1].id : null;
+
+    return {
+        products: data.map((prod: any) => ({
+            id: prod.id,
+            name: prod.name,
+            code: prod.code,
+            totalQuantity: prod.total_quantity,
+            history: (prod.history || []).map((h: any) => ({
+                id: h.id,
+                billId: h.bill_id,
+                date: h.date,
+                price: h.price,
+                quantity: h.quantity,
+                decimals: h.decimals || 0
+            }))
+        })),
+        nextCursor
+    };
+};
+
+export const scanBill = async (base64Data: string, mimeType: string) => {
+    const response = await authFetch('/ai/scan-bill', {
+        method: 'POST',
+        body: JSON.stringify({
+            image_data: base64Data,
+            mime_type: mimeType
+        })
+    });
+    if (response.status === 402) {
+        throw new Error("You are out of AI credits. Please buy more to continue.");
+    }
+    if (!response.ok) throw new Error('Failed to scan bill');
+    return response.json();
+};
+
+export const verifyEmail = async (token: string) => {
+    return authFetch('/auth/verify', {
+        method: 'POST',
+        body: JSON.stringify({ token })
+    });
+};
+
+export const resendVerification = async (email: string) => {
+    return authFetch('/auth/resend-verification', {
+        method: 'POST',
+        body: JSON.stringify({ email })
+    });
+};
+
+export const forgotPassword = async (email: string) => {
+    return authFetch('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email })
+    });
+};
+
+export const resetPassword = async (token: string, new_password: string) => {
+    return authFetch('/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ token, new_password })
+    });
+};
+
+export const changePassword = async (old_password: string, new_password: string) => {
+    return authFetch('/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ old_password, new_password })
+    });
+};
+
+export const getMe = async (): Promise<any> => { 
+    const response = await authFetch('/auth/me');
+    if (!response.ok) throw new Error('Failed to fetch user data');
+    return response.json();
+};
+
+export const chatWithAI = async (message: string, history: any[]) => {
+    const response = await authFetch('/ai/chat', {
+        method: 'POST',
+        body: JSON.stringify({
+            message,
+            history
+        })
+    });
+    if (response.status === 402) {
+        throw new Error("You are out of AI credits. Please buy more to continue.");
+    }
+    else if (!response.ok) throw new Error('Failed to chat with AI');
+    const data = await response.json();
+    return data.response;
+};
