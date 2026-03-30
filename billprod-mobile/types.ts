@@ -35,6 +35,7 @@ export interface Bill {
   category: string;
   description?: string;
   originalImage?: string; // Base64 encoded image data
+  mimeType?: string;
   products?: BillProduct[];
   productCount?: number;
   decimals?: number;
