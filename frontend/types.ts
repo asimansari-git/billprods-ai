@@ -38,6 +38,7 @@ export interface Bill {
   products?: BillProduct[];
   productCount?: number;
   decimals?: number;
+  mimeType?: string;
 }
 
 export interface ChatMessage {

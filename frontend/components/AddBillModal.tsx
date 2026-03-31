@@ -1,14 +1,17 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Camera, X, Check, Loader2, FileText, File as FileIcon, Plus, Trash2 } from './Icons';
 import { fileToGenerativePart } from '../services/geminiService';
 import * as API from '../services/apiService';
 import { Bill, BillProduct } from '../types';
 import { v4 as uuidv4 } from 'uuid';
+import { SharedFilePayload } from '../hooks/useShareTarget';
 
 interface AddBillModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (bill: Bill) => void;
+  /** When set, the modal auto-scans this file immediately on open. */
+  sharedFile?: SharedFilePayload | null;
 }
 
 const resizeImage = (base64Str: string, maxWidth = 600): Promise<string> => {
@@ -40,13 +43,35 @@ const resizeImage = (base64Str: string, maxWidth = 600): Promise<string> => {
   });
 };
 
-const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave }) => {
+const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave, sharedFile }) => {
   const [fileData, setFileData] = useState<{ base64: string, type: string, name: string } | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [step, setStep] = useState<'upload' | 'review'>('upload');
   const [draftBill, setDraftBill] = useState<Partial<Bill>>({});
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Auto-process a file shared from the OS share sheet
+  useEffect(() => {
+    if (!isOpen || !sharedFile) return;
+    const processShared = async () => {
+      try {
+        setIsAnalyzing(true);
+        const base64WithPrefix = `data:${sharedFile.type};base64,${sharedFile.dataBase64}`;
+        setFileData({ base64: base64WithPrefix, type: sharedFile.type, name: sharedFile.name });
+        const data = await API.scanBill(sharedFile.dataBase64, sharedFile.type);
+        setDraftBill(data);
+        setStep('review');
+      } catch (err: any) {
+        alert(err.message || 'Failed to scan shared file.');
+        setFileData(null);
+      } finally {
+        setIsAnalyzing(false);
+      }
+    };
+    processShared();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sharedFile, isOpen]);
 
   if (!isOpen) return null;
 

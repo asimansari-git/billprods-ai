@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { Bill, AppView, SummaryStats, DashboardData } from './types';
 import * as API from './services/apiService';
 import { useAuth } from './contexts/AuthContext';
@@ -13,13 +13,22 @@ import { ResetPasswordView } from './views/ResetPasswordView';
 import SubscriptionExpiredView from './views/SubscriptionExpiredView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
+import { useShareTarget, SharedFilePayload } from './hooks/useShareTarget';
 
 const App: React.FC = () => {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [sharedFile, setSharedFile] = useState<SharedFilePayload | null>(null);
   const [stats, setStats] = useState<SummaryStats | null>(null);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+
+  // Handle files shared to the app via the OS share sheet
+  const handleSharedFile = useCallback((payload: SharedFilePayload) => {
+    setSharedFile(payload);
+    setIsAddModalOpen(true);
+  }, []);
+  useShareTarget(handleSharedFile);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -132,7 +141,12 @@ const App: React.FC = () => {
         {renderView()}
       </main>
       <BottomNav currentView={currentView} setView={setView} />
-      <AddBillModal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} onSave={handleSaveBill} />
+      <AddBillModal
+        isOpen={isAddModalOpen}
+        onClose={() => { setIsAddModalOpen(false); setSharedFile(null); }}
+        onSave={handleSaveBill}
+        sharedFile={sharedFile}
+      />
     </div>
   );
 };
