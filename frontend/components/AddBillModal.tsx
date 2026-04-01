@@ -57,9 +57,15 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave, sh
     const processShared = async () => {
       try {
         setIsAnalyzing(true);
-        const base64WithPrefix = `data:${sharedFile.type};base64,${sharedFile.dataBase64}`;
-        setFileData({ base64: base64WithPrefix, type: sharedFile.type, name: sharedFile.name });
-        const data = await API.scanBill(sharedFile.dataBase64, sharedFile.type);
+        const base64Data = await fileToGenerativePart(sharedFile);
+
+        setFileData({
+          base64: `data:${sharedFile.type};base64,${base64Data}`,
+          type: sharedFile.type,
+          name: sharedFile.name
+        });
+
+        const data = await API.scanBill(base64Data, sharedFile.type);
         setDraftBill(data);
         setStep('review');
       } catch (err: any) {
@@ -70,7 +76,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, onSave, sh
       }
     };
     processShared();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sharedFile, isOpen]);
 
   if (!isOpen) return null;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'billprods-v2';
+const CACHE_NAME = 'billprods-v3';
 const ASSETS = [
   '/',
   '/index.html',
@@ -39,41 +39,43 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // ── Share Target POST intercept ──────────────────────
-  if (url.pathname === '/share-target' && event.request.method === 'POST') {
+  if (url.pathname.startsWith('/share-target') && event.request.method === 'POST') {
     event.respondWith(
       (async () => {
         try {
           const formData = await event.request.formData();
-          const file = formData.get('file');   // matches manifest params.files[0].name
-
-          if (file && file instanceof File) {
-            // Store the file temporarily in a dedicated cache entry
-            // that the app window will read and consume.
-            const arrayBuffer = await file.arrayBuffer();
-            const stored = {
-              name: file.name,
-              type: file.type,
-              size: file.size,
-              // Store as base64 so it survives serialisation
-              dataBase64: bufferToBase64(arrayBuffer),
-              receivedAt: Date.now(),
-            };
-
-            // Broadcast to ALL open clients (app windows)
-            const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-            if (clients.length > 0) {
-              // App is already open — send the file directly via postMessage
-              clients.forEach((client) => {
-                client.postMessage({ type: 'SHARE_TARGET_FILE', payload: stored });
-              });
-            } else {
-              // App is not open — persist to cache, app will pick it up on launch
-              const cache = await caches.open('share-target-queue');
-              const jsonResponse = new Response(JSON.stringify(stored), {
-                headers: { 'Content-Type': 'application/json' },
-              });
-              await cache.put('/pending-share', jsonResponse);
+          let file = null;
+          
+          // Iteratively search for the file to bypass any OS/browser name mangling
+          for (const [key, value] of formData.entries()) {
+            // A File/Blob object from FormData will have a 'name' and 'size'
+            if (value && typeof value === 'object' && 'arrayBuffer' in value) {
+              file = value;
+              break;
             }
+          }
+
+          if (file) {
+            // ALWAYS write to the cache. The active window created by the share intent
+            // will soon be redirected to / and will read this cache on startup.
+            // Wrap the raw File object in a Response and store it directly.
+            // This is instantly fast and avoids any Base64 JS memory crashes.
+            const cache = await caches.open('share-target-queue');
+            const response = new Response(file, {
+              headers: {
+                'Content-Type': file.type || 'application/octet-stream',
+                'X-File-Name': encodeURIComponent(file.name || 'shared-file'),
+              }
+            });
+            await cache.put('/pending-share-file', response);
+
+            // Also broadcast to any OTHER previously open background clients
+            // Since postMessage doesn't easily transmit File objects cross-context without
+            // structure cloning bugs in some older SW implementations, we just tell them to check cache.
+            const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+            clients.forEach((client) => {
+              client.postMessage({ type: 'SHARE_TARGET_ARRIVED' });
+            });
           }
         } catch (err) {
           console.error('[SW] Share target error:', err);
@@ -115,15 +117,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
-// ─────────────────────────────────────────────────────────
-// Helper — ArrayBuffer → base64 string
-// ─────────────────────────────────────────────────────────
-function bufferToBase64(buffer) {
-  let binary = '';
-  const bytes = new Uint8Array(buffer);
-  for (let i = 0; i < bytes.byteLength; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return self.btoa(binary);
-}
