@@ -112,6 +112,13 @@ async def scan_bill(
         print("IN- SCAN BILL:: TRY BLOCK:: TEXT")
         import json
         result = json.loads(text)
+
+        output_tokens = response.usage_metadata.candidates_token_count
+        tokens_used = response.usage_metadata.prompt_token_count + output_tokens*3
+        print("TOKENS USED ::", tokens_used)
+        print("OUTPUT TOKENS ::", output_tokens)
+        print("OUTPUT_TOKENS_PROCESSED ::", output_tokens*3)
+        print("INPUT TOKEN ::", response.usage_metadata.prompt_token_count) 
         
         # Extract token usage and deduct
         try:
@@ -120,7 +127,8 @@ async def scan_bill(
             # This part assumes a future API update or a custom wrapper that provides this.
             # For now, we'll use a placeholder or estimate if direct access isn't available.
             # If `response.usage_metadata` exists and contains `totalTokenCount`, use it.
-            tokens_used = response.usage_metadata.total_token_count
+            output_tokens = response.usage_metadata.candidates_token_count
+            tokens_used = response.usage_metadata.prompt_token_count + output_tokens*3
             if tokens_used == 0: # Fallback if direct token count not available, estimate
                 # A very rough estimation: 1 token per 4 characters for text, plus image cost
                 # This is highly inaccurate and should be replaced by actual API usage data.
@@ -192,7 +200,8 @@ def chat(
 
         # Deduct tokens
         try:
-            tokens_used = response.usage_metadata.total_token_count
+            output_tokens = response.usage_metadata.candidates_token_count
+            tokens_used = response.usage_metadata.prompt_token_count + output_tokens*3
             if tokens_used == 0: # Fallback if direct token count not available, estimate
                 tokens_used = (len(system_instruction) + len(request.message) + len(response.text or "")) // 4
             
