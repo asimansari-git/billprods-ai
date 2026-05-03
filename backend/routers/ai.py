@@ -12,6 +12,7 @@ from prompts import get_scan_bill_prompt, get_chat_prompt
 import json
 import time
 from datetime import datetime
+from pydantic import BaseModel, Field
 
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
@@ -36,6 +37,23 @@ def deduct_tokens(db: Session, user_id: int, tokens_used: int):
     except Exception as e:
         print(f"Error deducting tokens: {str(e)}")
 
+class ProductItemSchema(BaseModel):
+    name: str = Field(description="Product name")
+    code: str = Field(description="Product code", default=None)
+    price: float = Field(description="Product price")
+    quantity: int = Field(description="Product quantity")
+    decimals: int = Field(description="Product decimals")
+
+class BillSchema(BaseModel):
+    merchant_name: str = Field(description="Merchant name")
+    total_amount: float = Field(description="Total amount")
+    date: str = Field(description="Date")
+    category: str = Field(description="Category")
+    description: str = Field(description="Description")
+    currency: str = Field(description="Currency in symbol like ₹, $, £")
+    products: list[ProductItemSchema] = Field(description="Products")
+    decimals: int = Field(description="Bill decimals")
+
 def process_bills_batch(user_id: int, files_data: list):
     """
     Background task to process a batch of bills.
@@ -56,41 +74,19 @@ def process_bills_batch(user_id: int, files_data: list):
                 try:
                     response = ai.models.generate_content(
                         model=settings.SCAN_MODLE,
-                        contents={
-                            'parts': [
-                                {'inline_data': {'mime_type': file['mime_type'], 'data': file['image_data']}},
-                                {'text': get_scan_bill_prompt()}
-                            ]
-                        },
+                        contents=[types.Part.from_bytes(
+                            data=file["image_data"],
+                            mime_type=file["mime_type"],
+                        ),
+                        get_scan_bill_prompt()],
+                        #     'parts': [
+                        #         {'inline_data': {'mime_type': file['mime_type'], 'data': file['image_data']}},
+                        #         {'text': get_scan_bill_prompt()}
+                        #     ]
+                        # },
                         config={
                             'response_mime_type': "application/json",
-                            'response_schema': {
-                                'type': genai.types.Type.OBJECT,
-                                'properties': {
-                                    'merchantName': {'type': genai.types.Type.STRING},
-                                    'totalAmount': {'type': genai.types.Type.NUMBER},
-                                    'decimals': {'type': genai.types.Type.NUMBER},
-                                    'date': {'type': genai.types.Type.STRING},
-                                    'category': {'type': genai.types.Type.STRING},
-                                    'description': {'type': genai.types.Type.STRING},
-                                    'currency': {'type': genai.types.Type.STRING},
-                                    'products': {
-                                        'type': genai.types.Type.ARRAY,
-                                        'items': {
-                                            'type': genai.types.Type.OBJECT,
-                                            'properties': {
-                                                'name': {'type': genai.types.Type.STRING},
-                                                'code': {'type': genai.types.Type.STRING},
-                                                'price': {'type': genai.types.Type.NUMBER},
-                                                'quantity': {'type': genai.types.Type.NUMBER},
-                                                'decimals': {'type': genai.types.Type.NUMBER}
-                                            },
-                                            'required': ["name", "price"]
-                                        }
-                                    }
-                                },
-                                'required': ["merchantName"]
-                            }
+                            'response_json_schema': BillSchema.model_json_schema()
                         }
                     )
 
@@ -98,6 +94,12 @@ def process_bills_batch(user_id: int, files_data: list):
                     if not text:
                         raise ValueError("Empty response")
                         
+                    try:
+                        result = BillSchema.model_validate_json(text)
+                    except Exception as e:
+                        print(f"Error validating schema: {e}")
+                        # print(text)
+                    print(text)
                     result = json.loads(text)
                     
                     # Manual Total Calculation safety net
@@ -107,15 +109,15 @@ def process_bills_batch(user_id: int, files_data: list):
                             calculated_total += (p.get("price", 0) * p.get("quantity", 1))
                             
                     # If totalAmount missing or we want to override safely:
-                    if not result.get("totalAmount") and calculated_total > 0:
-                        result["totalAmount"] = calculated_total
+                    if not result.get("total_amount") and calculated_total > 0:
+                        result["total_amount"] = calculated_total
                         
                     # Save to DB directly!
                     new_bill = Bill(
                         user_id=user_id,
-                        merchant_name=result.get("merchantName", "Unknown"),
+                        merchant_name=result.get("merchant_name", "Unknown"),
                         date=result.get("date", datetime.utcnow().strftime("%Y-%m-%d")),
-                        total_amount=result.get("totalAmount", calculated_total),
+                        total_amount=result.get("total_amount", calculated_total),
                         currency=result.get("currency", "₹"),
                         category=result.get("category", "General"),
                         description=result.get("description", ""),
