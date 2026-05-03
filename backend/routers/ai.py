@@ -4,11 +4,14 @@ from google import genai
 from google.genai import types
 from config import settings
 
-from database import get_db
-from models import User, Bill
-from schemas import BillScanRequest, ChatMessageRequest, ChatMessageResponse
+from database import get_db, SessionLocal
+from models import User, Bill, BillProduct, Product, Notification
+from schemas import BillScanRequest, BatchBillScanRequest, ChatMessageRequest, ChatMessageResponse
 from auth import get_current_user
 from prompts import get_scan_bill_prompt, get_chat_prompt
+import json
+import time
+from datetime import datetime
 
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
@@ -32,6 +35,166 @@ def deduct_tokens(db: Session, user_id: int, tokens_used: int):
             db.commit()
     except Exception as e:
         print(f"Error deducting tokens: {str(e)}")
+
+def process_bills_batch(user_id: int, files_data: list):
+    """
+    Background task to process a batch of bills.
+    """
+    db = SessionLocal()
+    success_count = 0
+    failed_files = []
+    
+    try:
+        user = db.query(User).filter(User.id == user_id).first()
+        if not user:
+            return
+
+        for file in files_data:
+            max_retries = 3
+            success = False
+            for attempt in range(max_retries):
+                try:
+                    response = ai.models.generate_content(
+                        model=settings.SCAN_MODLE,
+                        contents={
+                            'parts': [
+                                {'inline_data': {'mime_type': file['mime_type'], 'data': file['image_data']}},
+                                {'text': get_scan_bill_prompt()}
+                            ]
+                        },
+                        config={
+                            'response_mime_type': "application/json",
+                            'response_schema': {
+                                'type': genai.types.Type.OBJECT,
+                                'properties': {
+                                    'merchantName': {'type': genai.types.Type.STRING},
+                                    'totalAmount': {'type': genai.types.Type.NUMBER},
+                                    'decimals': {'type': genai.types.Type.NUMBER},
+                                    'date': {'type': genai.types.Type.STRING},
+                                    'category': {'type': genai.types.Type.STRING},
+                                    'description': {'type': genai.types.Type.STRING},
+                                    'currency': {'type': genai.types.Type.STRING},
+                                    'products': {
+                                        'type': genai.types.Type.ARRAY,
+                                        'items': {
+                                            'type': genai.types.Type.OBJECT,
+                                            'properties': {
+                                                'name': {'type': genai.types.Type.STRING},
+                                                'code': {'type': genai.types.Type.STRING},
+                                                'price': {'type': genai.types.Type.NUMBER},
+                                                'quantity': {'type': genai.types.Type.NUMBER},
+                                                'decimals': {'type': genai.types.Type.NUMBER}
+                                            },
+                                            'required': ["name", "price"]
+                                        }
+                                    }
+                                },
+                                'required': ["merchantName"]
+                            }
+                        }
+                    )
+
+                    text = response.text
+                    if not text:
+                        raise ValueError("Empty response")
+                        
+                    result = json.loads(text)
+                    
+                    # Manual Total Calculation safety net
+                    calculated_total = 0.0
+                    if "products" in result and result["products"]:
+                        for p in result["products"]:
+                            calculated_total += (p.get("price", 0) * p.get("quantity", 1))
+                            
+                    # If totalAmount missing or we want to override safely:
+                    if not result.get("totalAmount") and calculated_total > 0:
+                        result["totalAmount"] = calculated_total
+                        
+                    # Save to DB directly!
+                    new_bill = Bill(
+                        user_id=user_id,
+                        merchant_name=result.get("merchantName", "Unknown"),
+                        date=result.get("date", datetime.utcnow().strftime("%Y-%m-%d")),
+                        total_amount=result.get("totalAmount", calculated_total),
+                        currency=result.get("currency", "₹"),
+                        category=result.get("category", "General"),
+                        description=result.get("description", ""),
+                        image_data=file['image_data'],
+                        mime_type=file['mime_type'],
+                        decimals=result.get("decimals", 0)
+                    )
+                    db.add(new_bill)
+                    db.flush() # get id
+                    
+                    # Products
+                    if "products" in result and result["products"]:
+                        for p_data in result["products"]:
+                            # Find or create product
+                            product = db.query(Product).filter(
+                                Product.user_id == user_id, 
+                                Product.name == p_data.get("name")
+                            ).first()
+                            
+                            if not product:
+                                product = Product(
+                                    user_id=user_id, 
+                                    name=p_data.get("name"), 
+                                    code=p_data.get("code")
+                                )
+                                db.add(product)
+                                db.flush()
+                                
+                            product.total_quantity += p_data.get("quantity", 1)
+                            
+                            bill_product = BillProduct(
+                                bill_id=new_bill.id,
+                                product_id=product.id,
+                                date=new_bill.date,
+                                price=p_data.get("price", 0),
+                                quantity=p_data.get("quantity", 1),
+                                decimals=p_data.get("decimals", 0)
+                            )
+                            db.add(bill_product)
+
+                    # Estimate tokens uses
+                    try:
+                        output_tokens = response.usage_metadata.candidates_token_count
+                        tokens_used = response.usage_metadata.prompt_token_count + output_tokens*3
+                        if tokens_used <= 0:
+                            tokens_used = 150
+                        user.token_balance = max(0, user.token_balance - tokens_used)
+                    except:
+                        pass
+                        
+                    success = True
+                    success_count += 1
+                    break # Break retry loop!
+                    
+                except Exception as e:
+                    print(f"Batch inner loop error (attempt {attempt+1}): {e}")
+                    time.sleep(1) # simple backoff
+                    
+            if not success:
+                failed_files.append(file['filename'])
+
+        # Notify User
+        notif_msg = f"Processed {success_count} bill(s) successfully."
+        if failed_files:
+            notif_msg += f" Failed to process: {', '.join(failed_files[:3])}{'...' if len(failed_files)>3 else ''}"
+            
+        notification = Notification(
+            user_id=user_id,
+            message=notif_msg,
+            type="success" if success_count > 0 else "error"
+        )
+        db.add(notification)
+        db.commit()
+
+    except Exception as e:
+        print(f"Fatal batch processing error: {e}")
+        db.rollback()
+    finally:
+        db.close()
 
 
 @router.post("/scan-bill")
@@ -150,6 +313,38 @@ async def scan_bill(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error analyzing bill: {str(e)}"
         )
+
+@router.post("/batch-scan-bills")
+async def batch_scan_bills(
+    request: BatchBillScanRequest,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Accepts an array of bills and processes them in the background.
+    """
+    if current_user.token_balance <= 0:
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            detail="Tokens exhausted. Please redeem a coupon to use the AI."
+        )
+        
+    if not request.files:
+         raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No files provided"
+         )
+
+    # Dump file objects to basic dicts to prevent Pydantic pickling issues
+    files_data = [
+        {"filename": f.filename, "image_data": f.image_data, "mime_type": f.mime_type} 
+        for f in request.files
+    ]
+         
+    # Trigger background job
+    background_tasks.add_task(process_bills_batch, current_user.id, files_data)
+    
+    return {"status": "processing", "message": f"Processing {len(request.files)} bills in the background."}
 
 @router.post("/chat", response_model=ChatMessageResponse)
 def chat(

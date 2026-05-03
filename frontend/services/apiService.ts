@@ -127,6 +127,29 @@ export const deleteBill = async (id: string | number) => {
     return true;
 };
 
+export const updateProduct = async (id: number, data: any): Promise<any> => {
+    const response = await authFetch(`/api/products/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error('Failed to update product');
+    return await response.json();
+};
+
+export const getNotifications = async (): Promise<any[]> => {
+    const response = await authFetch('/notifications/');
+    if (!response.ok) throw new Error('Failed to fetch notifications');
+    return await response.json();
+}
+
+export const markNotificationsRead = async (): Promise<any> => {
+    const response = await authFetch('/notifications/read', {
+        method: 'PUT'
+    });
+    if (!response.ok) throw new Error('Failed to update notifications');
+    return await response.json();
+}
+
 export const getStats = async () => {
     const response = await authFetch('/bills/stats/summary');
     if (!response.ok) throw new Error('Failed to fetch stats');
@@ -193,19 +216,22 @@ export const getProducts = async (cursor?: number, limit: number = 20): Promise<
 };
 
 // AI methods
-export const scanBill = async (base64Data: string, mimeType: string) => {
-    const response = await authFetch('/ai/scan-bill', {
+export const batchScanBills = async (files: { filename: string, image_data: string, mime_type: string }[]): Promise<any> => {
+    const response = await authFetch('/ai/batch-scan-bills', {
         method: 'POST',
-        body: JSON.stringify({
-            image_data: base64Data,
-            mime_type: mimeType
-        })
+        body: JSON.stringify({ files }),
     });
-    if (response.status === 402) {
-        throw new Error("You are out of AI credits. Please buy more to continue.");
+
+    if (!response.ok) {
+        let errorMsg = 'Failed to process bills batch';
+        try {
+            const errData = await response.json();
+            if (errData.detail) errorMsg = errData.detail;
+        } catch (e) { }
+        throw new Error(errorMsg);
     }
-    if (!response.ok) throw new Error('Failed to scan bill');
-    return response.json();
+
+    return await response.json();
 };
 
 export const verifyEmail = async (token: string) => {

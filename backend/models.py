@@ -20,6 +20,20 @@ class User(Base):
     bills = relationship("Bill", back_populates="owner", cascade="all, delete-orphan")
     products = relationship("Product", back_populates="user", cascade="all, delete-orphan")
     coupons = relationship("Coupon", back_populates="used_by")
+    notifications = relationship("Notification", back_populates="user", cascade="all, delete-orphan")
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    message = Column(String, nullable=False)
+    type = Column(String, default="info")  # success, error, info
+    read = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    # Relationship
+    user = relationship("User", back_populates="notifications")
 
 class Coupon(Base):
     __tablename__ = "coupons"

@@ -30,7 +30,6 @@ def get_bills(
         query = query.filter(Bill.id < cursor)
         
     results = query.order_by(Bill.id.desc()).limit(limit).all()
-    print(results)
     
     # Manually format response to include product names/codes from relationship
     return [

@@ -14,6 +14,7 @@ import SubscriptionExpiredView from './views/SubscriptionExpiredView';
 import BottomNav from './components/BottomNav';
 import AddBillModal from './components/AddBillModal';
 import { useShareTarget, SharedFilePayload } from './hooks/useShareTarget';
+import { NotificationPoller } from './components/NotificationPoller';
 
 const App: React.FC = () => {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
@@ -46,18 +47,6 @@ const App: React.FC = () => {
       setStats(loadedStats);
     } catch (e) {
       console.error("Failed to fetch dashboard data", e);
-    }
-  };
-
-
-
-  const handleSaveBill = async (newBill: Bill) => {
-    try {
-      await API.saveBill(newBill);
-      await fetchDashboard();
-    } catch (e) {
-      console.error("Failed to save bill", e);
-      alert("Error saving bill.");
     }
   };
 
@@ -141,10 +130,10 @@ const App: React.FC = () => {
         {renderView()}
       </main>
       <BottomNav currentView={currentView} setView={setView} />
+      {isAuthenticated && <NotificationPoller onFetchNeeded={fetchDashboard} />}
       <AddBillModal
         isOpen={isAddModalOpen}
         onClose={() => { setIsAddModalOpen(false); setSharedFile(null); }}
-        onSave={handleSaveBill}
         sharedFile={sharedFile}
       />
     </div>

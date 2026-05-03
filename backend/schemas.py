@@ -144,6 +144,14 @@ class BillScanRequest(BaseModel):
     image_data: str
     mime_type: str = "image/jpeg"
 
+class FileScanData(BaseModel):
+    filename: str
+    image_data: str
+    mime_type: str = "image/jpeg"
+
+class BatchBillScanRequest(BaseModel):
+    files: List[FileScanData]
+
 class ChatMessageRequest(BaseModel):
     message: str
     history: Optional[List[dict]] = []
