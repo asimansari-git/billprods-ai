@@ -20,16 +20,16 @@ const App: React.FC = () => {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [sharedFile, setSharedFile] = useState<SharedFilePayload | null>(null);
+  const [sharedFiles, setSharedFiles] = useState<SharedFilePayload | null>(null);
   const [stats, setStats] = useState<SummaryStats | null>(null);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
 
   // Handle files shared to the app via the OS share sheet
-  const handleSharedFile = useCallback((payload: SharedFilePayload) => {
-    setSharedFile(payload);
+  const handleSharedFiles = useCallback((payload: SharedFilePayload) => {
+    setSharedFiles(payload);
     setIsAddModalOpen(true);
   }, []);
-  useShareTarget(handleSharedFile);
+  useShareTarget(handleSharedFiles);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -133,8 +133,8 @@ const App: React.FC = () => {
       {isAuthenticated && <NotificationPoller onFetchNeeded={fetchDashboard} />}
       <AddBillModal
         isOpen={isAddModalOpen}
-        onClose={() => { setIsAddModalOpen(false); setSharedFile(null); }}
-        sharedFile={sharedFile}
+        onClose={() => { setIsAddModalOpen(false); setSharedFiles(null); }}
+        sharedFiles={sharedFiles}
       />
     </div>
   );

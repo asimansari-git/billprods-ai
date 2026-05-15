@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from 'react';
 
-export type SharedFilePayload = File;
+export type SharedFilePayload = File[];
 
 /**
  * useShareTarget
@@ -9,12 +9,12 @@ export type SharedFilePayload = File;
  *
  * Two scenarios are handled:
  *  1. App was already open  → the Service Worker sends a postMessage immediately.
- *  2. App was launched by a share → the SW stored the file in a cache entry
+ *  2. App was launched by a share → the SW stored the files in a cache entry
  *     ("/pending-share") which we fetch and consume on mount.
  *
- * @param onFile  Callback fired with the SharedFilePayload when a share arrives.
+ * @param onFiles  Callback fired with the SharedFilePayload when a share arrives.
  */
-export function useShareTarget(onFile: (payload: SharedFilePayload) => void) {
+export function useShareTarget(onFiles: (payload: SharedFilePayload) => void) {
 
   // Removed custom base64 parser logic because it is now natively supported using File objects
 
@@ -35,19 +35,26 @@ export function useShareTarget(onFile: (payload: SharedFilePayload) => void) {
         if (!('caches' in window)) return;
         const cache = await caches.open('share-target-queue');
         
-        const response = await cache.match('/pending-share-file');
-        if (response) {
-          // Consume and delete so it doesn't fire again
-          await cache.delete('/pending-share-file');
-          
-          const blob = await response.blob();
-          const name = decodeURIComponent(response.headers.get('X-File-Name') || 'shared-file');
-          const type = response.headers.get('Content-Type') || blob.type || 'application/octet-stream';
-          const file = new File([blob], name, { type });
+        const keys = await cache.keys();
+        const pendingRequests = keys.filter(req => req.url.includes('/pending-share-file'));
+        
+        if (pendingRequests.length > 0) {
+          const files: File[] = [];
+          for (const req of pendingRequests) {
+            const response = await cache.match(req);
+            if (response) {
+              const blob = await response.blob();
+              const name = decodeURIComponent(response.headers.get('X-File-Name') || 'shared-file');
+              const type = response.headers.get('Content-Type') || blob.type || 'application/octet-stream';
+              files.push(new File([blob], name, { type }));
+              await cache.delete(req);
+            }
+          }
 
-          console.log('[ShareTarget] Extracted raw File from pending cache:', file.name, file.size);
-          // @ts-ignore - we pass a File directly instead of the old payload
-          onFile(file);
+          if (files.length > 0) {
+            console.log(`[ShareTarget] Extracted ${files.length} raw Files from pending cache`);
+            onFiles(files);
+          }
         }
       } catch (err) {
         console.error('[ShareTarget] Error reading pending share cache:', err);
@@ -59,7 +66,7 @@ export function useShareTarget(onFile: (payload: SharedFilePayload) => void) {
     return () => {
       navigator.serviceWorker?.removeEventListener('message', handleMessage);
     };
-  }, [onFile]);
+  }, [onFiles]);
 
   return {};
 }

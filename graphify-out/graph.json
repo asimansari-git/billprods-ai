@@ -1,0 +1,5944 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "vite.config.ts",
+      "file_type": "code",
+      "source_file": "frontend/vite.config.ts",
+      "source_location": "L1",
+      "id": "frontend_vite_config_ts",
+      "community": 22,
+      "norm_label": "vite.config.ts"
+    },
+    {
+      "label": "index.tsx",
+      "file_type": "code",
+      "source_file": "frontend/index.tsx",
+      "source_location": "L1",
+      "id": "frontend_index_tsx",
+      "community": 0,
+      "norm_label": "index.tsx"
+    },
+    {
+      "label": "App.tsx",
+      "file_type": "code",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L1",
+      "id": "frontend_app_tsx",
+      "community": 4,
+      "norm_label": "app.tsx"
+    },
+    {
+      "label": "fetchDashboard()",
+      "file_type": "code",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L40",
+      "id": "frontend_app_fetchdashboard",
+      "community": 4,
+      "norm_label": "fetchdashboard()"
+    },
+    {
+      "label": "handleDeleteBill()",
+      "file_type": "code",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L53",
+      "id": "frontend_app_handledeletebill",
+      "community": 4,
+      "norm_label": "handledeletebill()"
+    },
+    {
+      "label": "handleImportBills()",
+      "file_type": "code",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L65",
+      "id": "frontend_app_handleimportbills",
+      "community": 4,
+      "norm_label": "handleimportbills()"
+    },
+    {
+      "label": "handleLogout()",
+      "file_type": "code",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L78",
+      "id": "frontend_app_handlelogout",
+      "community": 4,
+      "norm_label": "handlelogout()"
+    },
+    {
+      "label": "types.ts",
+      "file_type": "code",
+      "source_file": "frontend/types.ts",
+      "source_location": "L1",
+      "id": "frontend_types_ts",
+      "community": 23,
+      "norm_label": "types.ts"
+    },
+    {
+      "label": "BottomNav.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/BottomNav.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_bottomnav_tsx",
+      "community": 20,
+      "norm_label": "bottomnav.tsx"
+    },
+    {
+      "label": "BottomNav()",
+      "file_type": "code",
+      "source_file": "frontend/components/BottomNav.tsx",
+      "source_location": "L10",
+      "id": "components_bottomnav_bottomnav",
+      "community": 20,
+      "norm_label": "bottomnav()"
+    },
+    {
+      "label": "BillCard.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/BillCard.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_billcard_tsx",
+      "community": 24,
+      "norm_label": "billcard.tsx"
+    },
+    {
+      "label": "Icons.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/Icons.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_icons_tsx",
+      "community": 25,
+      "norm_label": "icons.tsx"
+    },
+    {
+      "label": "AddBillModal.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/AddBillModal.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_addbillmodal_tsx",
+      "community": 14,
+      "norm_label": "addbillmodal.tsx"
+    },
+    {
+      "label": "resizeImage()",
+      "file_type": "code",
+      "source_file": "frontend/components/AddBillModal.tsx",
+      "source_location": "L13",
+      "id": "components_addbillmodal_resizeimage",
+      "community": 14,
+      "norm_label": "resizeimage()"
+    },
+    {
+      "label": "NotificationPoller.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/NotificationPoller.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_notificationpoller_tsx",
+      "community": 4,
+      "norm_label": "notificationpoller.tsx"
+    },
+    {
+      "label": "NotificationPoller()",
+      "file_type": "code",
+      "source_file": "frontend/components/NotificationPoller.tsx",
+      "source_location": "L9",
+      "id": "components_notificationpoller_notificationpoller",
+      "community": 4,
+      "norm_label": "notificationpoller()"
+    },
+    {
+      "label": "CategoryManagerModal.tsx",
+      "file_type": "code",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L1",
+      "id": "frontend_components_categorymanagermodal_tsx",
+      "community": 15,
+      "norm_label": "categorymanagermodal.tsx"
+    },
+    {
+      "label": "handleAddKeyword()",
+      "file_type": "code",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L37",
+      "id": "components_categorymanagermodal_handleaddkeyword",
+      "community": 15,
+      "norm_label": "handleaddkeyword()"
+    },
+    {
+      "label": "removeKeyword()",
+      "file_type": "code",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L44",
+      "id": "components_categorymanagermodal_removekeyword",
+      "community": 15,
+      "norm_label": "removekeyword()"
+    },
+    {
+      "label": "handleSave()",
+      "file_type": "code",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L48",
+      "id": "components_categorymanagermodal_handlesave",
+      "community": 15,
+      "norm_label": "handlesave()"
+    },
+    {
+      "label": "storageService.ts",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L1",
+      "id": "frontend_services_storageservice_ts",
+      "community": 6,
+      "norm_label": "storageservice.ts"
+    },
+    {
+      "label": "getBills()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L5",
+      "id": "services_storageservice_getbills",
+      "community": 6,
+      "norm_label": "getbills()"
+    },
+    {
+      "label": "saveBills()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L10",
+      "id": "services_storageservice_savebills",
+      "community": 6,
+      "norm_label": "savebills()"
+    },
+    {
+      "label": "saveBill()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L20",
+      "id": "services_storageservice_savebill",
+      "community": 6,
+      "norm_label": "savebill()"
+    },
+    {
+      "label": "deleteBill()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L48",
+      "id": "services_storageservice_deletebill",
+      "community": 6,
+      "norm_label": "deletebill()"
+    },
+    {
+      "label": "clearData()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L55",
+      "id": "services_storageservice_cleardata",
+      "community": 6,
+      "norm_label": "cleardata()"
+    },
+    {
+      "label": "calculateTotal()",
+      "file_type": "code",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L59",
+      "id": "services_storageservice_calculatetotal",
+      "community": 6,
+      "norm_label": "calculatetotal()"
+    },
+    {
+      "label": "geminiService.ts",
+      "file_type": "code",
+      "source_file": "frontend/services/geminiService.ts",
+      "source_location": "L1",
+      "id": "frontend_services_geminiservice_ts",
+      "community": 14,
+      "norm_label": "geminiservice.ts"
+    },
+    {
+      "label": "fileToGenerativePart()",
+      "file_type": "code",
+      "source_file": "frontend/services/geminiService.ts",
+      "source_location": "L9",
+      "id": "services_geminiservice_filetogenerativepart",
+      "community": 14,
+      "norm_label": "filetogenerativepart()"
+    },
+    {
+      "label": "apiService.ts",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L1",
+      "id": "frontend_services_apiservice_ts",
+      "community": 0,
+      "norm_label": "apiservice.ts"
+    },
+    {
+      "label": "getAuthToken()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L3",
+      "id": "services_apiservice_getauthtoken",
+      "community": 0,
+      "norm_label": "getauthtoken()"
+    },
+    {
+      "label": "setAuthToken()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L4",
+      "id": "services_apiservice_setauthtoken",
+      "community": 0,
+      "norm_label": "setauthtoken()"
+    },
+    {
+      "label": "removeAuthToken()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L5",
+      "id": "services_apiservice_removeauthtoken",
+      "community": 0,
+      "norm_label": "removeauthtoken()"
+    },
+    {
+      "label": "authFetch()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L7",
+      "id": "services_apiservice_authfetch",
+      "community": 0,
+      "norm_label": "authfetch()"
+    },
+    {
+      "label": "getBills()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L31",
+      "id": "services_apiservice_getbills",
+      "community": 0,
+      "norm_label": "getbills()"
+    },
+    {
+      "label": "exportAllBills()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L66",
+      "id": "services_apiservice_exportallbills",
+      "community": 0,
+      "norm_label": "exportallbills()"
+    },
+    {
+      "label": "saveBill()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L85",
+      "id": "services_apiservice_savebill",
+      "community": 0,
+      "norm_label": "savebill()"
+    },
+    {
+      "label": "deleteBill()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L122",
+      "id": "services_apiservice_deletebill",
+      "community": 0,
+      "norm_label": "deletebill()"
+    },
+    {
+      "label": "updateProduct()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L130",
+      "id": "services_apiservice_updateproduct",
+      "community": 0,
+      "norm_label": "updateproduct()"
+    },
+    {
+      "label": "getNotifications()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L139",
+      "id": "services_apiservice_getnotifications",
+      "community": 0,
+      "norm_label": "getnotifications()"
+    },
+    {
+      "label": "markNotificationsRead()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L145",
+      "id": "services_apiservice_marknotificationsread",
+      "community": 0,
+      "norm_label": "marknotificationsread()"
+    },
+    {
+      "label": "getStats()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L153",
+      "id": "services_apiservice_getstats",
+      "community": 0,
+      "norm_label": "getstats()"
+    },
+    {
+      "label": "getDashboardData()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L159",
+      "id": "services_apiservice_getdashboarddata",
+      "community": 0,
+      "norm_label": "getdashboarddata()"
+    },
+    {
+      "label": "getProducts()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L181",
+      "id": "services_apiservice_getproducts",
+      "community": 0,
+      "norm_label": "getproducts()"
+    },
+    {
+      "label": "batchScanBills()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L220",
+      "id": "services_apiservice_batchscanbills",
+      "community": 0,
+      "norm_label": "batchscanbills()"
+    },
+    {
+      "label": "verifyEmail()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L238",
+      "id": "services_apiservice_verifyemail",
+      "community": 0,
+      "norm_label": "verifyemail()"
+    },
+    {
+      "label": "resendVerification()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L245",
+      "id": "services_apiservice_resendverification",
+      "community": 0,
+      "norm_label": "resendverification()"
+    },
+    {
+      "label": "forgotPassword()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L252",
+      "id": "services_apiservice_forgotpassword",
+      "community": 0,
+      "norm_label": "forgotpassword()"
+    },
+    {
+      "label": "resetPassword()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L259",
+      "id": "services_apiservice_resetpassword",
+      "community": 0,
+      "norm_label": "resetpassword()"
+    },
+    {
+      "label": "changePassword()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L266",
+      "id": "services_apiservice_changepassword",
+      "community": 0,
+      "norm_label": "changepassword()"
+    },
+    {
+      "label": "getMe()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L273",
+      "id": "services_apiservice_getme",
+      "community": 0,
+      "norm_label": "getme()"
+    },
+    {
+      "label": "chatWithAI()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L279",
+      "id": "services_apiservice_chatwithai",
+      "community": 0,
+      "norm_label": "chatwithai()"
+    },
+    {
+      "label": "getCategories()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L296",
+      "id": "services_apiservice_getcategories",
+      "community": 0,
+      "norm_label": "getcategories()"
+    },
+    {
+      "label": "createCategory()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L302",
+      "id": "services_apiservice_createcategory",
+      "community": 0,
+      "norm_label": "createcategory()"
+    },
+    {
+      "label": "updateCategory()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L311",
+      "id": "services_apiservice_updatecategory",
+      "community": 0,
+      "norm_label": "updatecategory()"
+    },
+    {
+      "label": "deleteCategory()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L320",
+      "id": "services_apiservice_deletecategory",
+      "community": 0,
+      "norm_label": "deletecategory()"
+    },
+    {
+      "label": "addCategoryKeyword()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L326",
+      "id": "services_apiservice_addcategorykeyword",
+      "community": 0,
+      "norm_label": "addcategorykeyword()"
+    },
+    {
+      "label": "deleteCategoryKeyword()",
+      "file_type": "code",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L335",
+      "id": "services_apiservice_deletecategorykeyword",
+      "community": 0,
+      "norm_label": "deletecategorykeyword()"
+    },
+    {
+      "label": "BillListView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/BillListView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_billlistview_tsx",
+      "community": 17,
+      "norm_label": "billlistview.tsx"
+    },
+    {
+      "label": "fetchInitialBills()",
+      "file_type": "code",
+      "source_file": "frontend/views/BillListView.tsx",
+      "source_location": "L25",
+      "id": "views_billlistview_fetchinitialbills",
+      "community": 17,
+      "norm_label": "fetchinitialbills()"
+    },
+    {
+      "label": "handleDelete()",
+      "file_type": "code",
+      "source_file": "frontend/views/BillListView.tsx",
+      "source_location": "L83",
+      "id": "views_billlistview_handledelete",
+      "community": 17,
+      "norm_label": "handledelete()"
+    },
+    {
+      "label": "ChatView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/ChatView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_chatview_tsx",
+      "community": 18,
+      "norm_label": "chatview.tsx"
+    },
+    {
+      "label": "scrollToBottom()",
+      "file_type": "code",
+      "source_file": "frontend/views/ChatView.tsx",
+      "source_location": "L23",
+      "id": "views_chatview_scrolltobottom",
+      "community": 18,
+      "norm_label": "scrolltobottom()"
+    },
+    {
+      "label": "handleSend()",
+      "file_type": "code",
+      "source_file": "frontend/views/ChatView.tsx",
+      "source_location": "L31",
+      "id": "views_chatview_handlesend",
+      "community": 18,
+      "norm_label": "handlesend()"
+    },
+    {
+      "label": "Dashboard.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/Dashboard.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_dashboard_tsx",
+      "community": 26,
+      "norm_label": "dashboard.tsx"
+    },
+    {
+      "label": "LoginView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_loginview_tsx",
+      "community": 0,
+      "norm_label": "loginview.tsx"
+    },
+    {
+      "label": "handleResend()",
+      "file_type": "code",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L34",
+      "id": "views_loginview_handleresend",
+      "community": 0,
+      "norm_label": "handleresend()"
+    },
+    {
+      "label": "handleForgotSubmit()",
+      "file_type": "code",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L48",
+      "id": "views_loginview_handleforgotsubmit",
+      "community": 0,
+      "norm_label": "handleforgotsubmit()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L66",
+      "id": "views_loginview_handlesubmit",
+      "community": 3,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "ResetPasswordView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/ResetPasswordView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_resetpasswordview_tsx",
+      "community": 4,
+      "norm_label": "resetpasswordview.tsx"
+    },
+    {
+      "label": "ResetPasswordView()",
+      "file_type": "code",
+      "source_file": "frontend/views/ResetPasswordView.tsx",
+      "source_location": "L5",
+      "id": "views_resetpasswordview_resetpasswordview",
+      "community": 4,
+      "norm_label": "resetpasswordview()"
+    },
+    {
+      "label": "SettingsView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/SettingsView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_settingsview_tsx",
+      "community": 0,
+      "norm_label": "settingsview.tsx"
+    },
+    {
+      "label": "SubscriptionExpiredView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_subscriptionexpiredview_tsx",
+      "community": 0,
+      "norm_label": "subscriptionexpiredview.tsx"
+    },
+    {
+      "label": "handleRedeem()",
+      "file_type": "code",
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L12",
+      "id": "views_subscriptionexpiredview_handleredeem",
+      "community": 0,
+      "norm_label": "handleredeem()"
+    },
+    {
+      "label": "VerifyView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/VerifyView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_verifyview_tsx",
+      "community": 0,
+      "norm_label": "verifyview.tsx"
+    },
+    {
+      "label": "verifyEmail()",
+      "file_type": "code",
+      "source_file": "frontend/views/VerifyView.tsx",
+      "source_location": "L12",
+      "id": "views_verifyview_verifyemail",
+      "community": 0,
+      "norm_label": "verifyemail()"
+    },
+    {
+      "label": "ProductListView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L1",
+      "id": "frontend_views_productlistview_tsx",
+      "community": 7,
+      "norm_label": "productlistview.tsx"
+    },
+    {
+      "label": "fetchCategories()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L32",
+      "id": "views_productlistview_fetchcategories",
+      "community": 7,
+      "norm_label": "fetchcategories()"
+    },
+    {
+      "label": "fetchInitialProducts()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L41",
+      "id": "views_productlistview_fetchinitialproducts",
+      "community": 7,
+      "norm_label": "fetchinitialproducts()"
+    },
+    {
+      "label": "handlePointerDown()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L109",
+      "id": "views_productlistview_handlepointerdown",
+      "community": 7,
+      "norm_label": "handlepointerdown()"
+    },
+    {
+      "label": "handlePointerUp()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L121",
+      "id": "views_productlistview_handlepointerup",
+      "community": 7,
+      "norm_label": "handlepointerup()"
+    },
+    {
+      "label": "toggleSelection()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L128",
+      "id": "views_productlistview_toggleselection",
+      "community": 7,
+      "norm_label": "toggleselection()"
+    },
+    {
+      "label": "handleBulkAssign()",
+      "file_type": "code",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L139",
+      "id": "views_productlistview_handlebulkassign",
+      "community": 7,
+      "norm_label": "handlebulkassign()"
+    },
+    {
+      "label": "AuthContext.tsx",
+      "file_type": "code",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L1",
+      "id": "frontend_contexts_authcontext_tsx",
+      "community": 0,
+      "norm_label": "authcontext.tsx"
+    },
+    {
+      "label": "AuthProvider()",
+      "file_type": "code",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L27",
+      "id": "contexts_authcontext_authprovider",
+      "community": 0,
+      "norm_label": "authprovider()"
+    },
+    {
+      "label": "useAuth()",
+      "file_type": "code",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L138",
+      "id": "contexts_authcontext_useauth",
+      "community": 0,
+      "norm_label": "useauth()"
+    },
+    {
+      "label": "useShareTarget.ts",
+      "file_type": "code",
+      "source_file": "frontend/hooks/useShareTarget.ts",
+      "source_location": "L1",
+      "id": "frontend_hooks_usesharetarget_ts",
+      "community": 4,
+      "norm_label": "usesharetarget.ts"
+    },
+    {
+      "label": "useShareTarget()",
+      "file_type": "code",
+      "source_file": "frontend/hooks/useShareTarget.ts",
+      "source_location": "L17",
+      "id": "hooks_usesharetarget_usesharetarget",
+      "community": 4,
+      "norm_label": "usesharetarget()"
+    },
+    {
+      "label": "service-worker.js",
+      "file_type": "code",
+      "source_file": "frontend/public/service-worker.js",
+      "source_location": "L1",
+      "id": "frontend_public_service_worker_js",
+      "community": 27,
+      "norm_label": "service-worker.js"
+    },
+    {
+      "label": "prompts.py",
+      "file_type": "code",
+      "source_file": "backend/prompts.py",
+      "source_location": "L1",
+      "id": "backend_prompts_py",
+      "community": 9,
+      "norm_label": "prompts.py"
+    },
+    {
+      "label": "get_scan_bill_prompt()",
+      "file_type": "code",
+      "source_file": "backend/prompts.py",
+      "source_location": "L1",
+      "id": "backend_prompts_get_scan_bill_prompt",
+      "community": 9,
+      "norm_label": "get_scan_bill_prompt()"
+    },
+    {
+      "label": "get_chat_prompt()",
+      "file_type": "code",
+      "source_file": "backend/prompts.py",
+      "source_location": "L15",
+      "id": "backend_prompts_get_chat_prompt",
+      "community": 9,
+      "norm_label": "get_chat_prompt()"
+    },
+    {
+      "label": "auth.py",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L1",
+      "id": "backend_auth_py",
+      "community": 3,
+      "norm_label": "auth.py"
+    },
+    {
+      "label": "verify_password()",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L26",
+      "id": "backend_auth_verify_password",
+      "community": 3,
+      "norm_label": "verify_password()"
+    },
+    {
+      "label": "get_password_hash()",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L30",
+      "id": "backend_auth_get_password_hash",
+      "community": 3,
+      "norm_label": "get_password_hash()"
+    },
+    {
+      "label": "create_access_token()",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L34",
+      "id": "backend_auth_create_access_token",
+      "community": 3,
+      "norm_label": "create_access_token()"
+    },
+    {
+      "label": "get_current_user()",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L46",
+      "id": "backend_auth_get_current_user",
+      "community": 3,
+      "norm_label": "get_current_user()"
+    },
+    {
+      "label": "verify_admin_secret()",
+      "file_type": "code",
+      "source_file": "backend/auth.py",
+      "source_location": "L69",
+      "id": "backend_auth_verify_admin_secret",
+      "community": 3,
+      "norm_label": "verify_admin_secret()"
+    },
+    {
+      "label": "Verify a password against a hash.",
+      "file_type": "rationale",
+      "source_file": "backend/auth.py",
+      "source_location": "L27",
+      "id": "backend_auth_rationale_27",
+      "community": 3,
+      "norm_label": "verify a password against a hash."
+    },
+    {
+      "label": "Create a JWT access token.",
+      "file_type": "rationale",
+      "source_file": "backend/auth.py",
+      "source_location": "L35",
+      "id": "backend_auth_rationale_35",
+      "community": 3,
+      "norm_label": "create a jwt access token."
+    },
+    {
+      "label": "Get the current authenticated user from JWT token.",
+      "file_type": "rationale",
+      "source_file": "backend/auth.py",
+      "source_location": "L47",
+      "id": "backend_auth_rationale_47",
+      "community": 3,
+      "norm_label": "get the current authenticated user from jwt token."
+    },
+    {
+      "label": "Require the caller to supply the X-Admin-Secret header that matches     the ADMI",
+      "file_type": "rationale",
+      "source_file": "backend/auth.py",
+      "source_location": "L70",
+      "id": "backend_auth_rationale_70",
+      "community": 3,
+      "norm_label": "require the caller to supply the x-admin-secret header that matches     the admi"
+    },
+    {
+      "label": "config.py",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L1",
+      "id": "backend_config_py",
+      "community": 8,
+      "norm_label": "config.py"
+    },
+    {
+      "label": "Settings",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L5",
+      "id": "backend_config_settings",
+      "community": 8,
+      "norm_label": "settings"
+    },
+    {
+      "label": "BaseSettings",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "basesettings",
+      "community": 8,
+      "norm_label": "basesettings"
+    },
+    {
+      "label": "Config",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L37",
+      "id": "backend_config_config",
+      "community": 8,
+      "norm_label": "config"
+    },
+    {
+      "label": "is_production()",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L42",
+      "id": "backend_config_is_production",
+      "community": 8,
+      "norm_label": "is_production()"
+    },
+    {
+      "label": ".get_cors_origins()",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L45",
+      "id": "backend_config_settings_get_cors_origins",
+      "community": 8,
+      "norm_label": ".get_cors_origins()"
+    },
+    {
+      "label": "get_settings()",
+      "file_type": "code",
+      "source_file": "backend/config.py",
+      "source_location": "L51",
+      "id": "backend_config_get_settings",
+      "community": 8,
+      "norm_label": "get_settings()"
+    },
+    {
+      "label": "database.py",
+      "file_type": "code",
+      "source_file": "backend/database.py",
+      "source_location": "L1",
+      "id": "backend_database_py",
+      "community": 21,
+      "norm_label": "database.py"
+    },
+    {
+      "label": "get_db()",
+      "file_type": "code",
+      "source_file": "backend/database.py",
+      "source_location": "L22",
+      "id": "backend_database_get_db",
+      "community": 21,
+      "norm_label": "get_db()"
+    },
+    {
+      "label": "email_utils.py",
+      "file_type": "code",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L1",
+      "id": "backend_email_utils_py",
+      "community": 12,
+      "norm_label": "email_utils.py"
+    },
+    {
+      "label": "send_verification_email()",
+      "file_type": "code",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L13",
+      "id": "backend_email_utils_send_verification_email",
+      "community": 12,
+      "norm_label": "send_verification_email()"
+    },
+    {
+      "label": "send_password_reset_email()",
+      "file_type": "code",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L89",
+      "id": "backend_email_utils_send_password_reset_email",
+      "community": 12,
+      "norm_label": "send_password_reset_email()"
+    },
+    {
+      "label": "Sends an HTML verification email to the user.",
+      "file_type": "rationale",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L14",
+      "id": "backend_email_utils_rationale_14",
+      "community": 12,
+      "norm_label": "sends an html verification email to the user."
+    },
+    {
+      "label": "Sends an HTML password reset email to the user.",
+      "file_type": "rationale",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L90",
+      "id": "backend_email_utils_rationale_90",
+      "community": 12,
+      "norm_label": "sends an html password reset email to the user."
+    },
+    {
+      "label": "generate_coupons.py",
+      "file_type": "code",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L1",
+      "id": "backend_generate_coupons_py",
+      "community": 5,
+      "norm_label": "generate_coupons.py"
+    },
+    {
+      "label": "generate_code()",
+      "file_type": "code",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L12",
+      "id": "backend_generate_coupons_generate_code",
+      "community": 5,
+      "norm_label": "generate_code()"
+    },
+    {
+      "label": "create_coupon()",
+      "file_type": "code",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L18",
+      "id": "backend_generate_coupons_create_coupon",
+      "community": 5,
+      "norm_label": "create_coupon()"
+    },
+    {
+      "label": "Generate a secure, random alphanumeric code like BILL-ABCDE12345",
+      "file_type": "rationale",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L13",
+      "id": "backend_generate_coupons_rationale_13",
+      "community": 5,
+      "norm_label": "generate a secure, random alphanumeric code like bill-abcde12345"
+    },
+    {
+      "label": "Create `count` coupon codes.      Args:         price:  Reference / display pric",
+      "file_type": "rationale",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L19",
+      "id": "backend_generate_coupons_rationale_19",
+      "community": 5,
+      "norm_label": "create `count` coupon codes.      args:         price:  reference / display pric"
+    },
+    {
+      "label": "main.py",
+      "file_type": "code",
+      "source_file": "backend/main.py",
+      "source_location": "L1",
+      "id": "backend_main_py",
+      "community": 13,
+      "norm_label": "main.py"
+    },
+    {
+      "label": "root()",
+      "file_type": "code",
+      "source_file": "backend/main.py",
+      "source_location": "L39",
+      "id": "backend_main_root",
+      "community": 13,
+      "norm_label": "root()"
+    },
+    {
+      "label": "health_check()",
+      "file_type": "code",
+      "source_file": "backend/main.py",
+      "source_location": "L48",
+      "id": "backend_main_health_check",
+      "community": 13,
+      "norm_label": "health_check()"
+    },
+    {
+      "label": "Root endpoint - API health check.",
+      "file_type": "rationale",
+      "source_file": "backend/main.py",
+      "source_location": "L40",
+      "id": "backend_main_rationale_40",
+      "community": 13,
+      "norm_label": "root endpoint - api health check."
+    },
+    {
+      "label": "Health check endpoint.",
+      "file_type": "rationale",
+      "source_file": "backend/main.py",
+      "source_location": "L49",
+      "id": "backend_main_rationale_49",
+      "community": 13,
+      "norm_label": "health check endpoint."
+    },
+    {
+      "label": "models.py",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L1",
+      "id": "backend_models_py",
+      "community": 2,
+      "norm_label": "models.py"
+    },
+    {
+      "label": "User",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "id": "backend_models_user",
+      "community": 2,
+      "norm_label": "user"
+    },
+    {
+      "label": "Base",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "base",
+      "community": 2,
+      "norm_label": "base"
+    },
+    {
+      "label": "Notification",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L26",
+      "id": "backend_models_notification",
+      "community": 2,
+      "norm_label": "notification"
+    },
+    {
+      "label": "Coupon",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L39",
+      "id": "backend_models_coupon",
+      "community": 2,
+      "norm_label": "coupon"
+    },
+    {
+      "label": "Bill",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L55",
+      "id": "backend_models_bill",
+      "community": 2,
+      "norm_label": "bill"
+    },
+    {
+      "label": "real_total_amount()",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L78",
+      "id": "backend_models_real_total_amount",
+      "community": 2,
+      "norm_label": "real_total_amount()"
+    },
+    {
+      "label": "ProductCategory",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L87",
+      "id": "backend_models_productcategory",
+      "community": 2,
+      "norm_label": "productcategory"
+    },
+    {
+      "label": "CategoryKeyword",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L105",
+      "id": "backend_models_categorykeyword",
+      "community": 2,
+      "norm_label": "categorykeyword"
+    },
+    {
+      "label": "Product",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L115",
+      "id": "backend_models_product",
+      "community": 2,
+      "norm_label": "product"
+    },
+    {
+      "label": "BillProduct",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L130",
+      "id": "backend_models_billproduct",
+      "community": 2,
+      "norm_label": "billproduct"
+    },
+    {
+      "label": "real_price()",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L147",
+      "id": "backend_models_real_price",
+      "community": 2,
+      "norm_label": "real_price()"
+    },
+    {
+      "label": "schemas.py",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L1",
+      "id": "backend_schemas_py",
+      "community": 1,
+      "norm_label": "schemas.py"
+    },
+    {
+      "label": "UserCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L6",
+      "id": "backend_schemas_usercreate",
+      "community": 1,
+      "norm_label": "usercreate"
+    },
+    {
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "basemodel",
+      "community": 1,
+      "norm_label": "basemodel"
+    },
+    {
+      "label": "UserLogin",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L10",
+      "id": "backend_schemas_userlogin",
+      "community": 1,
+      "norm_label": "userlogin"
+    },
+    {
+      "label": "AuthEmailRequest",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L14",
+      "id": "backend_schemas_authemailrequest",
+      "community": 1,
+      "norm_label": "authemailrequest"
+    },
+    {
+      "label": "PasswordResetConfirm",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L17",
+      "id": "backend_schemas_passwordresetconfirm",
+      "community": 1,
+      "norm_label": "passwordresetconfirm"
+    },
+    {
+      "label": "PasswordChange",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L21",
+      "id": "backend_schemas_passwordchange",
+      "community": 1,
+      "norm_label": "passwordchange"
+    },
+    {
+      "label": "UserResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L25",
+      "id": "backend_schemas_userresponse",
+      "community": 1,
+      "norm_label": "userresponse"
+    },
+    {
+      "label": "Config",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L34",
+      "id": "backend_schemas_config",
+      "community": 1,
+      "norm_label": "config"
+    },
+    {
+      "label": "Token",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L38",
+      "id": "backend_schemas_token",
+      "community": 1,
+      "norm_label": "token"
+    },
+    {
+      "label": "TokenData",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L42",
+      "id": "backend_schemas_tokendata",
+      "community": 1,
+      "norm_label": "tokendata"
+    },
+    {
+      "label": "ProductBase",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L45",
+      "id": "backend_schemas_productbase",
+      "community": 1,
+      "norm_label": "productbase"
+    },
+    {
+      "label": "CategoryKeywordBase",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L50",
+      "id": "backend_schemas_categorykeywordbase",
+      "community": 1,
+      "norm_label": "categorykeywordbase"
+    },
+    {
+      "label": "CategoryKeywordCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L53",
+      "id": "backend_schemas_categorykeywordcreate",
+      "community": 1,
+      "norm_label": "categorykeywordcreate"
+    },
+    {
+      "label": "CategoryKeywordResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L56",
+      "id": "backend_schemas_categorykeywordresponse",
+      "community": 1,
+      "norm_label": "categorykeywordresponse"
+    },
+    {
+      "label": "ProductCategoryBase",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L63",
+      "id": "backend_schemas_productcategorybase",
+      "community": 1,
+      "norm_label": "productcategorybase"
+    },
+    {
+      "label": "ProductCategoryCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L67",
+      "id": "backend_schemas_productcategorycreate",
+      "community": 1,
+      "norm_label": "productcategorycreate"
+    },
+    {
+      "label": "ProductCategoryUpdate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L70",
+      "id": "backend_schemas_productcategoryupdate",
+      "community": 1,
+      "norm_label": "productcategoryupdate"
+    },
+    {
+      "label": "ProductCategoryResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L74",
+      "id": "backend_schemas_productcategoryresponse",
+      "community": 1,
+      "norm_label": "productcategoryresponse"
+    },
+    {
+      "label": "ProductCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L83",
+      "id": "backend_schemas_productcreate",
+      "community": 1,
+      "norm_label": "productcreate"
+    },
+    {
+      "label": "ProductResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L86",
+      "id": "backend_schemas_productresponse",
+      "community": 1,
+      "norm_label": "productresponse"
+    },
+    {
+      "label": "BillProductCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L93",
+      "id": "backend_schemas_billproductcreate",
+      "community": 1,
+      "norm_label": "billproductcreate"
+    },
+    {
+      "label": "BillProductResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L101",
+      "id": "backend_schemas_billproductresponse",
+      "community": 1,
+      "norm_label": "billproductresponse"
+    },
+    {
+      "label": "ProductHistory",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L114",
+      "id": "backend_schemas_producthistory",
+      "community": 1,
+      "norm_label": "producthistory"
+    },
+    {
+      "label": "ProductWithHistoryResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L125",
+      "id": "backend_schemas_productwithhistoryresponse",
+      "community": 1,
+      "norm_label": "productwithhistoryresponse"
+    },
+    {
+      "label": "BillBase",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L129",
+      "id": "backend_schemas_billbase",
+      "community": 1,
+      "norm_label": "billbase"
+    },
+    {
+      "label": "BillCreate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L140",
+      "id": "backend_schemas_billcreate",
+      "community": 1,
+      "norm_label": "billcreate"
+    },
+    {
+      "label": "BillUpdate",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L143",
+      "id": "backend_schemas_billupdate",
+      "community": 1,
+      "norm_label": "billupdate"
+    },
+    {
+      "label": "BillResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L155",
+      "id": "backend_schemas_billresponse",
+      "community": 1,
+      "norm_label": "billresponse"
+    },
+    {
+      "label": "BillListResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L164",
+      "id": "backend_schemas_billlistresponse",
+      "community": 1,
+      "norm_label": "billlistresponse"
+    },
+    {
+      "label": "DashboardResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L173",
+      "id": "backend_schemas_dashboardresponse",
+      "community": 1,
+      "norm_label": "dashboardresponse"
+    },
+    {
+      "label": "BillScanRequest",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L178",
+      "id": "backend_schemas_billscanrequest",
+      "community": 1,
+      "norm_label": "billscanrequest"
+    },
+    {
+      "label": "FileScanData",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L182",
+      "id": "backend_schemas_filescandata",
+      "community": 1,
+      "norm_label": "filescandata"
+    },
+    {
+      "label": "BatchBillScanRequest",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L187",
+      "id": "backend_schemas_batchbillscanrequest",
+      "community": 1,
+      "norm_label": "batchbillscanrequest"
+    },
+    {
+      "label": "ChatMessageRequest",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L190",
+      "id": "backend_schemas_chatmessagerequest",
+      "community": 1,
+      "norm_label": "chatmessagerequest"
+    },
+    {
+      "label": "ChatMessageResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L194",
+      "id": "backend_schemas_chatmessageresponse",
+      "community": 1,
+      "norm_label": "chatmessageresponse"
+    },
+    {
+      "label": "CouponCreateRequest",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L198",
+      "id": "backend_schemas_couponcreaterequest",
+      "community": 1,
+      "norm_label": "couponcreaterequest"
+    },
+    {
+      "label": "CouponCreateResponse",
+      "file_type": "code",
+      "source_file": "backend/schemas.py",
+      "source_location": "L205",
+      "id": "backend_schemas_couponcreateresponse",
+      "community": 1,
+      "norm_label": "couponcreateresponse"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/routers/__init__.py",
+      "source_location": "L1",
+      "id": "backend_routers_init_py",
+      "community": 28,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "admin.py",
+      "file_type": "code",
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L1",
+      "id": "backend_routers_admin_py",
+      "community": 5,
+      "norm_label": "admin.py"
+    },
+    {
+      "label": "admin_create_coupons()",
+      "file_type": "code",
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L16",
+      "id": "routers_admin_admin_create_coupons",
+      "community": 5,
+      "norm_label": "admin_create_coupons()"
+    },
+    {
+      "label": "Create one or more coupon codes.      Headers:         X-Admin-Secret: <ADMIN_SE",
+      "file_type": "rationale",
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L20",
+      "id": "routers_admin_rationale_20",
+      "community": 5,
+      "norm_label": "create one or more coupon codes.      headers:         x-admin-secret: <admin_se"
+    },
+    {
+      "label": "auth.py",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L1",
+      "id": "backend_routers_auth_py",
+      "community": 3,
+      "norm_label": "auth.py"
+    },
+    {
+      "label": "register()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L23",
+      "id": "routers_auth_register",
+      "community": 3,
+      "norm_label": "register()"
+    },
+    {
+      "label": "login()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L59",
+      "id": "routers_auth_login",
+      "community": 3,
+      "norm_label": "login()"
+    },
+    {
+      "label": "get_me()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L86",
+      "id": "routers_auth_get_me",
+      "community": 3,
+      "norm_label": "get_me()"
+    },
+    {
+      "label": "verify_email()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L93",
+      "id": "routers_auth_verify_email",
+      "community": 3,
+      "norm_label": "verify_email()"
+    },
+    {
+      "label": "resend_verification()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L119",
+      "id": "routers_auth_resend_verification",
+      "community": 3,
+      "norm_label": "resend_verification()"
+    },
+    {
+      "label": "forgot_password()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L139",
+      "id": "routers_auth_forgot_password",
+      "community": 3,
+      "norm_label": "forgot_password()"
+    },
+    {
+      "label": "reset_password()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L157",
+      "id": "routers_auth_reset_password",
+      "community": 3,
+      "norm_label": "reset_password()"
+    },
+    {
+      "label": "change_password()",
+      "file_type": "code",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L176",
+      "id": "routers_auth_change_password",
+      "community": 3,
+      "norm_label": "change_password()"
+    },
+    {
+      "label": "Login and receive JWT token.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L60",
+      "id": "routers_auth_rationale_60",
+      "community": 3,
+      "norm_label": "login and receive jwt token."
+    },
+    {
+      "label": "Get current user information.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L87",
+      "id": "routers_auth_rationale_87",
+      "community": 3,
+      "norm_label": "get current user information."
+    },
+    {
+      "label": "Verify a user's email using a token.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L94",
+      "id": "routers_auth_rationale_94",
+      "community": 3,
+      "norm_label": "verify a user's email using a token."
+    },
+    {
+      "label": "Resend verification email to a user.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L120",
+      "id": "routers_auth_rationale_120",
+      "community": 3,
+      "norm_label": "resend verification email to a user."
+    },
+    {
+      "label": "Initiate password reset flow.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L140",
+      "id": "routers_auth_rationale_140",
+      "community": 3,
+      "norm_label": "initiate password reset flow."
+    },
+    {
+      "label": "Complete password reset flow.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L158",
+      "id": "routers_auth_rationale_158",
+      "community": 3,
+      "norm_label": "complete password reset flow."
+    },
+    {
+      "label": "Change password for an authenticated user.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L177",
+      "id": "routers_auth_rationale_177",
+      "community": 3,
+      "norm_label": "change password for an authenticated user."
+    },
+    {
+      "label": "billing.py",
+      "file_type": "code",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L1",
+      "id": "backend_routers_billing_py",
+      "community": 16,
+      "norm_label": "billing.py"
+    },
+    {
+      "label": "RedeemRequest",
+      "file_type": "code",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L12",
+      "id": "routers_billing_redeemrequest",
+      "community": 16,
+      "norm_label": "redeemrequest"
+    },
+    {
+      "label": "redeem_coupon()",
+      "file_type": "code",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L16",
+      "id": "routers_billing_redeem_coupon",
+      "community": 16,
+      "norm_label": "redeem_coupon()"
+    },
+    {
+      "label": "Redeem a coupon code to add tokens and extend subscription.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L17",
+      "id": "routers_billing_rationale_17",
+      "community": 16,
+      "norm_label": "redeem a coupon code to add tokens and extend subscription."
+    },
+    {
+      "label": "notifications.py",
+      "file_type": "code",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L1",
+      "id": "backend_routers_notifications_py",
+      "community": 10,
+      "norm_label": "notifications.py"
+    },
+    {
+      "label": "NotificationResponse",
+      "file_type": "code",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L13",
+      "id": "routers_notifications_notificationresponse",
+      "community": 10,
+      "norm_label": "notificationresponse"
+    },
+    {
+      "label": "Config",
+      "file_type": "code",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L20",
+      "id": "routers_notifications_config",
+      "community": 2,
+      "norm_label": "config"
+    },
+    {
+      "label": "get_unread_notifications()",
+      "file_type": "code",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L24",
+      "id": "routers_notifications_get_unread_notifications",
+      "community": 10,
+      "norm_label": "get_unread_notifications()"
+    },
+    {
+      "label": "mark_notifications_read()",
+      "file_type": "code",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L39",
+      "id": "routers_notifications_mark_notifications_read",
+      "community": 10,
+      "norm_label": "mark_notifications_read()"
+    },
+    {
+      "label": "Fetch all unread notifications for the current authenticated user.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L28",
+      "id": "routers_notifications_rationale_28",
+      "community": 10,
+      "norm_label": "fetch all unread notifications for the current authenticated user."
+    },
+    {
+      "label": "Mark all unread notifications for the user as read.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L43",
+      "id": "routers_notifications_rationale_43",
+      "community": 10,
+      "norm_label": "mark all unread notifications for the user as read."
+    },
+    {
+      "label": "ai.py",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L1",
+      "id": "backend_routers_ai_py",
+      "community": 2,
+      "norm_label": "ai.py"
+    },
+    {
+      "label": "deduct_tokens()",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L27",
+      "id": "routers_ai_deduct_tokens",
+      "community": 2,
+      "norm_label": "deduct_tokens()"
+    },
+    {
+      "label": "ProductItemSchema",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L40",
+      "id": "routers_ai_productitemschema",
+      "community": 2,
+      "norm_label": "productitemschema"
+    },
+    {
+      "label": "BillSchema",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L47",
+      "id": "routers_ai_billschema",
+      "community": 2,
+      "norm_label": "billschema"
+    },
+    {
+      "label": "process_bills_batch()",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L57",
+      "id": "routers_ai_process_bills_batch",
+      "community": 2,
+      "norm_label": "process_bills_batch()"
+    },
+    {
+      "label": "scan_bill()",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L227",
+      "id": "routers_ai_scan_bill",
+      "community": 9,
+      "norm_label": "scan_bill()"
+    },
+    {
+      "label": "batch_scan_bills()",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L361",
+      "id": "routers_ai_batch_scan_bills",
+      "community": 2,
+      "norm_label": "batch_scan_bills()"
+    },
+    {
+      "label": "chat()",
+      "file_type": "code",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L393",
+      "id": "routers_ai_chat",
+      "community": 9,
+      "norm_label": "chat()"
+    },
+    {
+      "label": "Background task to deduct tokens from a user.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L28",
+      "id": "routers_ai_rationale_28",
+      "community": 2,
+      "norm_label": "background task to deduct tokens from a user."
+    },
+    {
+      "label": "Background task to process a batch of bills.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L58",
+      "id": "routers_ai_rationale_58",
+      "community": 2,
+      "norm_label": "background task to process a batch of bills."
+    },
+    {
+      "label": "Saves the image locally and triggers Gemini to extract JSON.     Returns the par",
+      "file_type": "rationale",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L233",
+      "id": "routers_ai_rationale_233",
+      "community": 9,
+      "norm_label": "saves the image locally and triggers gemini to extract json.     returns the par"
+    },
+    {
+      "label": "Accepts an array of bills and processes them in the background.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L366",
+      "id": "routers_ai_rationale_366",
+      "community": 2,
+      "norm_label": "accepts an array of bills and processes them in the background."
+    },
+    {
+      "label": "Chat with the financial assistant about your bills.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L399",
+      "id": "routers_ai_rationale_399",
+      "community": 9,
+      "norm_label": "chat with the financial assistant about your bills."
+    },
+    {
+      "label": "bills.py",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L1",
+      "id": "backend_routers_bills_py",
+      "community": 2,
+      "norm_label": "bills.py"
+    },
+    {
+      "label": "get_bills()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L13",
+      "id": "routers_bills_get_bills",
+      "community": 2,
+      "norm_label": "get_bills()"
+    },
+    {
+      "label": "create_bill()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L52",
+      "id": "routers_bills_create_bill",
+      "community": 2,
+      "norm_label": "create_bill()"
+    },
+    {
+      "label": "get_dashboard_data()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L147",
+      "id": "routers_bills_get_dashboard_data",
+      "community": 2,
+      "norm_label": "get_dashboard_data()"
+    },
+    {
+      "label": "get_bill()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L205",
+      "id": "routers_bills_get_bill",
+      "community": 2,
+      "norm_label": "get_bill()"
+    },
+    {
+      "label": "update_bill()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L251",
+      "id": "routers_bills_update_bill",
+      "community": 2,
+      "norm_label": "update_bill()"
+    },
+    {
+      "label": "delete_bill()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L343",
+      "id": "routers_bills_delete_bill",
+      "community": 2,
+      "norm_label": "delete_bill()"
+    },
+    {
+      "label": "get_stats()",
+      "file_type": "code",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L372",
+      "id": "routers_bills_get_stats",
+      "community": 2,
+      "norm_label": "get_stats()"
+    },
+    {
+      "label": "Get all bills for the current user using cursor pagination with product counts.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L19",
+      "id": "routers_bills_rationale_19",
+      "community": 2,
+      "norm_label": "get all bills for the current user using cursor pagination with product counts."
+    },
+    {
+      "label": "Get optimized dashboard data.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L151",
+      "id": "routers_bills_rationale_151",
+      "community": 2,
+      "norm_label": "get optimized dashboard data."
+    },
+    {
+      "label": "Get a specific bill by ID.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L210",
+      "id": "routers_bills_rationale_210",
+      "community": 2,
+      "norm_label": "get a specific bill by id."
+    },
+    {
+      "label": "Get spending statistics for the current user.",
+      "file_type": "rationale",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L376",
+      "id": "routers_bills_rationale_376",
+      "community": 2,
+      "norm_label": "get spending statistics for the current user."
+    },
+    {
+      "label": "categories.py",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L1",
+      "id": "backend_routers_categories_py",
+      "community": 11,
+      "norm_label": "categories.py"
+    },
+    {
+      "label": "get_categories()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L14",
+      "id": "routers_categories_get_categories",
+      "community": 11,
+      "norm_label": "get_categories()"
+    },
+    {
+      "label": "create_category()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L19",
+      "id": "routers_categories_create_category",
+      "community": 2,
+      "norm_label": "create_category()"
+    },
+    {
+      "label": "update_category()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L59",
+      "id": "routers_categories_update_category",
+      "community": 11,
+      "norm_label": "update_category()"
+    },
+    {
+      "label": "delete_category()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L74",
+      "id": "routers_categories_delete_category",
+      "community": 11,
+      "norm_label": "delete_category()"
+    },
+    {
+      "label": "add_keyword()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L84",
+      "id": "routers_categories_add_keyword",
+      "community": 11,
+      "norm_label": "add_keyword()"
+    },
+    {
+      "label": "delete_keyword()",
+      "file_type": "code",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L96",
+      "id": "routers_categories_delete_keyword",
+      "community": 11,
+      "norm_label": "delete_keyword()"
+    },
+    {
+      "label": "products.py",
+      "file_type": "code",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L1",
+      "id": "backend_routers_products_py",
+      "community": 19,
+      "norm_label": "products.py"
+    },
+    {
+      "label": "get_products()",
+      "file_type": "code",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L13",
+      "id": "routers_products_get_products",
+      "community": 19,
+      "norm_label": "get_products()"
+    },
+    {
+      "label": "ProductUpdate",
+      "file_type": "code",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L66",
+      "id": "routers_products_productupdate",
+      "community": 2,
+      "norm_label": "productupdate"
+    },
+    {
+      "label": "update_product()",
+      "file_type": "code",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L72",
+      "id": "routers_products_update_product",
+      "community": 19,
+      "norm_label": "update_product()"
+    }
+  ],
+  "links": [
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/index.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_index_tsx",
+      "target": "contexts_authcontext_authprovider",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "views_resetpasswordview_resetpasswordview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "hooks_usesharetarget_usesharetarget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "components_notificationpoller_notificationpoller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "frontend_app_fetchdashboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "frontend_app_handledeletebill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "frontend_app_handleimportbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "frontend_app_tsx",
+      "target": "frontend_app_handlelogout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "frontend_app_handledeletebill",
+      "target": "frontend_app_fetchdashboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/App.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "frontend_app_handleimportbills",
+      "target": "frontend_app_fetchdashboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/BottomNav.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "frontend_components_bottomnav_tsx",
+      "target": "components_bottomnav_bottomnav",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/AddBillModal.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "frontend_components_addbillmodal_tsx",
+      "target": "services_geminiservice_filetogenerativepart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/AddBillModal.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "frontend_components_addbillmodal_tsx",
+      "target": "components_addbillmodal_resizeimage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/NotificationPoller.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "frontend_components_notificationpoller_tsx",
+      "target": "components_notificationpoller_notificationpoller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "frontend_components_categorymanagermodal_tsx",
+      "target": "components_categorymanagermodal_handleaddkeyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "frontend_components_categorymanagermodal_tsx",
+      "target": "components_categorymanagermodal_removekeyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/components/CategoryManagerModal.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "frontend_components_categorymanagermodal_tsx",
+      "target": "components_categorymanagermodal_handlesave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_getbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_savebills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_savebill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_deletebill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_cleardata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "frontend_services_storageservice_ts",
+      "target": "services_storageservice_calculatetotal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "services_storageservice_savebill",
+      "target": "services_storageservice_getbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/storageService.ts",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "services_storageservice_deletebill",
+      "target": "services_storageservice_getbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/geminiService.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "frontend_services_geminiservice_ts",
+      "target": "services_geminiservice_filetogenerativepart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_setauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_removeauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_exportallbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_savebill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_deletebill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_updateproduct",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getnotifications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_marknotificationsread",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L153",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getstats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L159",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getdashboarddata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getproducts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_batchscanbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_verifyemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_resendverification",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L252",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_forgotpassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L259",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_resetpassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L266",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_changepassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L273",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L279",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_chatwithai",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L296",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_getcategories",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L302",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_createcategory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L311",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_updatecategory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L320",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_deletecategory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L326",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_addcategorykeyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L335",
+      "weight": 1.0,
+      "source": "frontend_services_apiservice_ts",
+      "target": "services_apiservice_deletecategorykeyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "services_apiservice_authfetch",
+      "target": "services_apiservice_getauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_contexts_authcontext_tsx",
+      "target": "services_apiservice_getauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_contexts_authcontext_tsx",
+      "target": "services_apiservice_setauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "services_apiservice_authfetch",
+      "target": "services_apiservice_removeauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_contexts_authcontext_tsx",
+      "target": "services_apiservice_removeauthtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "services_apiservice_getbills",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "services_apiservice_exportallbills",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "services_apiservice_savebill",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "services_apiservice_deletebill",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L131",
+      "weight": 1.0,
+      "source": "services_apiservice_updateproduct",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "services_apiservice_getnotifications",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L146",
+      "weight": 1.0,
+      "source": "services_apiservice_marknotificationsread",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L154",
+      "weight": 1.0,
+      "source": "services_apiservice_getstats",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L160",
+      "weight": 1.0,
+      "source": "services_apiservice_getdashboarddata",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "services_apiservice_getproducts",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L221",
+      "weight": 1.0,
+      "source": "services_apiservice_batchscanbills",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L239",
+      "weight": 1.0,
+      "source": "services_apiservice_verifyemail",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "services_apiservice_resendverification",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L253",
+      "weight": 1.0,
+      "source": "services_apiservice_forgotpassword",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L260",
+      "weight": 1.0,
+      "source": "services_apiservice_resetpassword",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L267",
+      "weight": 1.0,
+      "source": "services_apiservice_changepassword",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L274",
+      "weight": 1.0,
+      "source": "services_apiservice_getme",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L280",
+      "weight": 1.0,
+      "source": "services_apiservice_chatwithai",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "services_apiservice_getcategories",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L303",
+      "weight": 1.0,
+      "source": "services_apiservice_createcategory",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L312",
+      "weight": 1.0,
+      "source": "services_apiservice_updatecategory",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "services_apiservice_deletecategory",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L327",
+      "weight": 1.0,
+      "source": "services_apiservice_addcategorykeyword",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/services/apiService.ts",
+      "source_location": "L336",
+      "weight": 1.0,
+      "source": "services_apiservice_deletecategorykeyword",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SettingsView.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "frontend_views_settingsview_tsx",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "frontend_views_subscriptionexpiredview_tsx",
+      "target": "services_apiservice_authfetch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "views_subscriptionexpiredview_handleredeem",
+      "target": "services_apiservice_authfetch"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SettingsView.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "frontend_views_settingsview_tsx",
+      "target": "services_apiservice_exportallbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "services_apiservice_resendverification",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "views_loginview_handleresend",
+      "target": "services_apiservice_resendverification"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "services_apiservice_forgotpassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "views_loginview_handleforgotsubmit",
+      "target": "services_apiservice_forgotpassword"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ResetPasswordView.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "frontend_views_resetpasswordview_tsx",
+      "target": "services_apiservice_resetpassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SettingsView.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "frontend_views_settingsview_tsx",
+      "target": "services_apiservice_changepassword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/BillListView.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "frontend_views_billlistview_tsx",
+      "target": "views_billlistview_fetchinitialbills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/BillListView.tsx",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "frontend_views_billlistview_tsx",
+      "target": "views_billlistview_handledelete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ChatView.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "frontend_views_chatview_tsx",
+      "target": "views_chatview_scrolltobottom",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ChatView.tsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "frontend_views_chatview_tsx",
+      "target": "views_chatview_handlesend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "views_loginview_handleresend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "views_loginview_handleforgotsubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "frontend_views_loginview_tsx",
+      "target": "views_loginview_handlesubmit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "views_loginview_handlesubmit",
+      "target": "routers_auth_login"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/views/LoginView.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "views_loginview_handlesubmit",
+      "target": "routers_auth_register"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ResetPasswordView.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "frontend_views_resetpasswordview_tsx",
+      "target": "views_resetpasswordview_resetpasswordview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SettingsView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_views_settingsview_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_views_subscriptionexpiredview_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/SubscriptionExpiredView.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "frontend_views_subscriptionexpiredview_tsx",
+      "target": "views_subscriptionexpiredview_handleredeem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/VerifyView.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "frontend_views_verifyview_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/VerifyView.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "frontend_views_verifyview_tsx",
+      "target": "views_verifyview_verifyemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_fetchcategories",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_fetchinitialproducts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_handlepointerdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L121",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_handlepointerup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_toggleselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "frontend_views_productlistview_tsx",
+      "target": "views_productlistview_handlebulkassign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/views/ProductListView.tsx",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "views_productlistview_handlepointerdown",
+      "target": "views_productlistview_toggleselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "frontend_contexts_authcontext_tsx",
+      "target": "contexts_authcontext_authprovider",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/contexts/AuthContext.tsx",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "frontend_contexts_authcontext_tsx",
+      "target": "contexts_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/hooks/useShareTarget.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "frontend_hooks_usesharetarget_ts",
+      "target": "hooks_usesharetarget_usesharetarget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/prompts.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "backend_prompts_py",
+      "target": "backend_prompts_get_scan_bill_prompt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/prompts.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "backend_prompts_py",
+      "target": "backend_prompts_get_chat_prompt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "routers_ai_process_bills_batch",
+      "target": "backend_prompts_get_scan_bill_prompt"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L257",
+      "weight": 1.0,
+      "source": "routers_ai_scan_bill",
+      "target": "backend_prompts_get_scan_bill_prompt"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L425",
+      "weight": 1.0,
+      "source": "routers_ai_chat",
+      "target": "backend_prompts_get_chat_prompt"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "backend_auth_py",
+      "target": "backend_auth_verify_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "backend_auth_py",
+      "target": "backend_auth_get_password_hash",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "backend_auth_py",
+      "target": "backend_auth_create_access_token",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "backend_auth_py",
+      "target": "backend_auth_get_current_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "backend_auth_py",
+      "target": "backend_auth_verify_admin_secret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "backend_auth_rationale_27",
+      "target": "backend_auth_verify_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "routers_auth_login",
+      "target": "backend_auth_verify_password"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "source": "routers_auth_change_password",
+      "target": "backend_auth_verify_password"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "routers_auth_register",
+      "target": "backend_auth_get_password_hash"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L169",
+      "weight": 1.0,
+      "source": "routers_auth_reset_password",
+      "target": "backend_auth_get_password_hash"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L184",
+      "weight": 1.0,
+      "source": "routers_auth_change_password",
+      "target": "backend_auth_get_password_hash"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "backend_auth_rationale_35",
+      "target": "backend_auth_create_access_token",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "routers_auth_login",
+      "target": "backend_auth_create_access_token"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "routers_auth_verify_email",
+      "target": "backend_auth_create_access_token"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "backend_auth_rationale_47",
+      "target": "backend_auth_get_current_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/auth.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "backend_auth_get_current_user",
+      "target": "backend_schemas_tokendata"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/auth.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "backend_auth_rationale_70",
+      "target": "backend_auth_verify_admin_secret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_config_py",
+      "target": "backend_config_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "backend_config_py",
+      "target": "backend_config_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "backend_config_py",
+      "target": "backend_config_is_production",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "backend_config_py",
+      "target": "backend_config_get_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_config_settings",
+      "target": "basesettings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "backend_config_settings",
+      "target": "backend_config_settings_get_cors_origins",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "backend_config_get_settings",
+      "target": "backend_config_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/database.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "backend_database_py",
+      "target": "backend_database_get_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "backend_email_utils_py",
+      "target": "backend_email_utils_send_verification_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "backend_email_utils_py",
+      "target": "backend_email_utils_send_password_reset_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "backend_email_utils_rationale_14",
+      "target": "backend_email_utils_send_verification_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/email_utils.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "backend_email_utils_rationale_90",
+      "target": "backend_email_utils_send_password_reset_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_py",
+      "target": "backend_generate_coupons_generate_code",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_py",
+      "target": "backend_generate_coupons_create_coupon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_create_coupon",
+      "target": "backend_generate_coupons_generate_code",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_rationale_13",
+      "target": "backend_generate_coupons_generate_code",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_rationale_19",
+      "target": "backend_generate_coupons_create_coupon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/generate_coupons.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "backend_generate_coupons_create_coupon",
+      "target": "backend_models_coupon"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "routers_admin_admin_create_coupons",
+      "target": "backend_generate_coupons_create_coupon"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/main.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backend_main_py",
+      "target": "backend_main_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/main.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "backend_main_py",
+      "target": "backend_main_health_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/main.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "backend_main_rationale_40",
+      "target": "backend_main_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/main.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "backend_main_rationale_49",
+      "target": "backend_main_health_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_notification",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_coupon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_real_total_amount",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_productcategory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_categorykeyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_product",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_billproduct",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_real_price",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "backend_models_user",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_billing_redeemrequest",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_notifications_notificationresponse",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_notifications_config",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L29",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L29",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_models_user",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "routers_auth_register",
+      "target": "backend_models_user"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "backend_models_notification",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backend_models_coupon",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "backend_models_bill",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "backend_models_productcategory",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "backend_models_categorykeyword",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "source": "backend_models_product",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "backend_models_billproduct",
+      "target": "base",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_notifications_notificationresponse",
+      "target": "backend_models_notification",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_notifications_config",
+      "target": "backend_models_notification",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_notification",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_notification",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "routers_ai_process_bills_batch",
+      "target": "backend_models_notification"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_billing_redeemrequest",
+      "target": "backend_models_coupon",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_bill",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_bill",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_models_bill",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "routers_ai_process_bills_batch",
+      "target": "backend_models_bill"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "routers_bills_create_bill",
+      "target": "backend_models_bill"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_productcategory",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_productcategory",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "routers_categories_create_category",
+      "target": "backend_models_productcategory"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_categorykeyword",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_categorykeyword",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "routers_categories_create_category",
+      "target": "backend_models_categorykeyword"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "routers_categories_add_keyword",
+      "target": "backend_models_categorykeyword"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_product",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_product",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_models_product",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L161",
+      "weight": 1.0,
+      "source": "routers_ai_process_bills_batch",
+      "target": "backend_models_product"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "routers_bills_create_bill",
+      "target": "backend_models_product"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "routers_bills_update_bill",
+      "target": "backend_models_product"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_models_billproduct",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_models_billproduct",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L6",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_models_billproduct",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L175",
+      "weight": 1.0,
+      "source": "routers_ai_process_bills_batch",
+      "target": "backend_models_billproduct"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "routers_bills_create_bill",
+      "target": "backend_models_billproduct"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L308",
+      "weight": 1.0,
+      "source": "routers_bills_update_bill",
+      "target": "backend_models_billproduct"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_usercreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_userlogin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_authemailrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_passwordresetconfirm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_passwordchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_userresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L170",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_token",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_tokendata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_categorykeywordbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_categorykeywordcreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_categorykeywordresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productcategorybase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productcategorycreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productcategoryupdate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productcategoryresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productcreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billproductcreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billproductresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_producthistory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_productwithhistoryresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billcreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billupdate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L155",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billlistresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_dashboardresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_billscanrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L182",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_filescandata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L187",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_batchbillscanrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_chatmessagerequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_chatmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_couponcreaterequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "backend_schemas_py",
+      "target": "backend_schemas_couponcreateresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "backend_schemas_usercreate",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "backend_schemas_userlogin",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "backend_schemas_authemailrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "backend_schemas_passwordresetconfirm",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "backend_schemas_passwordchange",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "backend_schemas_userresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "backend_schemas_token",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "backend_schemas_tokendata",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "backend_schemas_productbase",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "backend_schemas_categorykeywordbase",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "backend_schemas_productcategorybase",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "backend_schemas_productcategoryupdate",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "backend_schemas_billproductcreate",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "backend_schemas_billproductresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "backend_schemas_producthistory",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "backend_schemas_billbase",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "backend_schemas_billupdate",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "backend_schemas_dashboardresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "source": "backend_schemas_billscanrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L182",
+      "weight": 1.0,
+      "source": "backend_schemas_filescandata",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L187",
+      "weight": 1.0,
+      "source": "backend_schemas_batchbillscanrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "backend_schemas_chatmessagerequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "backend_schemas_chatmessageresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "source": "backend_schemas_couponcreaterequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "backend_schemas_couponcreateresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "routers_billing_redeemrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "routers_notifications_notificationresponse",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "routers_ai_productitemschema",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "routers_ai_billschema",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "routers_products_productupdate",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "backend_schemas_productcreate",
+      "target": "backend_schemas_productbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "backend_schemas_productresponse",
+      "target": "backend_schemas_productbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L64",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_schemas_productbase",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "backend_schemas_categorykeywordcreate",
+      "target": "backend_schemas_categorykeywordbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "backend_schemas_categorykeywordresponse",
+      "target": "backend_schemas_categorykeywordbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "backend_schemas_productcategorycreate",
+      "target": "backend_schemas_productcategorybase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "backend_schemas_productcategoryresponse",
+      "target": "backend_schemas_productcategorybase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "backend_schemas_productwithhistoryresponse",
+      "target": "backend_schemas_productresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L7",
+      "weight": 0.8,
+      "source": "routers_products_productupdate",
+      "target": "backend_schemas_productwithhistoryresponse",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "backend_schemas_billcreate",
+      "target": "backend_schemas_billbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L155",
+      "weight": 1.0,
+      "source": "backend_schemas_billresponse",
+      "target": "backend_schemas_billbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/schemas.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "backend_schemas_billlistresponse",
+      "target": "backend_schemas_billbase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_schemas_billscanrequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_schemas_billscanrequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_schemas_batchbillscanrequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_schemas_batchbillscanrequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_schemas_chatmessagerequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_schemas_chatmessagerequest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_productitemschema",
+      "target": "backend_schemas_chatmessageresponse",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "routers_ai_billschema",
+      "target": "backend_schemas_chatmessageresponse",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L452",
+      "weight": 1.0,
+      "source": "routers_ai_chat",
+      "target": "backend_schemas_chatmessageresponse"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "routers_admin_admin_create_coupons",
+      "target": "backend_schemas_couponcreateresponse"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "backend_routers_admin_py",
+      "target": "routers_admin_admin_create_coupons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/admin.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "routers_admin_rationale_20",
+      "target": "routers_admin_admin_create_coupons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_register",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_login",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_get_me",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_verify_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_resend_verification",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_forgot_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_reset_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "source": "backend_routers_auth_py",
+      "target": "routers_auth_change_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_60",
+      "target": "routers_auth_login",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_87",
+      "target": "routers_auth_get_me",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_94",
+      "target": "routers_auth_verify_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_120",
+      "target": "routers_auth_resend_verification",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_140",
+      "target": "routers_auth_forgot_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_158",
+      "target": "routers_auth_reset_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/auth.py",
+      "source_location": "L177",
+      "weight": 1.0,
+      "source": "routers_auth_rationale_177",
+      "target": "routers_auth_change_password",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "backend_routers_billing_py",
+      "target": "routers_billing_redeemrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "backend_routers_billing_py",
+      "target": "routers_billing_redeem_coupon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/billing.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "routers_billing_rationale_17",
+      "target": "routers_billing_redeem_coupon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "backend_routers_notifications_py",
+      "target": "routers_notifications_notificationresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "backend_routers_notifications_py",
+      "target": "routers_notifications_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "backend_routers_notifications_py",
+      "target": "routers_notifications_get_unread_notifications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backend_routers_notifications_py",
+      "target": "routers_notifications_mark_notifications_read",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "routers_notifications_rationale_28",
+      "target": "routers_notifications_get_unread_notifications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/notifications.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "routers_notifications_rationale_43",
+      "target": "routers_notifications_mark_notifications_read",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_deduct_tokens",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_productitemschema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_billschema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_process_bills_batch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_scan_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L361",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_batch_scan_bills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L393",
+      "weight": 1.0,
+      "source": "backend_routers_ai_py",
+      "target": "routers_ai_chat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "routers_ai_rationale_28",
+      "target": "routers_ai_deduct_tokens",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "routers_ai_rationale_58",
+      "target": "routers_ai_process_bills_batch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L233",
+      "weight": 1.0,
+      "source": "routers_ai_rationale_233",
+      "target": "routers_ai_scan_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L366",
+      "weight": 1.0,
+      "source": "routers_ai_rationale_366",
+      "target": "routers_ai_batch_scan_bills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/ai.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "source": "routers_ai_rationale_399",
+      "target": "routers_ai_chat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_get_bills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_create_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_get_dashboard_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_get_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L251",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_update_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L343",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_delete_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L372",
+      "weight": 1.0,
+      "source": "backend_routers_bills_py",
+      "target": "routers_bills_get_stats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "routers_bills_rationale_19",
+      "target": "routers_bills_get_bills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L151",
+      "weight": 1.0,
+      "source": "routers_bills_rationale_151",
+      "target": "routers_bills_get_dashboard_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L210",
+      "weight": 1.0,
+      "source": "routers_bills_rationale_210",
+      "target": "routers_bills_get_bill",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/bills.py",
+      "source_location": "L376",
+      "weight": 1.0,
+      "source": "routers_bills_rationale_376",
+      "target": "routers_bills_get_stats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_get_categories",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_create_category",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_update_category",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_delete_category",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_add_keyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/categories.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "backend_routers_categories_py",
+      "target": "routers_categories_delete_keyword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "backend_routers_products_py",
+      "target": "routers_products_get_products",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "backend_routers_products_py",
+      "target": "routers_products_productupdate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routers/products.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "backend_routers_products_py",
+      "target": "routers_products_update_product",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "e76959ad0f699cd06d0e9f920f0040a07673d5c1"
+}

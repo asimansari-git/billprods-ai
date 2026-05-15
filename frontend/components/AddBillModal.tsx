@@ -7,7 +7,7 @@ import { SharedFilePayload } from '../hooks/useShareTarget';
 interface AddBillModalProps {
   isOpen: boolean;
   onClose: () => void;
-  sharedFile?: SharedFilePayload | null;
+  sharedFiles?: SharedFilePayload | null;
 }
 
 const resizeImage = (base64Str: string, maxWidth = 800): Promise<string> => {
@@ -38,30 +38,37 @@ const resizeImage = (base64Str: string, maxWidth = 800): Promise<string> => {
   });
 };
 
-const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, sharedFile }) => {
+const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, sharedFiles }) => {
   const [filesData, setFilesData] = useState<{ base64: string, type: string, name: string }[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-process a file shared from the OS share sheet
+  // Auto-process files shared from the OS share sheet
   useEffect(() => {
-    if (!isOpen || !sharedFile) return;
+    if (!isOpen || !sharedFiles || sharedFiles.length === 0) return;
     const processShared = async () => {
       try {
-        const base64Data = await fileToGenerativePart(sharedFile);
-        
-        setFilesData(prev => [...prev, {
-          base64: `data:${sharedFile.type};base64,${base64Data}`,
-          type: sharedFile.type,
-          name: sharedFile.name
-        }]);
+        const loadedFiles: {base64: string, type: string, name: string}[] = [];
+        for (const file of sharedFiles) {
+          try {
+            const base64Data = await fileToGenerativePart(file);
+            loadedFiles.push({
+              base64: `data:${file.type};base64,${base64Data}`,
+              type: file.type,
+              name: file.name
+            });
+          } catch (error) {
+            console.error("Failed to load shared file", file.name, error);
+          }
+        }
+        setFilesData(prev => [...prev, ...loadedFiles]);
       } catch (err: any) {
-        alert(err.message || 'Failed to prepare shared file.');
+        alert(err.message || 'Failed to prepare shared files.');
       }
     };
     processShared();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sharedFile, isOpen]);
+  }, [sharedFiles, isOpen]);
 
   if (!isOpen) return null;
 

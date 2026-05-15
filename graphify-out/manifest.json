@@ -1,0 +1,214 @@
+{
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/vite.config.ts": {
+    "mtime": 1772336838.0,
+    "hash": "b02247fc15de1a3ff3a9cb4c1bbe3fa1"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/index.tsx": {
+    "mtime": 1777324570.1341248,
+    "hash": "6966a3da0c38184f1605677d8421ea91"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/App.tsx": {
+    "mtime": 1778859170.1960106,
+    "hash": "c7c8e55d8e9d3307a11b8f8b098f0f38"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/types.ts": {
+    "mtime": 1778858618.2976234,
+    "hash": "8c4ab0f0c3d810637003f5e3dc8a5c24"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/BottomNav.tsx": {
+    "mtime": 1772336838.0,
+    "hash": "64ad7d4279989e28cb73e3153e709306"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/BillCard.tsx": {
+    "mtime": 1777324570.1341248,
+    "hash": "4e00ce5138bc4ff313ae2fe08232c877"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/Icons.tsx": {
+    "mtime": 1777324570.1341248,
+    "hash": "59cd28234b96a790668890f9be0cc152"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/AddBillModal.tsx": {
+    "mtime": 1778859198.478004,
+    "hash": "eee55079717d4eac46d3840a89530fbf"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/NotificationPoller.tsx": {
+    "mtime": 1777804633.609014,
+    "hash": "72f432886d8043136251d437e8a2d8cd"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/CategoryManagerModal.tsx": {
+    "mtime": 1778858618.2961278,
+    "hash": "fe9841267e8748a3770c219094b34e5d"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/storageService.ts": {
+    "mtime": 1772360788.1746225,
+    "hash": "3633e3c336c50427cfd39bd575231bdf"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/geminiService.ts": {
+    "mtime": 1774902140.646553,
+    "hash": "61010c5b4055c51ea26f9053b3114821"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/apiService.ts": {
+    "mtime": 1778858618.2966235,
+    "hash": "065541a89fc046a69c3b33b24057e810"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/BillListView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "57d16c4e52758306621367dfdd3f5d3a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ChatView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "9a3cc2f99686229f2ed35249af983a83"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/Dashboard.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "7e266f94e0b8162fc92647f5cdda3226"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/LoginView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "056715ca9a267f9f30d41ddd6966951c"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ResetPasswordView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "20567710583902ef483402015e4518b4"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/SettingsView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "120a073599b7570e531a8f604f66099e"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/SubscriptionExpiredView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "fe85489db78b9671e052386638a2398a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/VerifyView.tsx": {
+    "mtime": 1777324570.136312,
+    "hash": "1922e0c62b35992d6334801a8e03bea7"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ProductListView.tsx": {
+    "mtime": 1778858618.2986236,
+    "hash": "117e896974f22b3edd6b6c69161a44f5"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/contexts/AuthContext.tsx": {
+    "mtime": 1777324570.1341248,
+    "hash": "8cbada174ef051fdbb4b81b8edfab2e6"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/hooks/useShareTarget.ts": {
+    "mtime": 1778859147.5913672,
+    "hash": "26cbcc9be7ca47d36140d379b9a3a5d5"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/public/service-worker.js": {
+    "mtime": 1778859112.117971,
+    "hash": "74c23ea406a96b0440667c04461ef0c5"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/prompts.py": {
+    "mtime": 1774902140.6455085,
+    "hash": "b4865b1844dc4f6b9243fcc80efae34a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/auth.py": {
+    "mtime": 1777324570.0913963,
+    "hash": "604159a9526327faafd38d35041b0ee9"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/config.py": {
+    "mtime": 1777324570.0913963,
+    "hash": "ddf6a7af555fa90e82d3abd01a92b4a6"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/database.py": {
+    "mtime": 1777324570.0913963,
+    "hash": "fc735ef19123171780d5ad5016457c30"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/email_utils.py": {
+    "mtime": 1777324570.0913963,
+    "hash": "30c33d31bfe14a6fbd790ba6dd8e09f2"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/generate_coupons.py": {
+    "mtime": 1777324570.0913963,
+    "hash": "a1ae3954a02d84309a6ad46d768abcb2"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/main.py": {
+    "mtime": 1778858618.2927377,
+    "hash": "c663599c768c4836a789a337078d5e9a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/models.py": {
+    "mtime": 1778858618.2937827,
+    "hash": "c95466aa72fbdf40cb4c347acfa4e928"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/schemas.py": {
+    "mtime": 1778858618.2961278,
+    "hash": "d0c90902d621c5fe6e02edddeedd6631"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/__init__.py": {
+    "mtime": 1773250936.0038111,
+    "hash": "b140539de2ad9c565485e52c246346b8"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/admin.py": {
+    "mtime": 1777324570.091734,
+    "hash": "89d0dcb3ce1e793803356aa2fbf4c741"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/auth.py": {
+    "mtime": 1777324570.0920088,
+    "hash": "cb4bdd743806e6627305d39f3bb5c91a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/billing.py": {
+    "mtime": 1777324570.0920088,
+    "hash": "3ea40f06b7a02a23e796f428ae4eecfd"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/notifications.py": {
+    "mtime": 1777804633.6064703,
+    "hash": "9c4767c11087280e37c4ee8fd39df89b"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/ai.py": {
+    "mtime": 1778858618.2946072,
+    "hash": "607a78ba033c96353555badf2809bdac"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/bills.py": {
+    "mtime": 1778858618.2946234,
+    "hash": "a20653f7bf764827e392403bb9d082aa"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/categories.py": {
+    "mtime": 1778858618.2946234,
+    "hash": "4d962b4a81408178205549286b99c422"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/products.py": {
+    "mtime": 1778858618.2961278,
+    "hash": "470772aab844c4d760f3cfac43eb6e1a"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend_architecture.md": {
+    "mtime": 1773250936.0068111,
+    "hash": "6d910800d09cb8f5142de547477441c5"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend_architecture.md": {
+    "mtime": 1773250936.011811,
+    "hash": "9a98f24f7f0bb29b99ec83d22d02fecf"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/key_topics.md": {
+    "mtime": 1773250936.011811,
+    "hash": "a54a67ec934c35ff423ddeb9a9ea4adf"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/GEMINI.md": {
+    "mtime": 1778858618.2927377,
+    "hash": "8ee39dcfe68a23b3797b02648930d699"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/README.md": {
+    "mtime": 1773250936.0068111,
+    "hash": "c58143ecaa2c233bdaceb7c8cac8d81f"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/index.html": {
+    "mtime": 1777324570.1341248,
+    "hash": "e11b3ca273fa0c558989f96982d690b2"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/README.md": {
+    "mtime": 1773250935.999811,
+    "hash": "acc18cdafb78af9f447b5a61f33244e2"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/requirements.txt": {
+    "mtime": 1773250936.002811,
+    "hash": "8a9c1e575660ac1779396b6f639ce204"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/billprods/compose.yaml": {
+    "mtime": 1777818356.175316,
+    "hash": "844b68eb68dcd6d4854754f8d6299857"
+  },
+  "/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/public/logo.webp": {
+    "mtime": 1777324570.135814,
+    "hash": "c0b405f0bb580145b360bfec57bea195"
+  }
+}

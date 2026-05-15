@@ -44,30 +44,39 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         try {
           const formData = await event.request.formData();
-          let file = null;
+          const files = [];
           
-          // Iteratively search for the file to bypass any OS/browser name mangling
+          // Iteratively search for all files to bypass any OS/browser name mangling
           for (const [key, value] of formData.entries()) {
             // A File/Blob object from FormData will have a 'name' and 'size'
             if (value && typeof value === 'object' && 'arrayBuffer' in value) {
-              file = value;
-              break;
+              files.push(value);
             }
           }
 
-          if (file) {
+          if (files.length > 0) {
             // ALWAYS write to the cache. The active window created by the share intent
             // will soon be redirected to / and will read this cache on startup.
-            // Wrap the raw File object in a Response and store it directly.
+            // Wrap the raw File objects in Responses and store them directly.
             // This is instantly fast and avoids any Base64 JS memory crashes.
             const cache = await caches.open('share-target-queue');
-            const response = new Response(file, {
-              headers: {
-                'Content-Type': file.type || 'application/octet-stream',
-                'X-File-Name': encodeURIComponent(file.name || 'shared-file'),
-              }
-            });
-            await cache.put('/pending-share-file', response);
+            
+            // Clear existing files just in case to avoid stale files
+            const existingKeys = await cache.keys();
+            for (const req of existingKeys) {
+               await cache.delete(req);
+            }
+
+            for (let i = 0; i < files.length; i++) {
+              const file = files[i];
+              const response = new Response(file, {
+                headers: {
+                  'Content-Type': file.type || 'application/octet-stream',
+                  'X-File-Name': encodeURIComponent(file.name || 'shared-file'),
+                }
+              });
+              await cache.put(`/pending-share-file-${i}`, response);
+            }
 
             // Also broadcast to any OTHER previously open background clients
             // Since postMessage doesn't easily transmit File objects cross-context without
