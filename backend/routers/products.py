@@ -60,3 +60,47 @@ def get_products(
         product.history = history_map.get(product.id, [])
         
     return products
+
+from schemas import ProductBase
+from pydantic import BaseModel
+class ProductUpdate(BaseModel):
+    category_id: Optional[int] = None
+    name: Optional[str] = None
+    code: Optional[str] = None
+
+@router.put("/{product_id}", response_model=ProductWithHistoryResponse)
+def update_product(
+    product_id: int,
+    product_update: ProductUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    product = db.query(Product).filter(Product.id == product_id, Product.user_id == current_user.id).first()
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+        
+    if product_update.category_id is not None:
+        if product_update.category_id == 0: # handle removing category
+            product.category_id = None
+        else:
+            product.category_id = product_update.category_id
+            
+    if product_update.name is not None:
+        product.name = product_update.name
+    if product_update.code is not None:
+        product.code = product_update.code
+        
+    db.commit()
+    db.refresh(product)
+    
+    # fetch history
+    history_records = db.query(BillProduct).join(Bill).filter(
+        BillProduct.product_id == product.id,
+        Bill.user_id == current_user.id
+    ).order_by(BillProduct.date.desc()).all()
+    
+    for r in history_records:
+        r.price = r.real_price
+        
+    product.history = history_records
+    return product

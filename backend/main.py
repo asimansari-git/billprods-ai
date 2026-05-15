@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import engine, Base
-from routers import ai, bills, products, auth, billing, admin, notifications
+from routers import ai, bills, products, auth, billing, admin, notifications, categories
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -33,6 +33,7 @@ app.include_router(products.router)
 app.include_router(ai.router)
 app.include_router(admin.router)
 app.include_router(notifications.router)
+app.include_router(categories.router)
 
 @app.get("/")
 def root():

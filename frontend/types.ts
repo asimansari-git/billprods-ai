@@ -7,17 +7,32 @@ export interface ProductHistory {
   decimals: number;
 }
 
+export interface ProductCategory {
+  id: number;
+  name: string;
+  color: string;
+  keywords: CategoryKeyword[];
+}
+
+export interface CategoryKeyword {
+  id: number;
+  categoryId: number;
+  keyword: string;
+}
+
 export interface Product {
   id: string;
   name: string;
   code: string;
   totalQuantity: number;
+  categoryId?: number;
   history: ProductHistory[];
 }
 
 export interface BillProduct {
   id?: string;
   productId?: string;
+  categoryId?: number;
   name: string;
   code: string;
   price: number;

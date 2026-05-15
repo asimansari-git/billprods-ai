@@ -84,13 +84,16 @@ def create_bill(
                 if existing_prod:
                     print(f"Existing product: {existing_prod.id}")
                     existing_prod.total_quantity += p.quantity
+                    if hasattr(p, 'category_id') and p.category_id:
+                        existing_prod.category_id = p.category_id
                     prod_id = existing_prod.id
                 else:
                     new_prod = Product(
                         user_id=current_user.id,
                         name=p.name, 
                         code=p.code, 
-                        total_quantity=p.quantity
+                        total_quantity=p.quantity,
+                        category_id=getattr(p, 'category_id', None)
                     )
                     db.add(new_prod)
                     db.flush() # get new product id
@@ -287,13 +290,16 @@ def update_bill(
             ).first()
             if existing_prod:
                 existing_prod.total_quantity += p_data.get('quantity', 1)
+                if p_data.get('category_id'):
+                    existing_prod.category_id = p_data.get('category_id')
                 prod_id = existing_prod.id
             else:
                 new_prod = Product(
                     user_id=current_user.id,
                     name=p_data['name'], 
                     code=p_data.get('code'), 
-                    total_quantity=p_data.get('quantity', 1)
+                    total_quantity=p_data.get('quantity', 1),
+                    category_id=p_data.get('category_id')
                 )
                 db.add(new_prod)
                 db.flush()

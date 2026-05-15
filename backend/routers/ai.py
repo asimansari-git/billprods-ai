@@ -5,7 +5,7 @@ from google.genai import types
 from config import settings
 
 from database import get_db, SessionLocal
-from models import User, Bill, BillProduct, Product, Notification
+from models import User, Bill, BillProduct, Product, Notification, ProductCategory, CategoryKeyword
 from schemas import BillScanRequest, BatchBillScanRequest, ChatMessageRequest, ChatMessageResponse
 from auth import get_current_user
 from prompts import get_scan_bill_prompt, get_chat_prompt
@@ -67,11 +67,21 @@ def process_bills_batch(user_id: int, files_data: list):
         if not user:
             return
 
+        # Fetch category map
+        user_categories = db.query(ProductCategory).filter(ProductCategory.user_id == user_id).all()
+        category_map = []
+        for cat in user_categories:
+            for kw in cat.keywords:
+                category_map.append({'category_id': cat.id, 'keyword': kw.keyword.lower()})
+        category_map.sort(key=lambda x: len(x['keyword']), reverse=True)
+        print("CATEGORY MAP ::", category_map)
         for file in files_data:
+            print("FILE IN BACKGROUND ... ")
             max_retries = 3
             success = False
             for attempt in range(max_retries):
                 try:
+                    print("AI IN BACKGROUND ... ")
                     response = ai.models.generate_content(
                         model=settings.SCAN_MODLE,
                         contents=[types.Part.from_bytes(
@@ -89,11 +99,12 @@ def process_bills_batch(user_id: int, files_data: list):
                             'response_json_schema': BillSchema.model_json_schema()
                         }
                     )
-
+                    print("AI IN BACKGROUND RESPONSE ::", response)
                     text = response.text
                     if not text:
+                        print("EMPTY RESPONSE IN BACKGROUND")
                         raise ValueError("Empty response")
-                        
+                    print("BILL PARSED TEXT IN BACKGROUND ::", text)    
                     try:
                         result = BillSchema.model_validate_json(text)
                     except Exception as e:
@@ -101,7 +112,7 @@ def process_bills_batch(user_id: int, files_data: list):
                         # print(text)
                     print(text)
                     result = json.loads(text)
-                    
+                    print("PARSED RESULT IN JSON ...")
                     # Manual Total Calculation safety net
                     calculated_total = 0.0
                     if "products" in result and result["products"]:
@@ -131,20 +142,33 @@ def process_bills_batch(user_id: int, files_data: list):
                     # Products
                     if "products" in result and result["products"]:
                         for p_data in result["products"]:
+                            p_name = p_data.get("name", "")
+                            p_name_lower = p_name.lower()
+                            
+                            matched_category_id = None
+                            for cmap in category_map:
+                                if cmap['keyword'] in p_name_lower:
+                                    matched_category_id = cmap['category_id']
+                                    break
+                                    
                             # Find or create product
                             product = db.query(Product).filter(
                                 Product.user_id == user_id, 
-                                Product.name == p_data.get("name")
+                                Product.name == p_name
                             ).first()
                             
                             if not product:
                                 product = Product(
                                     user_id=user_id, 
-                                    name=p_data.get("name"), 
-                                    code=p_data.get("code")
+                                    name=p_name, 
+                                    code=p_data.get("code"),
+                                    category_id=matched_category_id
                                 )
                                 db.add(product)
                                 db.flush()
+                            elif matched_category_id and product.category_id != matched_category_id:
+                                # Update existing product's category if a new match is found
+                                product.category_id = matched_category_id
                                 
                             product.total_quantity += p_data.get("quantity", 1)
                             
@@ -308,6 +332,23 @@ async def scan_bill(
         print("IN- SCAN BILL:: TRY BLOCK:: RETURN")
         result = json.loads(text)
         result["mime_type"] = request.mime_type
+        
+        # Apply categorisation for preview
+        user_categories = db.query(ProductCategory).filter(ProductCategory.user_id == current_user.id).all()
+        category_map = []
+        for cat in user_categories:
+            for kw in cat.keywords:
+                category_map.append({'category_id': cat.id, 'keyword': kw.keyword.lower()})
+        category_map.sort(key=lambda x: len(x['keyword']), reverse=True)
+        
+        if "products" in result and result["products"]:
+            for p_data in result["products"]:
+                p_name_lower = p_data.get("name", "").lower()
+                for cmap in category_map:
+                    if cmap['keyword'] in p_name_lower:
+                        p_data["category_id"] = cmap['category_id']
+                        break
+        
         return result
     
     except Exception as e:

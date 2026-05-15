@@ -45,6 +45,40 @@ class TokenData(BaseModel):
 class ProductBase(BaseModel):
     name: str
     code: Optional[str] = None
+    category_id: Optional[int] = None
+
+class CategoryKeywordBase(BaseModel):
+    keyword: str
+
+class CategoryKeywordCreate(CategoryKeywordBase):
+    pass
+
+class CategoryKeywordResponse(CategoryKeywordBase):
+    id: int
+    category_id: int
+
+    class Config:
+        from_attributes = True
+
+class ProductCategoryBase(BaseModel):
+    name: str
+    color: Optional[str] = "#3B82F6"
+
+class ProductCategoryCreate(ProductCategoryBase):
+    keywords: Optional[List[str]] = []
+
+class ProductCategoryUpdate(BaseModel):
+    name: Optional[str] = None
+    color: Optional[str] = None
+
+class ProductCategoryResponse(ProductCategoryBase):
+    id: int
+    user_id: int
+    created_at: datetime
+    keywords: List[CategoryKeywordResponse] = []
+
+    class Config:
+        from_attributes = True
 
 class ProductCreate(ProductBase):
     pass
@@ -62,6 +96,7 @@ class BillProductCreate(BaseModel):
     price: float
     quantity: int = 1
     decimals: Optional[int] = 0
+    category_id: Optional[int] = None
 
 class BillProductResponse(BaseModel):
     id: int

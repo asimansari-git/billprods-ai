@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text, Boolean, Index, desc
+from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text, Boolean, Index, desc, UniqueConstraint
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from database import Base
@@ -19,6 +19,7 @@ class User(Base):
     # Relationship
     bills = relationship("Bill", back_populates="owner", cascade="all, delete-orphan")
     products = relationship("Product", back_populates="user", cascade="all, delete-orphan")
+    product_categories = relationship("ProductCategory", back_populates="user", cascade="all, delete-orphan")
     coupons = relationship("Coupon", back_populates="used_by")
     notifications = relationship("Notification", back_populates="user", cascade="all, delete-orphan")
 
@@ -83,17 +84,47 @@ class Bill(Base):
     owner = relationship("User", back_populates="bills")
     products = relationship("BillProduct", back_populates="bill", cascade="all, delete-orphan")
 
+class ProductCategory(Base):
+    __tablename__ = "product_categories"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    name = Column(String, nullable=False)
+    color = Column(String, default="#3B82F6") # Default blue color
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        UniqueConstraint('user_id', 'name', name='uq_user_category_name'),
+    )
+
+    # Relationships
+    user = relationship("User", back_populates="product_categories")
+    keywords = relationship("CategoryKeyword", back_populates="category", cascade="all, delete-orphan")
+    products = relationship("Product", back_populates="category")
+
+class CategoryKeyword(Base):
+    __tablename__ = "category_keywords"
+
+    id = Column(Integer, primary_key=True, index=True)
+    category_id = Column(Integer, ForeignKey("product_categories.id"), nullable=False, index=True)
+    keyword = Column(String, nullable=False)
+
+    # Relationship
+    category = relationship("ProductCategory", back_populates="keywords")
+
 class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    category_id = Column(Integer, ForeignKey("product_categories.id"), nullable=True, index=True)
     name = Column(String, nullable=False)
     code = Column(String, nullable=True)
     total_quantity = Column(Integer, default=0)
 
     # Relationship
     user = relationship("User", back_populates="products")
+    category = relationship("ProductCategory", back_populates="products")
     bill_products = relationship("BillProduct", back_populates="product")
 
 class BillProduct(Base):

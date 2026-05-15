@@ -128,7 +128,7 @@ export const deleteBill = async (id: string | number) => {
 };
 
 export const updateProduct = async (id: number, data: any): Promise<any> => {
-    const response = await authFetch(`/api/products/${id}`, {
+    const response = await authFetch(`/products/${id}`, {
         method: 'PUT',
         body: JSON.stringify(data),
     });
@@ -202,6 +202,7 @@ export const getProducts = async (cursor?: number, limit: number = 20): Promise<
             name: prod.name,
             code: prod.code,
             totalQuantity: prod.total_quantity,
+            categoryId: prod.category_id,
             history: (prod.history || []).map((h: any) => ({
                 id: h.id,
                 billId: h.bill_id,
@@ -289,4 +290,50 @@ export const chatWithAI = async (message: string, history: any[]) => {
     else if (!response.ok) throw new Error('Failed to chat with AI');
     const data = await response.json();
     return data.response;
+};
+
+// Category methods
+export const getCategories = async (): Promise<any[]> => {
+    const response = await authFetch('/categories/');
+    if (!response.ok) throw new Error('Failed to fetch categories');
+    return response.json();
+};
+
+export const createCategory = async (data: { name: string, color: string, keywords: string[] }): Promise<any> => {
+    const response = await authFetch('/categories/', {
+        method: 'POST',
+        body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to create category');
+    return response.json();
+};
+
+export const updateCategory = async (id: number, data: { name?: string, color?: string }): Promise<any> => {
+    const response = await authFetch(`/categories/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to update category');
+    return response.json();
+};
+
+export const deleteCategory = async (id: number): Promise<any> => {
+    const response = await authFetch(`/categories/${id}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error('Failed to delete category');
+    return response.json();
+};
+
+export const addCategoryKeyword = async (categoryId: number, keyword: string): Promise<any> => {
+    const response = await authFetch(`/categories/${categoryId}/keywords`, {
+        method: 'POST',
+        body: JSON.stringify({ keyword })
+    });
+    if (!response.ok) throw new Error('Failed to add keyword');
+    return response.json();
+};
+
+export const deleteCategoryKeyword = async (keywordId: number): Promise<any> => {
+    const response = await authFetch(`/categories/keywords/${keywordId}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error('Failed to delete keyword');
+    return response.json();
 };
