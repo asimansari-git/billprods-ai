@@ -12,13 +12,15 @@ const ProductListView: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [nextCursor, setNextCursor] = useState<number | null>(null);
   const [isFetchingNextPage, setIsFetchingNextPage] = useState(false);
-  
+
   const [selectedFilterCategory, setSelectedFilterCategory] = useState<number | 'all' | 'none'>('all');
   const [isSelectMode, setIsSelectMode] = useState(false);
   const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(new Set());
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [categoryToEdit, setCategoryToEdit] = useState<ProductCategory | null>(null);
   const pressTimer = useRef<NodeJS.Timeout | null>(null);
+  const [centeredCarouselIndex, setCenteredCarouselIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const parentRef = useRef<HTMLDivElement>(null);
 
@@ -67,14 +69,14 @@ const ProductListView: React.FC = () => {
   const filteredProducts = products.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (product.code && product.code.toLowerCase().includes(searchTerm.toLowerCase()));
-      
+
     let matchesCategory = true;
     if (selectedFilterCategory === 'none') {
       matchesCategory = product.categoryId == null;
     } else if (selectedFilterCategory !== 'all') {
       matchesCategory = product.categoryId === selectedFilterCategory;
     }
-    
+
     return matchesSearch && matchesCategory;
   });
 
@@ -136,15 +138,15 @@ const ProductListView: React.FC = () => {
 
   const handleBulkAssign = async (categoryId: number | null) => {
     try {
-      const promises = Array.from(selectedProductIds).map(id => 
+      const promises = Array.from(selectedProductIds).map(id =>
         API.updateProduct(Number(id), { category_id: categoryId === null ? 0 : categoryId })
       );
       await Promise.all(promises);
-      
-      setProducts(prev => prev.map(p => 
+
+      setProducts(prev => prev.map(p =>
         selectedProductIds.has(p.id) ? { ...p, categoryId: categoryId === null ? undefined : categoryId } : p
       ));
-      
+
       setIsSelectMode(false);
       setSelectedProductIds(new Set());
     } catch (e) {
@@ -153,30 +155,63 @@ const ProductListView: React.FC = () => {
     }
   };
 
+  // Build the list of carousel options: [null (Set None), ...category ids]
+  const carouselOptions: Array<{ id: number | null; name: string; color: string }> = [
+    { id: null, name: 'Set None', color: '#64748b' },
+    ...categories.map(c => ({ id: c.id, name: c.name, color: c.color }))
+  ];
+
+  const handleCarouselScroll = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.offsetWidth / 2;
+    const children = Array.from(el.children) as HTMLElement[];
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    children.forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setCenteredCarouselIndex(closestIdx);
+  }, []);
+
   return (
     <div className="pb-24 px-4 sm:px-6 pt-6 h-screen flex flex-col relative">
-      <h1 className="text-2xl font-bold text-slate-900 mb-4 shrink-0">All Products</h1>
+      {/* Header row */}
+      <div className="flex justify-between items-center mb-4 shrink-0">
+        <h1 className="text-2xl font-bold text-slate-900">All Products</h1>
+        {isSelectMode && (
+          <div className="flex items-center gap-2 animate-in fade-in duration-200">
+            <span className="text-xs font-bold text-primary-600 bg-primary-50 px-3 py-1 rounded-full border border-primary-200">{selectedProductIds.size} selected</span>
+            <button onClick={() => { setIsSelectMode(false); setSelectedProductIds(new Set()); }} className="text-xs font-bold text-slate-500 hover:text-slate-700 uppercase tracking-wider px-2 py-1 rounded-full hover:bg-slate-100 transition-colors">✕</button>
+          </div>
+        )}
+      </div>
 
       {/* Categories Top Bar */}
       <div className="flex overflow-x-auto hide-scrollbar gap-2 mb-4 shrink-0 pb-2">
-        <button 
+        <button
           onClick={() => setSelectedFilterCategory('all')}
           className={`px-4 py-1.5 rounded-full whitespace-nowrap text-sm font-bold transition-colors ${selectedFilterCategory === 'all' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
         >
           All
         </button>
-        <button 
+        <button
           onClick={() => setSelectedFilterCategory('none')}
           className={`px-4 py-1.5 rounded-full whitespace-nowrap text-sm font-bold transition-colors ${selectedFilterCategory === 'none' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
         >
           None
         </button>
         {categories.map(cat => (
-          <button 
+          <button
             key={cat.id}
             onClick={() => setSelectedFilterCategory(cat.id)}
             className={`px-4 py-1.5 rounded-full whitespace-nowrap text-sm font-bold transition-colors`}
-            style={{ 
+            style={{
               backgroundColor: selectedFilterCategory === cat.id ? cat.color : `${cat.color}20`,
               color: selectedFilterCategory === cat.id ? '#fff' : cat.color
             }}
@@ -185,11 +220,11 @@ const ProductListView: React.FC = () => {
             {cat.name}
           </button>
         ))}
-        <button 
+        <button
           onClick={() => { setCategoryToEdit(null); setIsCategoryModalOpen(true); }}
           className="px-3 py-1.5 rounded-full whitespace-nowrap text-sm font-bold transition-colors bg-primary-100 text-primary-600 hover:bg-primary-200 flex items-center justify-center"
         >
-          <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+          <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
           Add
         </button>
       </div>
@@ -242,7 +277,7 @@ const ProductListView: React.FC = () => {
                       <Loader2 className="animate-spin" size={24} />
                     </div>
                   ) : (
-                    <div 
+                    <div
                       onPointerDown={() => handlePointerDown(product.id)}
                       onPointerUp={handlePointerUp}
                       onPointerLeave={handlePointerUp}
@@ -253,7 +288,7 @@ const ProductListView: React.FC = () => {
                         <div className="flex items-start gap-3">
                           {isSelectMode && (
                             <div className={`mt-1 flex-shrink-0 w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${isSelected ? 'bg-primary-500 border-primary-500' : 'border-slate-300 bg-white'}`}>
-                              {isSelected && <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>}
+                              {isSelected && <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
                             </div>
                           )}
                           <div>
@@ -261,7 +296,7 @@ const ProductListView: React.FC = () => {
                             <div className="flex items-center gap-2 mt-1">
                               {product.code && <span className="text-xs text-slate-400 font-mono">{product.code}</span>}
                               {product.categoryId && (
-                                <span 
+                                <span
                                   className="text-[10px] px-2 py-0.5 rounded-full font-bold"
                                   style={{
                                     backgroundColor: `${categories.find(c => c.id === product.categoryId)?.color || '#94a3b8'}20`,
@@ -306,39 +341,49 @@ const ProductListView: React.FC = () => {
         )}
       </div>
 
-      {/* Bottom Action Carousel Bar */}
+      {/* Bottom Snap Carousel */}
       {isSelectMode && (
-        <div className="absolute bottom-20 left-0 right-0 z-40 flex flex-col gap-3 animate-in slide-in-from-bottom-4 fade-in duration-200">
-          <div className="flex justify-between items-center px-5">
-            <span className="text-sm font-bold text-slate-800 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-100">{selectedProductIds.size} selected</span>
-            <button onClick={() => { setIsSelectMode(false); setSelectedProductIds(new Set()); }} className="text-xs font-bold text-slate-600 hover:text-slate-900 uppercase tracking-wider bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-100">Cancel</button>
+        <div className="absolute bottom-20 left-0 right-0 z-40 animate-in slide-in-from-bottom-4 fade-in duration-200">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto hide-scrollbar items-center pb-3 pt-1"
+            style={{
+              scrollSnapType: 'x mandatory',
+              WebkitOverflowScrolling: 'touch',
+            }}
+          >
+            {/* Left spacer to allow first pill to center */}
+            <div className="shrink-0" style={{ width: 'calc(50% - 60px)' }} />
+            {carouselOptions.map((opt, idx) => {
+              const isCentered = idx === centeredCarouselIndex;
+              const isNone = opt.id === null;
+              return (
+                <button
+                  key={opt.id ?? 'none'}
+                  onClick={() => { if (isCentered) handleBulkAssign(opt.id); }}
+                  className={`shrink-0 mx-2 px-6 py-2.5 rounded-full whitespace-nowrap text-sm font-bold transition-all duration-300 ${isCentered ? 'scale-110 shadow-lg' : 'scale-90 shadow-sm'}`}
+                  style={{
+                    scrollSnapAlign: 'center',
+                    opacity: isCentered ? 1 : 0.35,
+                    backgroundColor: isNone ? '#fff' : opt.color,
+                    color: isNone ? '#64748b' : '#fff',
+                    border: isNone ? '2px solid #e2e8f0' : '2px solid transparent',
+                  }}
+                >
+                  {opt.name}
+                </button>
+              );
+            })}
+            {/* Right spacer to allow last pill to center */}
+            <div className="shrink-0" style={{ width: 'calc(50% - 60px)' }} />
           </div>
-          
-          <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-2 pt-1 items-center px-5">
-            <button 
-              onClick={() => handleBulkAssign(null)}
-              className="shrink-0 px-4 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 hover:scale-105 active:scale-95 shadow-md border border-slate-100"
-            >
-              Set None
-            </button>
-            {categories.map(cat => (
-              <button 
-                key={cat.id}
-                onClick={() => handleBulkAssign(cat.id)}
-                className="shrink-0 px-5 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-md border border-slate-100/20"
-                style={{ 
-                  backgroundColor: cat.color,
-                  color: '#fff'
-                }}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
+          {/* Tap hint */}
+          <p className="text-center text-[10px] text-slate-400 font-medium -mt-1 mb-1">tap center pill to assign</p>
         </div>
       )}
 
-      <CategoryManagerModal 
+      <CategoryManagerModal
         isOpen={isCategoryModalOpen}
         onClose={() => setIsCategoryModalOpen(false)}
         categoryToEdit={categoryToEdit}
