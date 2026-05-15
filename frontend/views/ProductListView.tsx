@@ -176,8 +176,11 @@ const ProductListView: React.FC = () => {
         closestIdx = idx;
       }
     });
-    setCenteredCarouselIndex(closestIdx);
-  }, []);
+    // child[0] is the left spacer, so pills start at child[1].
+    // Subtract 1 to map child-index → carouselOptions index, then clamp.
+    const optionIdx = Math.max(0, closestIdx - 1);
+    setCenteredCarouselIndex(Math.min(optionIdx, carouselOptions.length - 1));
+  }, [carouselOptions.length]);
 
   return (
     <div className="pb-24 px-4 sm:px-6 pt-6 h-screen flex flex-col relative">
