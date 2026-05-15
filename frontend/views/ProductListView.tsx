@@ -308,16 +308,16 @@ const ProductListView: React.FC = () => {
 
       {/* Bottom Action Carousel Bar */}
       {isSelectMode && (
-        <div className="absolute bottom-20 left-4 right-4 bg-white/90 backdrop-blur-md border border-slate-200/50 shadow-2xl rounded-2xl p-4 z-40 flex flex-col gap-3 animate-in slide-in-from-bottom-4 fade-in duration-200">
-          <div className="flex justify-between items-center px-1">
-            <span className="text-sm font-bold text-slate-800">{selectedProductIds.size} selected</span>
-            <button onClick={() => { setIsSelectMode(false); setSelectedProductIds(new Set()); }} className="text-xs font-bold text-slate-500 hover:text-slate-700 uppercase tracking-wider">Cancel</button>
+        <div className="absolute bottom-20 left-0 right-0 z-40 flex flex-col gap-3 animate-in slide-in-from-bottom-4 fade-in duration-200">
+          <div className="flex justify-between items-center px-5">
+            <span className="text-sm font-bold text-slate-800 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-100">{selectedProductIds.size} selected</span>
+            <button onClick={() => { setIsSelectMode(false); setSelectedProductIds(new Set()); }} className="text-xs font-bold text-slate-600 hover:text-slate-900 uppercase tracking-wider bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-100">Cancel</button>
           </div>
           
-          <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-1 items-center px-1">
+          <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-2 pt-1 items-center px-5">
             <button 
               onClick={() => handleBulkAssign(null)}
-              className="shrink-0 px-4 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:scale-105 active:scale-95"
+              className="shrink-0 px-4 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 hover:scale-105 active:scale-95 shadow-md border border-slate-100"
             >
               Set None
             </button>
@@ -325,7 +325,7 @@ const ProductListView: React.FC = () => {
               <button 
                 key={cat.id}
                 onClick={() => handleBulkAssign(cat.id)}
-                className="shrink-0 px-5 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-sm"
+                className="shrink-0 px-5 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-md border border-slate-100/20"
                 style={{ 
                   backgroundColor: cat.color,
                   color: '#fff'
