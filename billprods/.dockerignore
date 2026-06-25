@@ -1,0 +1,41 @@
+# Ignore version control metadata
+.git
+.gitignore
+
+# IDE/editor configurations
+.vscode/
+.idea/
+*.iml
+
+# Documentation and markdown files
+*.md
+GEMINI.md
+README.md
+LICENSE
+
+# Graphify knowledge graph artifacts (large and not needed at runtime)
+.graphify/
+graphify-out/
+
+# Local development artefacts and caches
+*.log
+*.sqlite3
+*.db
+__pycache__/
+*.pyc
+
+# Python virtual environment (if present locally)
+backend/.venv/
+
+# Node modules and frontend build caches
+frontend/node_modules/
+frontend/.vite/
+frontend/.next/
+frontend/dist/
+frontend/build/
+frontend/.cache/
+
+# Miscellaneous unnecessary files
+*.tgz
+*.zip
+*.tar.gz
