@@ -5,8 +5,9 @@
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/BottomNav.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/BillCard.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/Icons.tsx
-/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/AddBillModal.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/NotificationPoller.tsx
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/CategoryManagerModal.tsx
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/components/AddBillModal.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/storageService.ts
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/geminiService.ts
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/services/apiService.ts
@@ -14,11 +15,11 @@
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ChatView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/Dashboard.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/LoginView.tsx
-/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ProductListView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ResetPasswordView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/SettingsView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/SubscriptionExpiredView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/VerifyView.tsx
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/views/ProductListView.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/contexts/AuthContext.tsx
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/hooks/useShareTarget.ts
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend/public/service-worker.js
@@ -35,10 +36,11 @@
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/admin.py
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/auth.py
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/billing.py
-/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/products.py
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/notifications.py
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/ai.py
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/bills.py
-/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/notifications.py
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/categories.py
+/home/kaizencore/learning/my-applications/remix_-billmind-ai/backend/routers/products.py
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/backend_architecture.md
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/frontend_architecture.md
 /home/kaizencore/learning/my-applications/remix_-billmind-ai/key_topics.md
