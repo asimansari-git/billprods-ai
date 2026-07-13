@@ -7,6 +7,7 @@ from database import get_db
 from models import User, ProductCategory, CategoryKeyword
 from schemas import ProductCategoryCreate, ProductCategoryResponse, ProductCategoryUpdate, CategoryKeywordCreate, CategoryKeywordResponse
 from auth import get_current_user
+from category_services import update_product_category
 
 router = APIRouter(prefix="/api/categories", tags=["Categories"])
 
@@ -35,6 +36,7 @@ def create_category(category_in: ProductCategoryCreate, db: Session = Depends(ge
                     existing_keywords.add(keyword_str.lower())
         db.commit()
         db.refresh(existing_category)
+        update_product_category(existing_category, db, current_user)
         return existing_category
     else:
         new_category = ProductCategory(
@@ -52,7 +54,7 @@ def create_category(category_in: ProductCategoryCreate, db: Session = Depends(ge
                 db.add(new_kw)
             db.commit()
             db.refresh(new_category)
-
+        update_product_category(new_category, db, current_user)
         return new_category
 
 @router.put("/{category_id}", response_model=ProductCategoryResponse)
