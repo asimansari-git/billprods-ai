@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.dependencies import verify_admin_secret
 from app.schemas.user import CouponCreateRequest, CouponCreateResponse
-from generate_coupons import create_coupon
+from scripts.generate_coupons import create_coupon
 
 router = APIRouter(prefix="/api/admin", tags=["Admin"])
 

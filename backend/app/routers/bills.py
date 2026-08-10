@@ -7,8 +7,8 @@ from app.core.dependencies import get_current_user
 from app.models.user import User
 from app.models.bill import Bill, BillProduct
 from app.models.product import Product
-from app.schemas.bill import BillCreate, BillUpdate, BillResponse, BillListResponse, DashboardResponse
-from app.services.bill_service import get_user_bills, create_bill_for_user, get_dashboard_data_for_user, get_stats_for_user
+from app.schemas.bill import BillCreate, BillUpdate, BillResponse, BillListResponse, DashboardResponse, BillImportItem, ImportSummaryResponse
+from app.services.bill_service import get_user_bills, create_bill_for_user, get_dashboard_data_for_user, get_stats_for_user, export_all_bills_for_user, import_bills_for_user
 
 router = APIRouter(prefix="/api/bills", tags=["Bills"])
 
@@ -35,6 +35,21 @@ def get_dashboard_data(
     db: Session = Depends(get_db)
 ):
     return get_dashboard_data_for_user(db, current_user)
+
+@router.get("/export", response_model=List[BillResponse])
+def export_bills(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    return export_all_bills_for_user(db, current_user)
+
+@router.post("/import", response_model=ImportSummaryResponse)
+def import_bills(
+    bills_data: List[BillImportItem],
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    return import_bills_for_user(db, current_user, bills_data)
 
 @router.get("/{bill_id}", response_model=BillResponse)
 def get_bill(

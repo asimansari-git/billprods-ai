@@ -82,6 +82,36 @@ export const exportAllBills = async () => {
     }));
 };
 
+export const importBackup = async (bills: any[]) => {
+    const payload = bills.map(bill => ({
+        original_id: bill.id || null,
+        merchant_name: bill.merchantName,
+        date: bill.date,
+        total_amount: bill.totalAmount,
+        currency: bill.currency,
+        category: bill.category,
+        description: bill.description,
+        image_data: bill.originalImage,
+        products: (bill.products || []).map((p: any) => ({
+            name: p.name,
+            code: p.code,
+            price: p.price,
+            quantity: p.quantity,
+            decimals: p.decimals || 0,
+            category_id: p.categoryId || null
+        })),
+        decimals: bill.decimals || 0,
+        mime_type: bill.mimeType
+    }));
+
+    const response = await authFetch('/bills/import', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error('Failed to import bills');
+    return response.json();
+};
+
 export const saveBill = async (billData: any) => {
     const payload = {
         merchant_name: billData.merchantName,

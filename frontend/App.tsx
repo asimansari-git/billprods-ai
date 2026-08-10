@@ -64,14 +64,12 @@ const App: React.FC = () => {
 
   const handleImportBills = async (importedBills: Bill[]) => {
     try {
-      for (const bill of importedBills) {
-        await API.saveBill(bill);
-      }
+      const result = await API.importBackup(importedBills);
       await fetchDashboard();
-      alert('Import successful!');
+      alert(result.message);
     } catch (e) {
       console.error("Import error", e);
-      alert('Some bills failed to import');
+      alert('Failed to import bills. Please try again.');
     }
   };
 

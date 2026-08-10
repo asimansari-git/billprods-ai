@@ -6,7 +6,37 @@ from fastapi import HTTPException, status
 from app.models.user import User
 from app.models.bill import Bill, BillProduct
 from app.models.product import Product
-from app.schemas.bill import BillCreate, BillUpdate
+from app.schemas.bill import BillCreate, BillUpdate, BillImportItem
+
+
+def format_bill_response(bill: Bill) -> dict:
+    return {
+        "id": bill.id,
+        "user_id": bill.user_id,
+        "merchant_name": bill.merchant_name,
+        "date": bill.date,
+        "total_amount": bill.real_total_amount,
+        "currency": bill.currency,
+        "category": bill.category,
+        "description": bill.description,
+        "image_data": bill.image_data,
+        "created_at": bill.created_at,
+        "products": [
+            {
+                "id": bp.id,
+                "product_id": bp.product_id,
+                "name": bp.product.name if bp.product else "Unknown",
+                "code": bp.product.code if bp.product else None,
+                "price": bp.real_price,
+                "quantity": bp.quantity,
+                "date": bp.date,
+                "decimals": bp.decimals
+            }
+            for bp in bill.products
+        ] if bill.products else [],
+        "decimals": bill.decimals,
+        "mime_type": bill.mime_type
+    }
 
 def get_user_bills(db: Session, current_user: User, cursor: Optional[int] = None, limit: int = 20) -> List[dict]:
     query = db.query(
@@ -98,34 +128,7 @@ def create_bill_for_user(db: Session, current_user: User, bill_data: BillCreate)
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e)
         )
-    
-    return {
-        "id": new_bill.id,
-        "user_id": new_bill.user_id,
-        "merchant_name": new_bill.merchant_name,
-        "date": new_bill.date,
-        "total_amount": new_bill.real_total_amount,
-        "currency": new_bill.currency,
-        "category": new_bill.category,
-        "description": new_bill.description,
-        "image_data": new_bill.image_data,
-        "created_at": new_bill.created_at,
-        "products": [
-            {
-                "id": bp.id,
-                "product_id": bp.product_id,
-                "name": bp.product.name if bp.product else "Unknown",
-                "code": bp.product.code if bp.product else None,
-                "price": bp.real_price,
-                "quantity": bp.quantity,
-                "date": bp.date,
-                "decimals": bp.decimals
-            }
-            for bp in new_bill.products
-        ],
-        "decimals": new_bill.decimals,
-        "mime_type": new_bill.mime_type
-    }
+    return format_bill_response(bill=new_bill)
 
 def get_dashboard_data_for_user(db: Session, current_user: User) -> dict:
     recent_bills_results = db.query(
@@ -201,3 +204,93 @@ def get_stats_for_user(db: Session, current_user: User) -> dict:
         "unique_items": len(unique_product_names),
         "category_breakdown": category_totals
     }
+
+def export_all_bills_for_user(db: Session, current_user: User) -> List[dict]:
+    bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc(), Bill.id.desc()).all()
+    return [format_bill_response(bill) for bill in bills]
+
+def import_bills_for_user(db: Session, current_user: User, bills_data: List[BillImportItem]) -> dict:
+    imported = 0
+    skipped = 0
+    errors = 0
+
+    try:
+        for bill_item in bills_data:
+            existing = db.query(Bill).filter(
+                Bill.user_id == current_user.id,
+                Bill.id == bill_item.original_id,
+            ).first()
+
+            if existing:
+                skipped += 1
+                continue
+
+            new_bill = Bill(
+                user_id=current_user.id,
+                merchant_name=bill_item.merchant_name,
+                date=bill_item.date,
+                total_amount=bill_item.total_amount,
+                currency=bill_item.currency,
+                category=bill_item.category,
+                description=bill_item.description,
+                image_data=bill_item.image_data,
+                decimals=bill_item.decimals,
+                mime_type=bill_item.mime_type
+            )
+            db.add(new_bill)
+            db.flush()
+
+            if bill_item.products:
+                for p in bill_item.products:
+                    existing_prod = db.query(Product).filter(
+                        Product.user_id == current_user.id,
+                        Product.name == p.name,
+                        Product.code == p.code
+                    ).first()
+
+                    if existing_prod:
+                        existing_prod.total_quantity += p.quantity
+                        if hasattr(p, 'category_id') and p.category_id:
+                            existing_prod.category_id = p.category_id
+                        prod_id = existing_prod.id
+                    else:
+                        new_prod = Product(
+                            user_id=current_user.id,
+                            name=p.name,
+                            code=p.code,
+                            total_quantity=p.quantity,
+                            category_id=getattr(p, 'category_id', None)
+                        )
+                        db.add(new_prod)
+                        db.flush()
+                        prod_id = new_prod.id
+
+                    bp = BillProduct(
+                        bill_id=new_bill.id,
+                        product_id=prod_id,
+                        date=new_bill.date,
+                        price=p.price,
+                        quantity=p.quantity,
+                        decimals=p.decimals
+                    )
+                    db.add(bp)
+
+            imported += 1
+
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Import failed: {str(e)}"
+        )
+
+    total = len(bills_data)
+    return {
+        "total_received": total,
+        "imported": imported,
+        "skipped": skipped,
+        "errors": errors,
+        "message": f"Successfully imported {imported} bills ({skipped} duplicates skipped)."
+    }
+

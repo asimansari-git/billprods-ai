@@ -70,3 +70,15 @@ class BillListResponse(BillBase):
 class DashboardResponse(BaseModel):
     recent_bills: List[BillListResponse]
     recent_products: List[BillProductResponse]
+
+class BillImportItem(BillBase):
+    original_id: Optional[int] = None
+    products: Optional[List[BillProductCreate]] = []
+
+class ImportSummaryResponse(BaseModel):
+    total_received: int
+    imported: int
+    skipped: int
+    errors: int
+    message: str
+
