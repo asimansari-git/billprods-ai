@@ -1,38 +1,76 @@
-# BillProd AI - Frontend Architecture
+# BillProds AI - Frontend Architecture
 
 ## Overview
-The BillProd AI frontend is a single-page application (SPA) built using **React (v19)**, **Typescript**, and **Vite**. It incorporates **Tailwind CSS** for styling and uses modern React features (like hooks and context) to securely consume the BillProd REST APIs.
+The BillProds AI frontend is a modern Single-Page Application (SPA) and **Progressive Web App (PWA)** built using **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS**. It provides a responsive, mobile-first interface for receipt scanning, bill tracking, AI chat assistance, and financial reporting.
 
-## Architecture Components
+---
 
-### 1. Component Structure
-- **Views (`frontend/views/`)**: High-level page components such as `Dashboard.tsx`, `BillListView.tsx`, `ProductListView.tsx`, `LoginView.tsx`, and `ChatView.tsx`.
-- **UI Components (`frontend/components/`)**: Modular visual pieces like `AddBillModal.tsx` and `BottomNav.tsx`. App uses **lucide-react** for iconography.
+## Key Architecture Components
 
-### 2. State Management & Context
-- **React State / Hooks**: Global app state (like the current view or loaded bills) is maintained inside `App.tsx` using `useState`.
-- **AuthContext (`contexts/AuthContext.tsx`)**: Global context utilizing the `createContext` and `useContext` hooks to manage user authentication state. 
-    - Handles fetching user tokens (`api/auth/login`).
-    - Validates an active session (`api/auth/me`) before allowing access to private routes.
-    - Exposes properties like `isAuthenticated`, `isLoading`, and `user`.
+```text
+frontend/
+├── components/           # Reusable React components
+│   ├── AddBillModal.tsx  # Multi-file bill upload & receipt scanning modal
+│   ├── BillCard.tsx      # Interactive bill summary card
+│   ├── BottomNav.tsx     # Mobile-friendly navigation bar
+│   ├── Icons.tsx         # SVG iconography & Lucide icons
+│   └── NotificationPoller.tsx # Real-time notification background poller
+├── contexts/
+│   └── AuthContext.tsx   # Global authentication state, JWT storage, login/logout
+├── services/
+│   ├── apiService.ts     # Centralized REST API client (authFetch, import, export, etc.)
+│   └── storageService.ts # Token persistence helpers
+├── views/                # Page-level view components
+│   ├── Dashboard.tsx     # Summary stats, recent bills & quick actions
+│   ├── BillListView.tsx  # Virtualized list of bills (@tanstack/react-virtual)
+│   ├── ProductListView.tsx # Virtualized product list & category manager
+│   ├── ChatView.tsx      # Google Gemini AI financial assistant chat
+│   ├── SettingsView.tsx # Backup export/import & account settings
+│   └── LoginView.tsx    # Auth forms (login, signup, password reset)
+├── public/
+│   ├── manifest.json     # PWA Web App Manifest
+│   ├── service-worker.js # Cache management & offline service worker
+│   └── logo.webp         # Optimized application branding logo
+└── App.tsx               # Primary view router & layout orchestrator
+```
 
-### 3. API Calls & Network Layer
-- **apiService (`services/apiService.ts`)**: Replaces local storage functions entirely.
-    - Utilizes standard `fetch` syntax combined with async/await.
-    - Contains an `authFetch` wrapper that automatically injects the `Bearer` token into headers and forces a reload/logout on `401 Unauthorized`.
-- Calls are made for `getBills`, `saveBill`, and `deleteBill`, mirroring typical REST structures.
+---
 
-### 4. Routing Logic
-- **Conditional Rendering**: Instead of complex routers like `react-router-dom`, the app handles lightweight view switching via the `AppView` enum inside `App.tsx`'s `renderView` function.
-- If a user is not authenticated (`!isAuthenticated`), the app intercepts the normal view and forces the render of `LoginView.tsx`.
+## Technical Highlights
 
-### 5. Storage Mechanisms
-- **State Storage**: Most data required right away is stored in React memory (`const [bills, setBills] = useState([])`).
-- **Secret Storage**: The JWT token strictly relies on `localStorage` (`billprod_token`). If the token is missing or deemed invalid, the system automatically flushes the local storage to keep state clean.
+### 1. Progressive Web App (PWA) Support
+- Registered Service Worker (`service-worker.js`) supporting offline asset caching and PWA installation on iOS, Android, and Desktop.
+- Web App Manifest (`manifest.json`) configured for standalone display mode.
 
-### 6. Hooks
-- **useEffect**: Extensively utilized to trigger side-effects like initializing the authentication verification check on boot, or fetching fresh bills whenever the authentication state resolves to `true`.
-- **useAuth**: Custom hook wrapper to cleanly pull properties from `AuthContext` into rendering components.
+### 2. Centralized Network Layer (`apiService.ts`)
+- Utilizes `authFetch` wrapper around native `fetch` API.
+- Automatically attaches `Authorization: Bearer <token>` to outbound requests.
+- Intercepts `401 Unauthorized` responses to clear local tokens and trigger seamless authentication re-routing.
 
-### 7. Extensibility
-- Due to the decoupling of the UI from the network (`apiService`), modifying how data endpoints work requires zero adjustments to the individual component markup.
+### 3. High-Performance List Virtualization
+- `BillListView.tsx` and `ProductListView.tsx` leverage `@tanstack/react-virtual` for virtualized doom scrolling.
+- Renders only visible DOM items, enabling smooth scrolling over thousands of bill items without memory strain.
+
+### 4. Atomic Backup Import & Export
+- **Export (`SettingsView.tsx`):** Triggers `API.exportAllBills()` to fetch complete bill trees with nested products and downloads a structured `.json` backup file.
+- **Import (`App.tsx`):** Sends `API.importBackup(bills)` in a single bulk request to `POST /api/bills/import`. Handled server-side with deduplication and transactional rollback.
+
+### 5. View Routing & State Management
+- Lightweight view routing using `AppView` enum inside `App.tsx`'s `renderView()` instead of heavy routing packages.
+- Unauthenticated users are automatically intercepted and shown `LoginView.tsx`.
+
+---
+
+## Setup & Running
+
+```bash
+cd frontend
+npm install
+
+# Start Vite dev server
+npm run dev
+
+# Build for production
+npm run build
+```
+Development server runs at: `http://localhost:5173`

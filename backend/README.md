@@ -1,32 +1,43 @@
-# BillProd AI - Backend
+# BillProds AI - Backend
 
-## Introduction
-The backend logic structure of BillProd AI facilitates the core operations required for an intelligent bill tracking and financial assistance application. This repository replaces the original local-storage architecture used exclusively by the early frontend prototyping phase. It introduces a reliable, relational approach emphasizing data-integrity, security, and scalability.
+The backend of BillProds AI is a modern, high-performance REST API built with **FastAPI**, **PostgreSQL**, and **Google Gemini AI**.
 
-## What Was Added & Why?
-1. **The Product Entity (`models.py` / `schemas.py`):** Added to resolve the mismatch between business-use constraints and database limitations. A single bill may contain multiple products. A `Product` entity with a foreign key back to the `Bill` (`bill_id`) allows for proper structuring of items within an invoice.
-2. **Products Relationship on Bill Endpoint:** Modifying the `POST /api/bills` and `PUT` routers automatically ingests list shapes (via Pydantic schemas) and maps them cleanly into `models.Product` creations.
-3. **BillProd AI Name Changes:** Found everywhere from API health checks to Markdown files, shifting the branding accurately.
-
-## What Was Removed & Why?
-- **Unclear / Broad App Titles:** The old "BillMind AI" nomenclature was entirely removed to focus on the application's intent around Bills & *Products*. 
+---
 
 ## Architecture Overview
-The backend functions on the **FastAPI** web framework paired with **Uvicorn** for ASGI running. Here is a high-level visual of how operations flow:
-1. **Network Request:** Intercepted by FastAPI router endpoints.
-2. **Dependency Injection & Validation:** The token and data schemas are analyzed by Pydantic and the `Depends` system.
-3. **ORM Execution:** SQLAlchemy operates against real **PostgreSQL** indices.
-4. **Resolution:** The `db.commit()` finalizes data integrity.
-*For deeply technical information regarding routing, the ORM, or JWT generation logic, please consult the `backend_architecture.md` file located at the project root.*
 
-## Setup Requirements
-Ensure PostgreSQL is active and running. Ensure Python 3.9+ is installed.
+The backend uses a modular Python package structure in `backend/app/`:
+
+- **`app/core/`**: Environment configuration, database sessions, JWT dependencies, security.
+- **`app/models/`**: SQLAlchemy ORM models (`User`, `Bill`, `BillProduct`, `Product`, `ProductCategory`, `CategoryKeyword`).
+- **`app/routers/`**: FastAPI endpoints (`/api/auth`, `/api/bills`, `/api/products`, `/api/ai`, `/api/notifications`, `/api/admin`).
+- **`app/schemas/`**: Pydantic v2 schemas for data validation and serialization.
+- **`app/services/`**: Business logic for bill processing, AI scanning, and bulk backup import/export.
+
+For deep technical details, see [docs/backend_architecture.md](../docs/backend_architecture.md).
+
+---
+
+## Setup & Local Development
+
+### 1. Requirements
+- Python 3.9+
+- PostgreSQL 15+
+
+### 2. Run Locally
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env # IMPORTANT: Edit with real credentials here!
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Create environment file
+cp .env.example .env
+# Edit .env with your PostgreSQL credentials and GEMINI_API_KEY
+
+# Start server
+uvicorn app.main:app --reload --port 8000
 ```
+
+Interactive API documentation available at `http://localhost:8000/docs`.

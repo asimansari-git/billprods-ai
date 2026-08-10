@@ -1,44 +1,84 @@
-# BillProd AI - Backend Architecture
+# BillProds AI - Backend Architecture
 
 ## Overview
-The BillProd AI backend is built using **FastAPI**, providing a high-performance RESTful API. The application uses **PostgreSQL** for persistence and **SQLAlchemy** as its ORM. The architecture follows a typical MVC-like structure suitable for modern Python web services.
+The BillProds AI backend is built using **FastAPI** (Python 3.9+) providing an asynchronous, high-performance RESTful API. Persistence is managed via **PostgreSQL** using **SQLAlchemy** for ORM operations and **Pydantic v2** for schema validation and response serialization.
 
-## Architecture Components
+The backend follows a modular package pattern in `backend/app/` separating concerns into `core`, `models`, `schemas`, `routers`, and `services`.
 
-### 1. Object-Relational Mapping (ORM)
-- **SQLAlchemy** is used for interacting with PostgreSQL.
-- The `database.py` file manages the configuration, connection pooling (`create_engine`), and declarative base classes.
-- A central `get_db()` dependency is used in routes to inject database sessions per request, ensuring connections are properly handled and closed.
+---
 
-### 2. Database Schema & Models
-Defined in `models.py`:
-- `User`: Handles authentication logic (email, hashed_password) and has a one-to-many relationship with `Bill`.
-- `Bill`: Represents a transaction/invoice. It stores metadata like `merchant_name`, `date`, `total_amount`, `currency`, `category`, and a base64 encoded `image_data`. It links back to `User`.
-- `Product`: (New Addition) Links to `Bill` via `bill_id`. Stores `name`, `code`, `price`, and `quantity`. Represents individual items parsed from or attached to a bill.
+## Package Layout & Components
 
-### 3. API Structure & Routing
-- Handled by FastAPI `APIRouter` instances in the `routers/` directory to separate concerns.
-- `routers/auth.py`: User registration, login, and profile fetching.
-- `routers/bills.py`: CRUD operations for Bills and nested Products. Contains a `stats/summary` endpoint for aggregation.
-- `routers/ai.py`: External integrations (e.g., Google Gemini) for scanning bills from images or interacting with a chat agent.
+```text
+backend/app/
+├── core/
+│   ├── config.py           # BaseSettings configuration (.env loader)
+│   ├── database.py         # SQLAlchemy engine, session maker, get_db dependency
+│   ├── dependencies.py     # get_current_user JWT dependency & security guards
+│   └── security.py         # Password hashing (bcrypt) & JWT access token helpers
+├── models/
+│   ├── user.py             # User model
+│   ├── bill.py             # Bill & BillProduct models with real_total_amount & real_price properties
+│   └── product.py          # Product, ProductCategory, & CategoryKeyword models
+├── schemas/
+│   ├── auth.py             # UserLogin, UserCreate, Token schemas
+│   ├── bill.py             # BillCreate, BillResponse, BillListResponse, BillImportItem, etc.
+│   └── product.py          # ProductResponse, CategoryCreate, CategoryResponse schemas
+├── routers/
+│   ├── auth.py             # Auth endpoints (/api/auth/*)
+│   ├── bills.py            # Bills endpoints (/api/bills/*)
+│   ├── products.py         # Product management & categories (/api/products/*)
+│   ├── ai.py               # AI multimodal receipt scanning & assistant chat (/api/ai/*)
+│   ├── admin.py            # Admin operations & coupon management (/api/admin/*)
+│   └── notifications.py    # Polling & user notifications (/api/notifications/*)
+└── services/
+    ├── bill_service.py     # Bill creation, cursor pagination, bulk import/export logic
+    ├── ai_service.py       # Google Gemini 2.5 Flash multimodal integration
+    └── email_service.py    # SMTP email verification & password reset routines
+```
 
-### 4. Authentication (JWT)
-- **JSON Web Tokens (JWT)** are configured in `auth.py`.
-- The system uses `passlib` (with bcrypt) for secure password hashing.
-- `OAuth2PasswordBearer` is used to extract the token from the `Authorization` header.
-- The `create_access_token` function generates short-lived tokens, while `get_current_user` acts as a route dependency to secure endpoints.
+---
 
-### 5. Data Validation & Schemas
-Defined in `schemas.py`:
-- **Pydantic** is used heavily here.
-- It validates incoming request bodies (e.g., `BillCreate` with nested `List[ProductCreate]`) and serializes outgoing responses (`BillResponse`).
-- Models use `from_attributes = True` to effortlessly convert SQLAlchemy objects into JSON via Pydantic.
+## Key Technical Features
 
-### 6. Pagination & Filtering
-- FastAPI’s dependency injection allows `skip` and `limit` query parameters on `GET /api/bills` to paginate database queries efficiently: `query.offset(skip).limit(limit)`.
+### 1. Multimodal AI Receipt Scanning (`ai_service.py`)
+- Ingests base64-encoded image/PDF uploads.
+- Communicates with Google Gemini (`gemini-3.1-flash-lite-preview`) using structured JSON prompts.
+- Extracts merchant name, date, itemized product list (prices, quantities, decimal precision), and currency.
 
-### 7. Dependencies & Ecosystem
-- `fastapi` & `uvicorn` for async web framework and server.
-- `sqlalchemy` & `psycopg2-binary` for database interactions.
-- `python-jose` & `passlib` for JWT and cryptography.
-- `pydantic` for structured typing and data validation.
+### 2. Smart Product Auto-Categorization
+- `ProductCategory` and `CategoryKeyword` models map keywords to custom categories.
+- During bill creation/import, incoming products are matched against existing user products by `(name, code, user_id)`.
+- If matched, `total_quantity` is updated; otherwise, a new `Product` entity is created.
+
+### 3. Cursor-Based Pagination & Performance Optimization
+- `GET /api/bills` utilizes cursor-based pagination (`id < cursor`) with a configurable `limit`.
+- Returns lightweight `BillListResponse` containing `product_count` instead of fetching full product trees.
+- `GET /api/bills/export` returns full `BillResponse` objects including complete `products` lists.
+
+### 4. Atomic Bulk Backup Import (`POST /api/bills/import`)
+- Accepts bulk backup arrays from the frontend.
+- Performs server-side deduplication against `(user_id, merchant_name, date, total_amount)`.
+- Existing bills are skipped without duplicating records or inflating product quantities.
+- Executes inside a single SQLAlchemy transaction (`db.commit()`), rolling back cleanly on errors.
+
+### 5. Security & Authentication
+- Password hashing with **PassLib (Bcrypt)**.
+- Authentication via **JWT (HS256)** Bearer tokens extracted by `OAuth2PasswordBearer`.
+- Admin endpoints protected by `X-Admin-Secret` header validation.
+
+---
+
+## Setup & Running
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+
+# Run FastAPI server
+uvicorn app.main:app --reload --port 8000
+```
+Open API Docs: `http://localhost:8000/docs`

@@ -216,10 +216,21 @@ def import_bills_for_user(db: Session, current_user: User, bills_data: List[Bill
 
     try:
         for bill_item in bills_data:
-            existing = db.query(Bill).filter(
-                Bill.user_id == current_user.id,
-                Bill.id == bill_item.original_id,
-            ).first()
+            existing = None
+            if bill_item.original_id:
+                existing = db.query(Bill).filter(
+                    Bill.user_id == current_user.id,
+                    Bill.id == bill_item.original_id
+                ).first()
+            
+            # Fallback to semantic check if no ID match (e.g., importing to a fresh database)
+            if not existing:
+                existing = db.query(Bill).filter(
+                    Bill.user_id == current_user.id,
+                    Bill.merchant_name == bill_item.merchant_name,
+                    Bill.date == bill_item.date,
+                    Bill.total_amount == bill_item.total_amount
+                ).first()
 
             if existing:
                 skipped += 1

@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587
     FROM_EMAIL: str = ""
     FRONTEND_URL: str = "http://localhost:3000"
-    SCAN_MODLE: str = "gemini-2.5-flash"
-    CHAT_MODLE: str = "gemini-2.5-flash"
+    SCAN_MODLE: str = "gemini-3.1-flash-lite-preview"
+    CHAT_MODLE: str = "gemini-3.1-flash-lite-preview"
     TOKEN_TO_CREDIT_RATIO: int = 3000
     
     class Config:
