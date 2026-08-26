@@ -56,11 +56,25 @@ export interface Bill {
   mimeType?: string;
 }
 
-export interface ChatMessage {
-  id: string;
+export interface ChatSession {
+  id: number;
+  title: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChatSessionMessage {
+  id: number;
   role: 'user' | 'model';
-  text: string;
-  timestamp: number;
+  content: string;
+  created_at: string;
+}
+
+export interface ChatMessage {
+  id: number | string;
+  role: 'user' | 'model';
+  content: string;
+  created_at?: string;
 }
 
 export enum AppView {
