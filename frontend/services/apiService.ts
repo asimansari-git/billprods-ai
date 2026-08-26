@@ -1,3 +1,5 @@
+import { ChatSession, ChatSessionMessage } from '../types';
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const getAuthToken = () => localStorage.getItem('billprod_token');
@@ -306,20 +308,46 @@ export const getMe = async (): Promise<any> => { // Assuming 'User' type is not 
     return response.json();
 };
 
-export const chatWithAI = async (message: string, history: any[]) => {
+export const getChatSessions = async (): Promise<ChatSession[]> => {
+    const response = await authFetch('/ai/chat/sessions');
+    if (!response.ok) throw new Error('Failed to fetch chat sessions');
+    return response.json();
+};
+
+export const getChatSessionMessages = async (sessionId: number): Promise<{ session_id: number; messages: ChatSessionMessage[] }> => {
+    const response = await authFetch(`/ai/chat/sessions/${sessionId}/messages`);
+    if (!response.ok) throw new Error('Failed to fetch chat session messages');
+    return response.json();
+};
+
+export const deleteChatSession = async (sessionId: number): Promise<{ status: string; session_id: number }> => {
+    const response = await authFetch(`/ai/chat/sessions/${sessionId}`, {
+        method: 'DELETE',
+    });
+    if (!response.ok) throw new Error('Failed to delete chat session');
+    return response.json();
+};
+
+export const chatWithAI = async (message: string, sessionId?: number): Promise<{ response: string; session_id: number }> => {
     const response = await authFetch('/ai/chat', {
         method: 'POST',
         body: JSON.stringify({
             message,
-            history
+            session_id: sessionId ?? null
         })
     });
     if (response.status === 402) {
         throw new Error("You are out of AI credits. Please buy more to continue.");
+    } else if (!response.ok) {
+        let errorMsg = 'Failed to chat with AI';
+        try {
+            const errData = await response.json();
+            if (errData.detail) errorMsg = errData.detail;
+        } catch (e) {}
+        throw new Error(errorMsg);
     }
-    else if (!response.ok) throw new Error('Failed to chat with AI');
     const data = await response.json();
-    return data.response;
+    return data;
 };
 
 // Category methods
