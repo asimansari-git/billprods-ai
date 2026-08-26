@@ -1,8 +1,20 @@
 import React, { useRef, useState } from 'react';
 import { Bill } from '../types';
-import { Download, Upload, LogOut, CreditCard, Zap, CalendarDays, KeyRound, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import {
+  Download,
+  Upload,
+  LogOut,
+  CreditCard,
+  Zap,
+  CalendarDays,
+  KeyRound,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  ChevronRight,
+  ShieldCheck
+} from '../components/Icons';
 import { useAuth } from '../contexts/AuthContext';
-import * as Storage from '../services/storageService';
 import { authFetch, exportAllBills, changePassword } from '../services/apiService';
 
 interface SettingsViewProps {
@@ -123,56 +135,77 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword.length < 6) {
-        setPasStatus('error');
-        setPasMessage('New password must be at least 6 characters.');
-        return;
+      setPasStatus('error');
+      setPasMessage('New password must be at least 6 characters.');
+      return;
     }
-    
+
     setPasStatus('loading');
     try {
-        await changePassword(oldPassword, newPassword);
-        setPasStatus('success');
-        setPasMessage('Password successfully updated.');
-        setOldPassword('');
-        setNewPassword('');
-        setTimeout(() => {
-            setShowPasswordChange(false);
-            setPasStatus('idle');
-            setPasMessage('');
-        }, 2000);
+      await changePassword(oldPassword, newPassword);
+      setPasStatus('success');
+      setPasMessage('Password successfully updated.');
+      setOldPassword('');
+      setNewPassword('');
+      setTimeout(() => {
+        setShowPasswordChange(false);
+        setPasStatus('idle');
+        setPasMessage('');
+      }, 2000);
     } catch (err: any) {
-        setPasStatus('error');
-        setPasMessage(err.message || 'Failed to change password. Make sure the old password is correct.');
+      setPasStatus('error');
+      setPasMessage(err.message || 'Failed to change password. Make sure the old password is correct.');
     }
   };
 
   return (
-    <div className="pb-24 px-6 pt-6">
-      <h1 className="text-2xl font-bold text-slate-900 mb-6">Settings</h1>
+    <div className="pb-24 px-4 sm:px-6 pt-6 bg-slate-50 min-h-screen">
+      {/* Header */}
+      <div className="mb-5">
+        <h1 className="text-xl font-bold text-slate-900 tracking-tight">Settings</h1>
+        <p className="text-xs text-slate-400 mt-0.5">Account preferences and data management</p>
+      </div>
 
       {/* Subscription & Quota Card */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-6">
-        <div className="p-5 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white flex justify-between items-center">
-          <div>
-            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-              <Zap className="w-4 h-4 text-amber-500" />
-              Plan: {user?.tier.toUpperCase()}
-            </h2>
+      <div className="bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden mb-5">
+        <div className="p-4 border-b border-slate-100/80 bg-slate-50/50 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100/60">
+              <Zap className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="font-bold text-slate-900 text-sm leading-tight">Membership & Usage</h2>
+              <p className="text-[11px] text-slate-400">Current plan balance</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200/60 shadow-2xs">
+            {user?.tier?.toUpperCase() || 'FREE'}
+          </span>
+        </div>
+
+        <div className="p-4 grid grid-cols-2 gap-3">
+          <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100">
+            <div className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-amber-500" />
+              <span>AI Credits</span>
+            </div>
+            <div className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {user?.token_balance?.toLocaleString() || 0}
+            </div>
+          </div>
+          <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100">
+            <div className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <CalendarDays className="w-3.5 h-3.5 text-primary-600" />
+              <span>Access Left</span>
+            </div>
+            <div className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {daysRemaining()} <span className="text-xs font-normal text-slate-400">days</span>
+            </div>
           </div>
         </div>
 
-        <div className="p-5 grid grid-cols-2 gap-4">
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><Zap className="w-3 h-3" /> AI Credits</div>
-            <div className="text-xl font-bold text-slate-800">{user?.token_balance.toLocaleString() || 0}</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div className="text-slate-500 text-xs font-medium mb-1 flex items-center gap-1"><CalendarDays className="w-3 h-3" /> Access</div>
-            <div className="text-xl font-bold text-slate-800">{daysRemaining()} <span className="text-sm font-normal text-slate-500">days left</span></div>
-          </div>
-        </div>
-
-        <div className="p-5 border-t border-slate-50 bg-slate-50/50">
+        {/* Redeem Coupon Form */}
+        <div className="p-4 border-t border-slate-100 bg-slate-50/40">
           <form onSubmit={handleRedeem} className="flex gap-2">
             <div className="relative flex-1">
               <CreditCard className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
@@ -181,62 +214,73 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
                 placeholder="Enter coupon code..."
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-white border border-slate-200/80 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none shadow-2xs font-mono"
               />
             </div>
             <button
               type="submit"
               disabled={isRedeeming || !couponCode.trim()}
-              className="px-4 py-2 shadow bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:from-blue-700 hover:to-purple-700 disabled:shadow-none disabled:from-slate-100 disabled:to-slate-100 disabled:text-slate-400 transition-all cursor-pointer disabled:cursor-not-allowed"
+              className="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 active:scale-95 text-white text-xs font-semibold rounded-xl shadow-xs transition-all disabled:opacity-50 disabled:active:scale-100 flex items-center justify-center shrink-0"
             >
-              {isRedeeming ? '...' : 'Redeem'}
+              {isRedeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Redeem'}
             </button>
           </form>
           {redeemStatus && (
-            <p className={`text-xs mt-2 ${redeemStatus.type === 'error' ? 'text-red-500' : 'text-green-600'}`}>
-              {redeemStatus.text}
-            </p>
+            <div className={`mt-2.5 p-2.5 rounded-xl text-xs flex items-center gap-2 ${
+              redeemStatus.type === 'error'
+                ? 'bg-red-50 text-red-700 border border-red-100'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-100'
+            }`}>
+              {redeemStatus.type === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle className="w-4 h-4 shrink-0" />}
+              <span>{redeemStatus.text}</span>
+            </div>
           )}
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div className="p-4 border-b border-slate-50">
-          <h2 className="font-semibold text-slate-800">Data Management</h2>
-          <p className="text-xs text-slate-500 mt-1">
-            Your data is stored locally on this device. Create backups regularly.
+      {/* Data Management Section */}
+      <div className="bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden mb-5">
+        <div className="p-4 border-b border-slate-100/80 bg-slate-50/50">
+          <h2 className="font-bold text-slate-900 text-sm">Data Management</h2>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            Export and restore your receipt archives.
           </p>
         </div>
 
         <div className="divide-y divide-slate-50">
-          <button 
-            onClick={handleExport} 
+          <button
+            onClick={handleExport}
             disabled={isExporting}
-            className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group disabled:opacity-50"
+            className="w-full flex items-center justify-between p-4 hover:bg-slate-50/80 transition-colors text-left group disabled:opacity-50"
           >
             <div className="flex items-center gap-3">
-              <div className="bg-blue-50 text-blue-600 p-2 rounded-lg group-hover:bg-blue-100 transition-colors">
-                {isExporting ? <Zap className="w-5 h-5 animate-pulse" /> : <Download size={20} />}
+              <div className="w-9 h-9 rounded-xl bg-blue-50 text-primary-600 flex items-center justify-center border border-blue-100/50 group-hover:bg-blue-100/70 transition-colors">
+                {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download size={18} />}
               </div>
               <div>
-                <span className="block text-sm font-medium text-slate-700">
+                <span className="block text-xs sm:text-sm font-semibold text-slate-800">
                   {isExporting ? 'Preparing Backup...' : 'Export Backup'}
                 </span>
-                <span className="block text-xs text-slate-400">Save all bills as a JSON file</span>
+                <span className="block text-[11px] text-slate-400">Save all bills as a JSON file</span>
               </div>
             </div>
+            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" />
           </button>
 
-          <button onClick={handleImportClick} className="w-full flex items-center p-4 hover:bg-slate-50 transition-colors text-left group">
+          <button
+            onClick={handleImportClick}
+            className="w-full flex items-center justify-between p-4 hover:bg-slate-50/80 transition-colors text-left group"
+          >
             <div className="flex items-center gap-3">
-              <div className="bg-green-50 text-green-600 p-2 rounded-lg group-hover:bg-green-100 transition-colors">
-                <Upload size={20} />
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100/50 group-hover:bg-emerald-100/70 transition-colors">
+                <Upload size={18} />
               </div>
               <div>
-                <span className="block text-sm font-medium text-slate-700">Import Backup</span>
-                <span className="block text-xs text-slate-400">Restore from a previous file</span>
+                <span className="block text-xs sm:text-sm font-semibold text-slate-800">Import Backup</span>
+                <span className="block text-[11px] text-slate-400">Restore from a previous file</span>
               </div>
             </div>
+            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" />
             <input
               type="file"
               ref={fileInputRef}
@@ -245,94 +289,103 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
               className="hidden"
             />
           </button>
-
         </div>
       </div>
-      
+
       {/* Security Section */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-6">
-        <div className="p-4 border-b border-slate-50 flex justify-between items-center">
+      <div className="bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden mb-5">
+        <div className="p-4 border-b border-slate-100/80 bg-slate-50/50 flex items-center gap-2">
+          <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+            <ShieldCheck className="w-4 h-4" />
+          </div>
           <div>
-              <h2 className="font-semibold text-slate-800 flex items-center gap-2">Security</h2>
-              <p className="text-xs text-slate-500 mt-1">Manage your password.</p>
+            <h2 className="font-bold text-slate-900 text-sm leading-tight">Security</h2>
+            <p className="text-[11px] text-slate-400">Update account password</p>
           </div>
         </div>
 
         <div className="p-4">
-            {!showPasswordChange ? (
-                <button 
-                  onClick={() => setShowPasswordChange(true)}
-                  className="w-full py-2 px-4 shadow-sm border border-slate-200 bg-white text-slate-700 font-medium text-sm rounded-xl hover:bg-slate-50 focus:outline-none transition-colors flex justify-center items-center gap-2"
+          {!showPasswordChange ? (
+            <button
+              onClick={() => setShowPasswordChange(true)}
+              className="w-full py-2.5 px-4 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl focus:outline-none transition-colors flex justify-center items-center gap-2 shadow-2xs"
+            >
+              <KeyRound className="w-4 h-4 text-slate-500" />
+              <span>Change Password</span>
+            </button>
+          ) : (
+            <form onSubmit={handleChangePassword} className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+              {pasMessage && (
+                <div className={`p-3 rounded-xl text-xs flex items-start gap-2 ${
+                  pasStatus === 'success' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' : 'bg-red-50 text-red-600 border border-red-100'
+                }`}>
+                  {pasStatus === 'success' ? <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
+                  <span>{pasMessage}</span>
+                </div>
+              )}
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Old Password</label>
+                <input
+                  type="password"
+                  required
+                  value={oldPassword}
+                  onChange={(e) => setOldPassword(e.target.value)}
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">New Password</label>
+                <input
+                  type="password"
+                  required
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+              </div>
+              <div className="flex gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordChange(false)}
+                  disabled={pasStatus === 'loading'}
+                  className="flex-1 py-2 px-3 text-xs font-semibold border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50 disabled:opacity-50 transition-colors"
                 >
-                    <KeyRound className="w-4 h-4" /> Change Password
+                  Cancel
                 </button>
-            ) : (
-                <form onSubmit={handleChangePassword} className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
-                    {pasMessage && (
-                        <div className={`p-3 rounded-xl text-sm flex items-start gap-2 ${pasStatus === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
-                            {pasStatus === 'success' ? <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
-                            <span>{pasMessage}</span>
-                        </div>
-                    )}
-                    <div>
-                        <label className="block text-xs font-medium text-slate-500 mb-1">Old Password</label>
-                        <input
-                            type="password"
-                            required
-                            value={oldPassword}
-                            onChange={(e) => setOldPassword(e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-xs font-medium text-slate-500 mb-1">New Password</label>
-                        <input
-                            type="password"
-                            required
-                            value={newPassword}
-                            onChange={(e) => setNewPassword(e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div className="flex gap-2">
-                        <button 
-                            type="button" 
-                            onClick={() => setShowPasswordChange(false)}
-                            disabled={pasStatus === 'loading'}
-                            className="flex-1 py-2 px-4 text-xs font-medium border border-slate-200 rounded-lg text-slate-500 hover:bg-slate-50 disabled:opacity-50"
-                        >
-                            Cancel
-                        </button>
-                        <button 
-                            type="submit"
-                            disabled={pasStatus === 'loading'}
-                            className="flex-1 py-2 px-4 text-xs font-medium border border-transparent rounded-lg text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 flex justify-center items-center"
-                        >
-                            {pasStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm Change'}
-                        </button>
-                    </div>
-                </form>
-            )}
+                <button
+                  type="submit"
+                  disabled={pasStatus === 'loading'}
+                  className="flex-1 py-2 px-3 text-xs font-semibold rounded-xl text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 flex justify-center items-center transition-colors shadow-2xs"
+                >
+                  {pasStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm Change'}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
 
       {/* Logout Section */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-6 divide-y divide-slate-50">
-          <button onClick={handleLogout} className="w-full flex items-center p-4 hover:bg-red-50 transition-colors text-left group">
-            <div className="flex items-center gap-3">
-              <div className="bg-red-50 text-red-600 p-2 rounded-lg group-hover:bg-red-100 transition-colors">
-                <LogOut size={20} />
-              </div>
-              <div>
-                <span className="block text-sm font-medium text-red-700">Logout</span>
-                <span className="block text-xs text-red-400">Sign out of your account</span>
-              </div>
+      <div className="bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden mb-6">
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center justify-between p-4 hover:bg-red-50/60 transition-colors text-left group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100/50 group-hover:bg-red-100/70 transition-colors">
+              <LogOut size={18} />
             </div>
-          </button>
+            <div>
+              <span className="block text-xs sm:text-sm font-semibold text-red-700">Sign Out</span>
+              <span className="block text-[11px] text-red-400">Log out of your session</span>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-red-300 group-hover:text-red-500 transition-colors" />
+        </button>
       </div>
 
-      <div className="mt-8 text-center">
-        <p className="text-xs text-slate-300">BillProd AI v1.0.0</p>
+      <div className="text-center pb-4">
+        <p className="text-[11px] text-slate-300 font-medium tracking-wider">BILLPRODS AI • v1.0.0</p>
       </div>
     </div>
   );

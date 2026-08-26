@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Receipt, MessageSquare, Settings, Package } from './Icons';
+import { Home, Receipt, MessageSquare, Settings, Package, Sparkles } from './Icons';
 import { AppView } from '../types';
 
 interface BottomNavProps {
@@ -7,40 +7,42 @@ interface BottomNavProps {
   setView: (view: AppView) => void;
 }
 
+const NAV_ITEMS = [
+  { view: AppView.DASHBOARD, label: 'Home', icon: Home },
+  { view: AppView.BILLS, label: 'Bills', icon: Receipt },
+  { view: AppView.PRODUCTS, label: 'Products', icon: Package },
+  { view: AppView.CHAT, label: 'Ask AI', icon: MessageSquare },
+  { view: AppView.SETTINGS, label: 'Settings', icon: Settings },
+];
+
 const BottomNav: React.FC<BottomNavProps> = ({ currentView, setView }) => {
-  const navItemClass = (view: AppView) => 
-    `flex flex-col items-center justify-center w-full h-full space-y-1 ${
-      currentView === view ? 'text-primary-600' : 'text-slate-400 hover:text-slate-600'
-    }`;
-
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 h-20 pb-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-40">
-      <div className="flex justify-between items-center h-full px-2 max-w-md mx-auto">
-        
-        <button onClick={() => setView(AppView.DASHBOARD)} className={navItemClass(AppView.DASHBOARD)}>
-          <Home size={24} strokeWidth={currentView === AppView.DASHBOARD ? 2.5 : 2} />
-          <span className="text-[10px] font-medium">Home</span>
-        </button>
-
-        <button onClick={() => setView(AppView.BILLS)} className={navItemClass(AppView.BILLS)}>
-          <Receipt size={24} strokeWidth={currentView === AppView.BILLS ? 2.5 : 2} />
-          <span className="text-[10px] font-medium">Bills</span>
-        </button>
-
-        <button onClick={() => setView(AppView.PRODUCTS)} className={navItemClass(AppView.PRODUCTS)}>
-          <Package size={24} strokeWidth={currentView === AppView.PRODUCTS ? 2.5 : 2} />
-          <span className="text-[10px] font-medium">Products</span>
-        </button>
-
-        <button onClick={() => setView(AppView.CHAT)} className={navItemClass(AppView.CHAT)}>
-          <MessageSquare size={24} strokeWidth={currentView === AppView.CHAT ? 2.5 : 2} />
-          <span className="text-[10px] font-medium">Ask AI</span>
-        </button>
-
-        <button onClick={() => setView(AppView.SETTINGS)} className={navItemClass(AppView.SETTINGS)}>
-          <Settings size={24} strokeWidth={currentView === AppView.SETTINGS ? 2.5 : 2} />
-          <span className="text-[10px] font-medium">Settings</span>
-        </button>
+    <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 h-[72px] shadow-[0_-4px_24px_-2px_rgba(0,0,0,0.05)] z-40">
+      <div className="flex justify-around items-center h-full px-2 max-w-md mx-auto">
+        {NAV_ITEMS.map(({ view, label, icon: Icon }) => {
+          const isActive = currentView === view;
+          return (
+            <button
+              key={view}
+              onClick={() => setView(view)}
+              className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all duration-200 relative ${
+                isActive
+                  ? 'text-primary-600 bg-blue-50/90 font-bold shadow-2xs'
+                  : 'text-slate-400 hover:text-slate-700 font-medium hover:bg-slate-50/70'
+              }`}
+              aria-label={label}
+            >
+              <Icon
+                size={21}
+                strokeWidth={isActive ? 2.5 : 1.8}
+                className={`transition-transform duration-200 ${isActive ? 'scale-105' : 'scale-100'}`}
+              />
+              <span className={`text-[10px] tracking-tight mt-0.5 leading-tight ${isActive ? 'font-bold text-primary-600' : 'font-medium text-slate-500'}`}>
+                {label}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
