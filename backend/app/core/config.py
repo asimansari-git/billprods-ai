@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:3000"
     SCAN_MODLE: str = "gemini-3.1-flash-lite-preview"
     CHAT_MODLE: str = "gemini-3.1-flash-lite-preview"
+    CHAT_HISTORY_WINDOW: int = 15
+    CHAT_MAX_TOOL_ROUNDS: int = 4
     TOKEN_TO_CREDIT_RATIO: int = 3000
     
     class Config:
