@@ -19,7 +19,23 @@ import {
   FileText,
   File,
   Package,
-  LogOut
+  LogOut,
+  Search,
+  Filter,
+  Calendar,
+  Tag,
+  Sparkles,
+  Store,
+  CreditCard,
+  Zap,
+  CalendarDays,
+  KeyRound,
+  CheckCircle,
+  AlertCircle,
+  ShoppingBag,
+  ChevronRight,
+  ChevronDown,
+  ShieldCheck
 } from 'lucide-react';
 
 export {
@@ -42,5 +58,21 @@ export {
   FileText,
   File,
   Package,
-  LogOut
+  LogOut,
+  Search,
+  Filter,
+  Calendar,
+  Tag,
+  Sparkles,
+  Store,
+  CreditCard,
+  Zap,
+  CalendarDays,
+  KeyRound,
+  CheckCircle,
+  AlertCircle,
+  ShoppingBag,
+  ChevronRight,
+  ChevronDown,
+  ShieldCheck
 };
