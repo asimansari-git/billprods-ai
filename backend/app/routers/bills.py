@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy.orm import Session
 from typing import List, Optional
 
@@ -8,7 +8,7 @@ from app.models.user import User
 from app.models.bill import Bill, BillProduct
 from app.models.product import Product
 from app.schemas.bill import BillCreate, BillUpdate, BillResponse, BillListResponse, DashboardResponse, BillImportItem, ImportSummaryResponse
-from app.services.bill_service import get_user_bills, create_bill_for_user, get_dashboard_data_for_user, get_stats_for_user, export_all_bills_for_user, import_bills_for_user
+from app.services.bill_service import get_user_bills, create_bill_for_user, get_dashboard_data_for_user, get_stats_for_user, export_all_bills_for_user, export_bills_csv_for_user, import_bills_for_user
 
 router = APIRouter(prefix="/api/bills", tags=["Bills"])
 
@@ -42,6 +42,20 @@ def export_bills(
     db: Session = Depends(get_db)
 ):
     return export_all_bills_for_user(db, current_user)
+
+@router.get("/export/csv")
+def export_bills_csv(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    csv_data = export_bills_csv_for_user(db, current_user)
+    return Response(
+        content=csv_data,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": 'attachment; filename="billprods_export.csv"'
+        }
+    )
 
 @router.post("/import", response_model=ImportSummaryResponse)
 def import_bills(

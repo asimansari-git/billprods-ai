@@ -25,6 +25,7 @@ def get_user_products_with_history(db: Session, current_user: User, cursor: Opti
     history_map = {}
     for record in history_records:
         record.price = record.real_price
+        record.merchant_name = record.bill.merchant_name if record.bill else None
         if record.product_id not in history_map:
             history_map[record.product_id] = []
         history_map[record.product_id].append(record)

@@ -3,6 +3,7 @@ import { Camera, X, Loader2, FileText, File as FileIcon, Trash2 } from './Icons'
 import { fileToGenerativePart } from '../services/geminiService';
 import * as API from '../services/apiService';
 import { SharedFilePayload } from '../hooks/useShareTarget';
+import { useToast } from './Toast';
 
 interface AddBillModalProps {
   isOpen: boolean;
@@ -29,7 +30,7 @@ const resizeImage = (base64Str: string, maxWidth = 800): Promise<string> => {
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.6));
+        resolve(canvas.toDataURL('image/jpeg', 0.7));
       } else {
         resolve(base64Str);
       }
@@ -39,14 +40,15 @@ const resizeImage = (base64Str: string, maxWidth = 800): Promise<string> => {
 };
 
 const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, sharedFiles }) => {
+  const { showToast } = useToast();
   const [filesData, setFilesData] = useState<{ base64: string, type: string, name: string }[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Auto-process files shared from the OS share sheet
   useEffect(() => {
-    if (!isOpen || !sharedFiles || sharedFiles.length === 0) return;
     const processShared = async () => {
+      if (!isOpen || !sharedFiles || sharedFiles.length === 0) return;
       try {
         const loadedFiles: {base64: string, type: string, name: string}[] = [];
         for (const file of sharedFiles) {
@@ -63,7 +65,7 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, sharedFile
         }
         setFilesData(prev => [...prev, ...loadedFiles]);
       } catch (err: any) {
-        alert(err.message || 'Failed to prepare shared files.');
+        showToast(err.message || 'Failed to prepare shared files.', 'error');
       }
     };
     processShared();
@@ -120,10 +122,10 @@ const AddBillModal: React.FC<AddBillModalProps> = ({ isOpen, onClose, sharedFile
       }
 
       await API.batchScanBills(batchPayload);
-      alert("Success! 🚀 Your bills are processing in the background! You can close this window. We'll notify you when they are ready.");
+      showToast("🚀 Bills queued for processing! We'll notify you when ready.", 'success');
       reset();
     } catch (error: any) {
-      alert("Failed to submit bills batch: " + error.message);
+      showToast("Failed to submit bills batch: " + error.message, 'error');
     } finally {
       setIsSubmitting(false);
     }

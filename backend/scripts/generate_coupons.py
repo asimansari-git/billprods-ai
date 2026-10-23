@@ -3,8 +3,6 @@ import string
 from app.core.database import SessionLocal, engine, Base
 from app.models.user import Coupon
 
-Base.metadata.create_all(bind=engine)
-
 def generate_code(length=12):
     """Generate a secure, random alphanumeric code like BILL-ABCDE12345"""
     alphabet = string.ascii_uppercase + string.digits
@@ -50,6 +48,7 @@ def create_coupon(price: float, tokens: int, days: int, count: int = 1, db=None)
             db.close()
 
 if __name__ == "__main__":
+    Base.metadata.create_all(bind=engine)
     print("=== BillProd Admin: Coupon Generator ===")
     try:
         price = float(input("Enter price of this tier (e.g. 9.99): "))

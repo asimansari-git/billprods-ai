@@ -57,6 +57,7 @@ class ProductHistory(BaseModel):
     price: float
     quantity: int
     decimals: int = 0
+    merchant_name: Optional[str] = None
 
     class Config:
         from_attributes = True

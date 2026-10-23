@@ -3,6 +3,7 @@ import Markdown from 'react-markdown';
 import { ChatMessage, ChatSession } from '../types';
 import * as API from '../services/apiService';
 import { Send, Loader2, MessageSquare, Plus, Trash2, X } from '../components/Icons';
+import { useToast } from '../components/Toast';
 
 interface ChatViewProps {
 }
@@ -30,6 +31,7 @@ const SUGGESTED_PROMPTS = [
 ];
 
 const ChatView: React.FC<ChatViewProps> = () => {
+  const { showToast, showConfirm } = useToast();
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -55,7 +57,7 @@ const ChatView: React.FC<ChatViewProps> = () => {
       setMessages(res.messages || []);
     } catch (error: any) {
       console.error('Failed to load session messages:', error);
-      alert(error.message || 'Failed to load messages');
+      showToast(error.message || 'Failed to load messages', 'error');
     } finally {
       setIsLoadingMessages(false);
     }
@@ -104,11 +106,19 @@ const ChatView: React.FC<ChatViewProps> = () => {
   };
 
   const handleDeleteSession = async (sessionId: number) => {
-    if (!window.confirm('Are you sure you want to delete this chat session?')) return;
+    const confirmed = await showConfirm({
+      title: 'Delete Conversation',
+      message: 'Are you sure you want to delete this chat session? This action cannot be undone.',
+      confirmText: 'Delete',
+      isDestructive: true
+    });
+    if (!confirmed) return;
+
     try {
       await API.deleteChatSession(sessionId);
       const updated = sessions.filter(s => s.id !== sessionId);
       setSessions(updated);
+      showToast('Chat session deleted', 'info');
 
       if (currentSessionId === sessionId) {
         if (updated.length > 0) {
@@ -121,7 +131,7 @@ const ChatView: React.FC<ChatViewProps> = () => {
       }
     } catch (error: any) {
       console.error('Failed to delete chat session:', error);
-      alert(error.message || 'Failed to delete chat session');
+      showToast(error.message || 'Failed to delete chat session', 'error');
     }
   };
 
@@ -162,7 +172,7 @@ const ChatView: React.FC<ChatViewProps> = () => {
       setSessions(refreshedSessions);
     } catch (error: any) {
       console.error('Chat error:', error);
-      alert(error.message || 'Failed to chat with AI');
+      showToast(error.message || 'Failed to chat with AI', 'error');
     } finally {
       setIsLoading(false);
     }

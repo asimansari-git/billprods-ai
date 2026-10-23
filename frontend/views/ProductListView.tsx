@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Product, ProductCategory } from '../types';
 import * as API from '../services/apiService';
-import { Loader2, Search, X, Plus, Package, Check, Tag } from '../components/Icons';
+import { Loader2, Search, X, Plus, Package, Check, Tag, Store } from '../components/Icons';
+import { useToast } from '../components/Toast';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { CategoryManagerModal } from '../components/CategoryManagerModal';
 
 const ProductListView: React.FC = () => {
+  const { showToast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
@@ -154,9 +156,10 @@ const ProductListView: React.FC = () => {
 
       setIsSelectMode(false);
       setSelectedProductIds(new Set());
+      showToast('Category updated successfully', 'success');
     } catch (e) {
       console.error("Failed to assign category:", e);
-      alert("Failed to assign category");
+      showToast("Failed to assign category", 'error');
     }
   };
 
@@ -411,11 +414,17 @@ const ProductListView: React.FC = () => {
                                   isSelected ? 'bg-white/80 border border-blue-100' : 'bg-slate-50 border border-slate-100/80'
                                 }`}
                               >
-                                <div className="flex items-center gap-2.5 min-w-0">
+                                <div className="flex items-center gap-2 min-w-0">
                                   <span className="text-slate-500 text-[11px] font-mono shrink-0">{historyItem.date}</span>
-                                  <span className="text-slate-600 font-medium text-[11px]">Qty: {historyItem.quantity}</span>
+                                  {historyItem.merchantName && (
+                                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-slate-700 bg-slate-200/70 px-1.5 py-0.5 rounded-md truncate max-w-[100px] sm:max-w-[140px]">
+                                      <Store className="w-2.5 h-2.5 text-slate-500 shrink-0" />
+                                      <span className="truncate">{historyItem.merchantName}</span>
+                                    </span>
+                                  )}
+                                  <span className="text-slate-500 font-medium text-[11px] shrink-0">Qty: {historyItem.quantity}</span>
                                 </div>
-                                <span className="font-bold text-slate-900 text-xs">
+                                <span className="font-bold text-slate-900 text-xs shrink-0 ml-2">
                                   ₹{historyItem.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </span>
                               </div>

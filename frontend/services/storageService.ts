@@ -36,8 +36,7 @@ export const saveBill = (bill: Bill): Bill[] => {
         return updatedFallback;
       } catch (retryError) {
         console.error("Failed to save bill even without image", retryError);
-        alert("Storage full. Please delete some old bills to save new ones.");
-        return existing;
+        throw new Error("Storage full. Please delete some old bills to save new ones.");
       }
     }
     console.error("Error saving bill:", e);

@@ -16,8 +16,11 @@ import AddBillModal from './components/AddBillModal';
 import { useShareTarget, SharedFilePayload } from './hooks/useShareTarget';
 import { NotificationPoller } from './components/NotificationPoller';
 
-const App: React.FC = () => {
+import { ToastProvider, useToast } from './components/Toast';
+
+const AppContent: React.FC = () => {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
+  const { showToast, showConfirm } = useToast();
   const [currentView, setView] = useState<AppView>(AppView.DASHBOARD);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [sharedFiles, setSharedFiles] = useState<SharedFilePayload | null>(null);
@@ -51,13 +54,21 @@ const App: React.FC = () => {
   };
 
   const handleDeleteBill = async (id: string) => {
-    if (confirm('Are you sure you want to delete this bill?')) {
+    const confirmed = await showConfirm({
+      title: 'Delete Receipt',
+      message: 'Are you sure you want to delete this bill? This will also update your product catalog quantities.',
+      confirmText: 'Delete',
+      isDestructive: true
+    });
+
+    if (confirmed) {
       try {
         await API.deleteBill(id);
         await fetchDashboard();
+        showToast('Receipt deleted successfully', 'success');
       } catch (e) {
         console.error("Failed to delete bill", e);
-        alert("Error deleting bill");
+        showToast('Error deleting bill. Please try again.', 'error');
       }
     }
   };
@@ -66,10 +77,10 @@ const App: React.FC = () => {
     try {
       const result = await API.importBackup(importedBills);
       await fetchDashboard();
-      alert(result.message);
+      showToast(result.message || 'Bills imported successfully', 'success');
     } catch (e) {
       console.error("Import error", e);
-      alert('Failed to import bills. Please try again.');
+      showToast('Failed to import bills. Please try again.', 'error');
     }
   };
 
@@ -135,6 +146,14 @@ const App: React.FC = () => {
         sharedFiles={sharedFiles}
       />
     </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <ToastProvider>
+      <AppContent />
+    </ToastProvider>
   );
 };
 

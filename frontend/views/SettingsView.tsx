@@ -12,10 +12,12 @@ import {
   CheckCircle,
   AlertCircle,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  FileSpreadsheet
 } from '../components/Icons';
 import { useAuth } from '../contexts/AuthContext';
-import { authFetch, exportAllBills, changePassword } from '../services/apiService';
+import { useToast } from '../components/Toast';
+import { authFetch, exportAllBills, exportBillsCSV, changePassword } from '../services/apiService';
 
 interface SettingsViewProps {
   onImport: (bills: Bill[]) => void;
@@ -24,12 +26,14 @@ interface SettingsViewProps {
 
 const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
   const { user, updateUser } = useAuth();
+  const { showToast, showConfirm } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [couponCode, setCouponCode] = useState('');
   const [redeemStatus, setRedeemStatus] = useState<{ type: 'error' | 'success', text: string } | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [isExportingCSV, setIsExportingCSV] = useState(false);
 
   // Security UI State
   const [showPasswordChange, setShowPasswordChange] = useState(false);
@@ -58,11 +62,25 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
       linkElement.setAttribute('href', dataUri);
       linkElement.setAttribute('download', exportFileDefaultName);
       linkElement.click();
+      showToast('JSON backup exported successfully', 'success');
     } catch (e) {
       console.error("Export failed", e);
-      alert("Failed to export bills. Please try again.");
+      showToast('Failed to export bills. Please try again.', 'error');
     } finally {
       setIsExporting(false);
+    }
+  };
+
+  const handleExportCSV = async () => {
+    try {
+      setIsExportingCSV(true);
+      await exportBillsCSV();
+      showToast('CSV spreadsheet downloaded successfully', 'success');
+    } catch (e) {
+      console.error("CSV Export failed", e);
+      showToast('Failed to export CSV. Please try again.', 'error');
+    } finally {
+      setIsExportingCSV(false);
     }
   };
 
@@ -74,29 +92,41 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
     const fileReader = new FileReader();
     if (e.target.files && e.target.files[0]) {
       fileReader.readAsText(e.target.files[0], "UTF-8");
-      fileReader.onload = (e) => {
+      fileReader.onload = async (e) => {
         try {
           if (e.target?.result) {
             const parsed = JSON.parse(e.target.result as string);
             if (Array.isArray(parsed)) {
-              if (confirm(`Found ${parsed.length} bills in backup. Overwrite current data?`)) {
+              const confirmed = await showConfirm({
+                title: 'Restore Backup',
+                message: `Found ${parsed.length} bills in backup. Overwrite current data?`,
+                confirmText: 'Restore',
+                isDestructive: true
+              });
+              if (confirmed) {
                 onImport(parsed);
-                alert('Import successful!');
+                showToast('Backup imported successfully!', 'success');
               }
             } else {
-              alert('Invalid backup file format.');
+              showToast('Invalid backup file format.', 'error');
             }
           }
         } catch (err) {
-          alert('Error parsing backup file.');
+          showToast('Error parsing backup file.', 'error');
           console.error(err);
         }
       };
     }
   };
 
-  const handleLogout = () => {
-    if (confirm('Are you sure you want to sign out?')) {
+  const handleLogout = async () => {
+    const confirmed = await showConfirm({
+      title: 'Sign Out',
+      message: 'Are you sure you want to sign out of your account?',
+      confirmText: 'Sign Out',
+      isDestructive: true
+    });
+    if (confirmed) {
       onLogout();
     }
   };
@@ -259,9 +289,28 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onImport, onLogout }) => {
               </div>
               <div>
                 <span className="block text-xs sm:text-sm font-semibold text-slate-800">
-                  {isExporting ? 'Preparing Backup...' : 'Export Backup'}
+                  {isExporting ? 'Preparing Backup...' : 'Export Backup (JSON)'}
                 </span>
-                <span className="block text-[11px] text-slate-400">Save all bills as a JSON file</span>
+                <span className="block text-[11px] text-slate-400">Save complete archive for migration & restore</span>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" />
+          </button>
+
+          <button
+            onClick={handleExportCSV}
+            disabled={isExportingCSV}
+            className="w-full flex items-center justify-between p-4 hover:bg-slate-50/80 transition-colors text-left group disabled:opacity-50"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100/50 group-hover:bg-teal-100/70 transition-colors">
+                {isExportingCSV ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSpreadsheet size={18} />}
+              </div>
+              <div>
+                <span className="block text-xs sm:text-sm font-semibold text-slate-800">
+                  {isExportingCSV ? 'Generating CSV...' : 'Export as CSV (Excel / Sheets)'}
+                </span>
+                <span className="block text-[11px] text-slate-400">Download formatted spreadsheet with all receipt items</span>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" />

@@ -59,6 +59,7 @@ def update_product(
     
     for r in history_records:
         r.price = r.real_price
+        r.merchant_name = r.bill.merchant_name if r.bill else None
         
     product.history = history_records
     return product

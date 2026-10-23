@@ -1,6 +1,8 @@
+import csv
+import io
+from typing import List, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from typing import List, Optional
 from fastapi import HTTPException, status
 
 from app.models.user import User
@@ -205,9 +207,53 @@ def get_stats_for_user(db: Session, current_user: User) -> dict:
         "category_breakdown": category_totals
     }
 
+
 def export_all_bills_for_user(db: Session, current_user: User) -> List[dict]:
     bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc(), Bill.id.desc()).all()
     return [format_bill_response(bill) for bill in bills]
+
+def export_bills_csv_for_user(db: Session, current_user: User) -> str:
+    bills = db.query(Bill).filter(Bill.user_id == current_user.id).order_by(Bill.date.desc(), Bill.id.desc()).all()
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Header: Date, Merchant, Category, Total Amount, Currency, Description, Item Count, Items Summary
+    writer.writerow([
+        "Date",
+        "Merchant",
+        "Category",
+        "Total Amount",
+        "Currency",
+        "Description",
+        "Item Count",
+        "Items Summary"
+    ])
+    
+    for bill in bills:
+        items = []
+        total_items_count = 0
+        for bp in bill.products:
+            prod_name = bp.product.name if bp.product else "Unknown"
+            qty = bp.quantity or 1
+            price = bp.real_price
+            items.append(f"{prod_name} ({qty}x {bill.currency}{price})")
+            total_items_count += qty
+            
+        items_summary = "; ".join(items)
+        
+        writer.writerow([
+            bill.date,
+            bill.merchant_name,
+            bill.category,
+            bill.real_total_amount,
+            bill.currency,
+            bill.description or "",
+            total_items_count,
+            items_summary
+        ])
+        
+    return output.getvalue()
 
 def import_bills_for_user(db: Session, current_user: User, bills_data: List[BillImportItem]) -> dict:
     imported = 0

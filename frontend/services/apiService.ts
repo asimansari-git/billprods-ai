@@ -84,6 +84,21 @@ export const exportAllBills = async () => {
     }));
 };
 
+export const exportBillsCSV = async (): Promise<void> => {
+    const response = await authFetch('/bills/export/csv');
+    if (!response.ok) throw new Error('Failed to export bills as CSV');
+    
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `billprods_export_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(link);
+};
+
 export const importBackup = async (bills: any[]) => {
     const payload = bills.map(bill => ({
         original_id: bill.id || null,
@@ -241,7 +256,8 @@ export const getProducts = async (cursor?: number, limit: number = 20): Promise<
                 date: h.date,
                 price: h.price,
                 quantity: h.quantity,
-                decimals: h.decimals || 0
+                decimals: h.decimals || 0,
+                merchantName: h.merchant_name || h.merchantName || undefined
             }))
         })),
         nextCursor

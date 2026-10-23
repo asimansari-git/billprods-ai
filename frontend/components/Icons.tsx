@@ -35,7 +35,10 @@ import {
   ShoppingBag,
   ChevronRight,
   ChevronDown,
-  ShieldCheck
+  ShieldCheck,
+  FileSpreadsheet,
+  Info,
+  Bell
 } from 'lucide-react';
 
 export {
@@ -74,5 +77,8 @@ export {
   ShoppingBag,
   ChevronRight,
   ChevronDown,
-  ShieldCheck
+  ShieldCheck,
+  FileSpreadsheet,
+  Info,
+  Bell
 };

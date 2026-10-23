@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import * as API from '../services/apiService';
-import { Bell } from 'lucide-react';
+import { useToast } from './Toast';
 
 interface NotificationPollerProps {
     onFetchNeeded: () => void;
 }
 
 export const NotificationPoller: React.FC<NotificationPollerProps> = ({ onFetchNeeded }) => {
+    const { showToast } = useToast();
 
     useEffect(() => {
         let isMounted = true;
@@ -22,9 +23,10 @@ export const NotificationPoller: React.FC<NotificationPollerProps> = ({ onFetchN
                         notifications.forEach(n => new Notification("BillProds AI", { body: n.message }));
                     }
 
-                    // Show custom alert for unread notifications
-                    const messages = notifications.map(n => n.message).join('\n');
-                    alert(`🔔 Notifications:\n${messages}`);
+                    // Show toast for unread notifications
+                    notifications.forEach(n => {
+                        showToast(`🔔 ${n.message}`, 'info');
+                    });
 
                     // Mark as read in DB
                     await API.markNotificationsRead();

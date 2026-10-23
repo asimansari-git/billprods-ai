@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import * as API from '../services/apiService';
 import { ProductCategory, CategoryKeyword } from '../types';
 import { X, Plus, Trash2, Check, Loader2, Tag } from './Icons';
+import { useToast } from './Toast';
 
 interface CategoryManagerModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ const COLORS = [
 ];
 
 export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOpen, onClose, onSaved, categoryToEdit }) => {
+  const { showToast } = useToast();
   const [name, setName] = useState('');
   const [color, setColor] = useState(COLORS[0]);
   const [keywords, setKeywords] = useState<string[]>([]);
@@ -66,11 +68,12 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
       } else {
         await API.createCategory({ name, color, keywords });
       }
+      showToast(categoryToEdit ? 'Category updated' : 'Category created', 'success');
       onSaved();
       onClose();
     } catch (e) {
       console.error("Failed to save category", e);
-      alert("Failed to save category");
+      showToast("Failed to save category", 'error');
     } finally {
       setIsSaving(false);
     }

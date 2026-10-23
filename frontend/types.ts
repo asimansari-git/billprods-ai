@@ -5,6 +5,7 @@ export interface ProductHistory {
   price: number;
   quantity: number;
   decimals: number;
+  merchantName?: string;
 }
 
 export interface ProductCategory {
